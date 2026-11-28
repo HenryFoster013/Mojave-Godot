@@ -9,7 +9,7 @@ namespace Mojave;
 public partial class BotPlayer : Player {
 
 	public override async void RequestClaim() {
-		await Task.Delay(TimeSpan.FromSeconds(BASE_DELAY));
+		await Task.Delay(TimeSpan.FromSeconds(DELAY_CLAIM));
 		manager.SpeakClaim(this, ChooseClaim());
 	}
 

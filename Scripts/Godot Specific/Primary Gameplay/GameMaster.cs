@@ -126,6 +126,14 @@ public partial class GameMaster : Node {
 	}
 
 	private void UpdateTurnPopup(float delta) {
+
+		if (!GodotUtils.SHOW_NAME_TAG) {
+			Color colour = new Color(0f, 0f, 0f, 0f);
+			ui_turn_popup_bg.SelfModulate = colour;
+			ui_turn_popup.SelfModulate = colour;
+			return;
+		}
+
 		float opacity = float.Clamp(turn_popup_time, 0f, 1f);
 		turn_popup_time -= delta;
 		ui_turn_popup.SelfModulate = new Color(1f, 1f, 1f, opacity);

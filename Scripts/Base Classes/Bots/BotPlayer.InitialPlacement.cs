@@ -11,7 +11,7 @@ public partial class BotPlayer : Player {
 	private Territory ip_buffered_central_territory;
 
 	public override async void RequestPlacement() {
-		await Task.Delay(TimeSpan.FromSeconds(INITIAL_PLACEMENT_DELAY));
+		await Task.Delay(TimeSpan.FromSeconds(DELAY_INITIAL_PLACEMENT));
 		manager.SpeakInitialPlacement(this, ChoosePlacement());
 	}
 

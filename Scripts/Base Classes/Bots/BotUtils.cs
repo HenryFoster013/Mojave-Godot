@@ -1,11 +1,23 @@
+using MojaveGodot;
+
 namespace Mojave;
 
 public static class BotUtils {
 
-	// ----- // AI DEFAULTS // ----- //
+	// ----- // AI DELAYS // ----- //
 
-	public const float BASE_DELAY          = 0.025f; // Seconds a bot waits before acting on a claim (keeps bot turns from being instant)
-	public const float MOVE_DELAY          = 0.5f;   // Seconds a bot pauses before each placement, attack and phase skip, so its turn can be followed
+	public const bool FAST_MODE = GodotUtils.FAST_BOTS;
+	public const float FAST_DELAY = 0.01f;
+
+	public const float DELAY_CLAIM             = FAST_MODE ? FAST_DELAY : 0.10f;   // Seconds a bot waits before claiming a territory
+	public const float DELAY_INITIAL_PLACEMENT = FAST_MODE ? FAST_DELAY : 0.1f;   // Seconds a bot waits before placing an initial troop
+	public const float DELAY_TURN_START        = FAST_MODE ? FAST_DELAY : 1.00f;   // Seconds a bot waits before planning its turn
+	public const float DELAY_PLACEMENT         = FAST_MODE ? FAST_DELAY : 1.00f;   // Seconds a bot pauses before each troop placement
+	public const float DELAY_ATTACK            = FAST_MODE ? FAST_DELAY : 1.00f;   // Seconds a bot pauses before each attack
+	public const float DELAY_FORTIFY           = FAST_MODE ? FAST_DELAY : 1.00f;   // Seconds a bot waits before ending its fortify phase
+	public const float DELAY_PHASE_SKIP        = FAST_MODE ? FAST_DELAY : 1.00f;   // Seconds a bot waits before skipping a phase
+
+	// ----- // AI DEFAULTS // ----- //
 
 	// Claimants //
 	// Chances are weights rolled against C_TOTAL_DECISION_CHANCE (currently 100, so they read as percentages).
@@ -20,7 +32,6 @@ public static class BotUtils {
 	// Initial Placements //
 	// The IP_*_CHANCE values are weights rolled against IP_TOTAL_DECISION_CHANCE (currently 100).
 
-	public const float INITIAL_PLACEMENT_DELAY  = 0.05f; // Seconds a bot waits before placing an initial troop
 	public const int   IP_CONSOLIDATION_CHANCE  = 45;    // Chance to reinforce our most central territory, building up one strong area
 	public const int   IP_DEFENSIVE_CHANCE      = 10;    // Chance to reinforce our most threatened border territory
 	public const int   IP_OFFENSIVE_CHANCE      = 45;    // Chance to reinforce a territory that borders a target we want to attack

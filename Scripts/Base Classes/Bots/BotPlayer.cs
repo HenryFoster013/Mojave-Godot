@@ -20,11 +20,11 @@ public partial class BotPlayer : Player {
 
 	// ----- // Generic // ----- //
 
-	private static Task Pause(float duration = MOVE_DELAY) => Task.Delay(TimeSpan.FromSeconds(duration));
+	private static Task Pause(float duration) => Task.Delay(TimeSpan.FromSeconds(duration));
 
 	public override async void RequestPlay() {
 		
-		await Pause();
+		await Pause(DELAY_TURN_START);
 
 		SelectObjectives(currency);
 		await RunPlacements();
@@ -39,7 +39,7 @@ public partial class BotPlayer : Player {
 		if (manager.sub_turn != SubTurn.PLACE) return;
 
 		foreach (var (territory, count) in CollectPlannedPlacements()) {
-			await Pause();
+			await Pause(DELAY_PLACEMENT);
 			manager.SpeakPlacement(this, territory, count);
 		}
 
@@ -65,7 +65,7 @@ public partial class BotPlayer : Player {
 			for (int i = 0; i < objective.desired_attack_order.Count; i++) {
 
 				var (source, target) = objective.desired_attack_order[i];
-				await Pause();
+				await Pause(DELAY_ATTACK);
 
 				if (!WiseAttack(source, target))
 					break;
@@ -124,7 +124,7 @@ public partial class BotPlayer : Player {
 	// ---------- // ---------- // SKIP // ----------// ---------- //
 
 	private async Task EndPhase(SubTurn phase) {
-		await Pause();
+		await Pause(phase == SubTurn.FORTIFY ? DELAY_FORTIFY : DELAY_PHASE_SKIP);
 		if (manager.current_player == this && manager.sub_turn == phase)
 			manager.SpeakSkip(this);
 	}

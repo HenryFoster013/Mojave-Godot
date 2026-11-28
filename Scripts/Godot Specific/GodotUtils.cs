@@ -2,6 +2,15 @@ namespace MojaveGodot;
 
 public static class GodotUtils {
 
+    // ----- // SETTINGS // ----- //
+
+    /*
+        These need to be editible and saved in future.
+    */
+
+    public const bool FAST_BOTS = true;
+    public const bool SHOW_NAME_TAG = false;
+
     // ----- // CONSTANTS // ----- //
 
     public const float  TROOP_SLIDER_WIDTH             = 340;

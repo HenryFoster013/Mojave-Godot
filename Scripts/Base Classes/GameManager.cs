@@ -70,8 +70,8 @@ public class GameManager {
 
 	private void GenerateTestPlayers() {
 		players = [
-            new LocalPlayer(this, "Henry", COLOUR_LEGION_RED),
-            //players.Add(new BotPlayer(this, "Chuck", COLOUR_LEGION_RED));
+            //new LocalPlayer(this, "Henry", COLOUR_LEGION_RED),
+            new BotPlayer(this, "Chuck", COLOUR_LEGION_RED),
             new BotPlayer(this, "Thomas", COLOUR_QUANTUM_BLUE),
             new BotPlayer(this, "Andre", COLOUR_NUCLEAR_GREEN),
             new BotPlayer(this, "Arshia", COLOUR_SAND_YELLOW),
