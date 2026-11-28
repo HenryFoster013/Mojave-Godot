@@ -12,7 +12,7 @@
 	  "name": "Black Mountain",
 	  "color": "#FFD100",
 	  "bonus": 4,
-	  "tileIds": [
+	  "territoryIds": [
 		"BLACK_MOUNTAIN",
 		"CAMP_FORLORN_HOPE",
 		"CLARK_FIELD",
@@ -40,7 +40,7 @@
 	  "name": "Hoover Dam",
 	  "color": "#00FF77",
 	  "bonus": 6,
-	  "tileIds": [
+	  "territoryIds": [
 		"188_TRADING_POST",
 		"BOULDER_CITY",
 		"CAMP_GOLF",
@@ -65,7 +65,7 @@
 	  "name": "Jacobstown",
 	  "color": "#00C343",
 	  "bonus": 2,
-	  "tileIds": [
+	  "territoryIds": [
 		"CAZADOR_NEST",
 		"CHARLESTON_CAVE",
 		"JACOBSTOWN",
@@ -84,7 +84,7 @@
 	  "name": "Mccarran Corridor",
 	  "color": "#45A2FF",
 	  "bonus": 4,
-	  "tileIds": [
+	  "territoryIds": [
 		"AEROTECH_OFFICE_PARK",
 		"ALLIED_TECH",
 		"CAMP_MCCARRAN",
@@ -108,7 +108,7 @@
 	  "name": "Nellis",
 	  "color": "#FFA0EF",
 	  "bonus": 4,
-	  "tileIds": [
+	  "territoryIds": [
 		"BITTER_SPRINGS",
 		"CALLVILLE_BAY",
 		"CAMP_GUARDIAN",
@@ -130,7 +130,7 @@
 	  "name": "Nipton",
 	  "color": "#0024FF",
 	  "bonus": 4,
-	  "tileIds": [
+	  "territoryIds": [
 		"CALIFORNIA_SUNSET_DRIVE_IN",
 		"COYOTE_DEN",
 		"CRESCENT_CANYON",
@@ -156,7 +156,7 @@
 	  "name": "Red Rock",
 	  "color": "#FF005B",
 	  "bonus": 1,
-	  "tileIds": [
+	  "territoryIds": [
 		"GREAT_KHAN_LONGHOUSE",
         "RED_ROCK_CANYON"
 	  ],
@@ -170,7 +170,7 @@
 	  "name": "Searchlight",
 	  "color": "#FF0000",
 	  "bonus": 4,
-	  "tileIds": [
+	  "territoryIds": [
 		"BLUE_PARADISE_VACATION_RENTALS",
 		"COTTONWOOD_COVE",
 		"COYOTE_MINES",
@@ -194,7 +194,7 @@
 	  "name": "The Quarry",
 	  "color": "#FF5300",
 	  "bonus": 4,
-	  "tileIds": [
+	  "territoryIds": [
 		"BONNIE_SPRINGS",
 		"EAST_CAMP",
 		"GOODSPRINGS_SOURCE",
@@ -222,7 +222,7 @@
 	  "name": "The Strip",
 	  "color": "#FFFFFF",
 	  "bonus": 2,
-	  "tileIds": [
+	  "territoryIds": [
 		"FREESIDE",
         "THE_STRIP"
 	  ],
@@ -236,7 +236,7 @@
 	  "name": "Vegas Ruins",
 	  "color": "#FFE06B",
 	  "bonus": 4,
-	  "tileIds": [
+	  "territoryIds": [
 		"BREWERS_BEER_BOOTLEGGING",
 		"BROOKS_TUMBLEWEED_RANCH",
 		"HOROWITZ_FARMSTEAD",
@@ -255,7 +255,7 @@
 	  }
 	}
   ],
-  "tiles": [
+  "territories": [
 	{
 	  "id": "BLACK_MOUNTAIN",
 	  "name": "Black Mountain",

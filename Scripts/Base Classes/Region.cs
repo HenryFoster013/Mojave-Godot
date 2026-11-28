@@ -30,7 +30,7 @@ public class Region {
         var centroidData = data["centroid"].AsObject();
         
         var ids = new List<string>();
-        foreach (var id in data["tileIds"].AsArray())
+        foreach (var id in data["territoryIds"].AsArray())
             ids.Add(id.GetValue<string>());
 
         return new Region {

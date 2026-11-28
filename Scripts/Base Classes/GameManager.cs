@@ -120,7 +120,7 @@ public class GameManager {
 			regions[region.id] = region;
 		}
 
-		foreach (var entry in root["tiles"].AsArray()) {
+		foreach (var entry in root["territories"].AsArray()) {
 			var territory = Territory.FromJson(entry.AsObject());
 			territories[territory.map_colour] = territory;
 			territories_id[territory.id] = territory;
@@ -266,7 +266,7 @@ public class GameManager {
 			IterateSubTurn();
 	}
 
-	private void AttackTile(Territory from_terri, Territory to_terri) {
+	private void AttackTerritory(Territory from_terri, Territory to_terri) {
 		if (from_terri.Owner != current_player || to_terri.Owner == current_player) return;
 		if (from_terri.troop_count <= MIN_TROOPS) return;
 		if (!from_terri.IsAdjacentTo(to_terri)) return;
@@ -515,7 +515,7 @@ public class GameManager {
 	public bool SpeakBlitz(Territory from_territory, Territory to_territory) => SpeakBlitz(current_player, from_territory, to_territory);
 	public bool SpeakBlitz(Player player, Territory from_territory, Territory to_territory) {
 		if(!ConquestChecks(player, from_territory, to_territory)) return false;
-		do AttackTile(from_territory, to_territory);
+		do AttackTerritory(from_territory, to_territory);
 		while (CheckAttackState(from_territory, to_territory) == AttackResult.STANDARD);
 		EndConquest(from_territory, to_territory);
 		return true;
@@ -524,7 +524,7 @@ public class GameManager {
 	public bool SpeakSingle(Territory from_territory, Territory to_territory) => SpeakSingle(current_player, from_territory, to_territory);
 	public bool SpeakSingle(Player player, Territory from_territory, Territory to_territory) {
 		if(!ConquestChecks(player, from_territory, to_territory)) return false;
-		AttackTile(from_territory, to_territory);
+		AttackTerritory(from_territory, to_territory);
 		EndConquest(from_territory, to_territory);
 		return true;
 	}	
@@ -539,12 +539,15 @@ public class GameManager {
 		OnTerritoryCountChanged?.Invoke(to_territory, TerritoryChangeType.CONQUEST);
 		OnTerritoryCountChanged?.Invoke(from_territory, TerritoryChangeType.CONQUEST);
 	
-		current_player.RequestConquestDivision(from_territory, to_territory);
-		if (local_turn && from_territory.troop_count > MIN_TROOPS) {
+		if (from_territory.troop_count > MIN_TROOPS) {
 			pending_conquest_from = from_territory;
 			pending_conquest_to = to_territory;
-			OnLocalConquestDivison?.Invoke(from_territory, to_territory);
 		}
+
+		// Bots divide inside RequestConquestDivision; the local player divides through the UI.
+		current_player.RequestConquestDivision(from_territory, to_territory);
+		if (local_turn && pending_conquest_from != null)
+			OnLocalConquestDivison?.Invoke(from_territory, to_territory);
 	}
 
 	public bool ConquestChecks(Player player, Territory from_territory, Territory to_territory) {

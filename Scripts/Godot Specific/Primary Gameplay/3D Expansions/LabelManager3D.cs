@@ -25,7 +25,7 @@ public partial class LabelManager3D : LabelManager {
 		=> ((Node3D)holder).Visible = visible;
 	
 	public override void UpdateLabels() {
-		SetHolderVisible(tile_label_holder, region_mode && camera_zoom <= zoom_limit);
+		SetHolderVisible(territory_label_holder, region_mode && camera_zoom <= zoom_limit);
 		SetHolderVisible(region_label_holder, region_mode && camera_zoom > zoom_limit);
 		SetHolderVisible(troop_label_holder, !region_mode);
 	}

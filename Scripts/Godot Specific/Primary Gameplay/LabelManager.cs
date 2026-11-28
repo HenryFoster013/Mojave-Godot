@@ -4,7 +4,7 @@ public abstract partial class LabelManager : Node {
 
     protected GameMaster game_master;
     [Export] public Node troop_label_holder;
-    [Export] public Node tile_label_holder;
+    [Export] public Node territory_label_holder;
     [Export] public Node region_label_holder;
     [Export] public PackedScene map_label;
     [Export] public float zoom_limit = 0.6f; 
@@ -18,7 +18,7 @@ public abstract partial class LabelManager : Node {
 
         foreach (var territory in game_master.Territories.Values) {
             var label = map_label.Instantiate<Node>();
-            AddLabelToHolder(tile_label_holder, label, WorldPosition(territory.centroid), 0.5f);
+            AddLabelToHolder(territory_label_holder, label, WorldPosition(territory.centroid), 0.5f);
             SetLabelText(label, territory.name);
 
             var label_troops = map_label.Instantiate<Node>();
@@ -30,7 +30,7 @@ public abstract partial class LabelManager : Node {
         foreach (var region in game_master.Regions.Values) {
             var label = map_label.Instantiate<Node>();
             AddLabelToHolder(region_label_holder, label, WorldPosition(region.centroid), 2f);
-            SetLabelText(label, region.name);
+            SetLabelText(label, $"{region.name}\n[{region.bonus}]");
         }
 
         region_mode = false;

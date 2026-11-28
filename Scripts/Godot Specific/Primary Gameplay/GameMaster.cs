@@ -268,7 +268,7 @@ public partial class GameMaster : Node {
 				break;
 			case State.CLAIMANTS:
 				ui_game_state.Text = "Claimants"; 
-				ui_game_additional.Text = "Select a tile to claim.";
+				ui_game_additional.Text = "Select a territory to claim.";
 				break;
 			case State.INITIAL_PLACEMENT:
 				ui_game_state.Text = "Initial Placements"; 
@@ -290,10 +290,10 @@ public partial class GameMaster : Node {
 				ui_game_additional.Text = $"You have {current_player.currency} spare troops.";
 				break;
 			case SubTurn.ATTACK:
-				ui_game_additional.Text = $"Select two tiles to stage an attack.";
+				ui_game_additional.Text = $"Select two territories to stage an attack.";
 				break;
 			case SubTurn.FORTIFY:
-				ui_game_additional.Text = $"Select a tile to route troops.";
+				ui_game_additional.Text = $"Select a territory to route troops.";
 				break;
 		}
 	}
@@ -394,7 +394,7 @@ public partial class GameMaster : Node {
 		troop_slider_header.Text = "";
 		if(sub_turn == SubTurn.FORTIFY || sub_turn == SubTurn.ATTACK) {
 			if (additional_territory != null && current_territory != null)
-				troop_slider_header.Text = $"{current_territory.name} [{current_territory.troop_count - (int)value}][/font_size] -> {additional_territory.name} [{additional_territory.troop_count + (int)value}]";
+				troop_slider_header.Text = $"{current_territory.name} [{current_territory.troop_count - (int)value}] -> {additional_territory.name} [{additional_territory.troop_count + (int)value}]";
 			return;
 		}
 		if (sub_turn == SubTurn.PLACE) {

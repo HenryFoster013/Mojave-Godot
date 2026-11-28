@@ -845,18 +845,18 @@ transform = Transform3D(5, 0, 0, 0, -2.1855696e-07, 5, 0, -5, -2.1855696e-07, -0
 mesh = SubResource("QuadMesh_gg4i8")
 surface_material_override/0 = ExtResource("9_v8lit")
 
-[node name="Label Manager" type="Node3D" parent="Map Renderer/Board" unique_id=215461397 node_paths=PackedStringArray("troop_label_holder", "tile_label_holder", "region_label_holder")]
+[node name="Label Manager" type="Node3D" parent="Map Renderer/Board" unique_id=215461397 node_paths=PackedStringArray("troop_label_holder", "territory_label_holder", "region_label_holder")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
 script = ExtResource("10_hagma")
 troop_label_holder = NodePath("Troop Labels")
-tile_label_holder = NodePath("Tile Labels")
+territory_label_holder = NodePath("Territory Labels")
 region_label_holder = NodePath("Region Labels")
 map_label = ExtResource("11_253gl")
 zoom_limit = 2.0
 
 [node name="Troop Labels" type="Node3D" parent="Map Renderer/Board/Label Manager" unique_id=808403915]
 
-[node name="Tile Labels" type="Node3D" parent="Map Renderer/Board/Label Manager" unique_id=1203937011]
+[node name="Territory Labels" type="Node3D" parent="Map Renderer/Board/Label Manager" unique_id=1203937011]
 
 [node name="Region Labels" type="Node3D" parent="Map Renderer/Board/Label Manager" unique_id=1293473132]
 
