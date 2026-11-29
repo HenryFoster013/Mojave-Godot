@@ -488,8 +488,8 @@ public class GameManager {
 			return ErrorWrapper("SpeakConquestDivision Fail: A territory is null.");
 		if (from_territory != pending_conquest_from || to_territory != pending_conquest_to)
 			return ErrorWrapper("SpeakConquestDivision Fail: Territories do not match the pending conquest.");
-		if (amount < 1)
-			return ErrorWrapper("SpeakConquestDivision Fail: Amount is less than one.");
+		if (amount < 0)
+			return ErrorWrapper("SpeakConquestDivision Fail: Amount is less than zero.");
 		if (from_territory.troop_count - amount < MIN_TROOPS)
 			return ErrorWrapper("SpeakConquestDivision Fail: Attacking territory cannot sustain the loss.");
 		if (from_territory.Owner != current_player || to_territory.Owner != current_player)
@@ -497,7 +497,8 @@ public class GameManager {
 		if (!from_territory.IsAdjacentTo(to_territory))
 			return ErrorWrapper("SpeakConquestDivision Fail: Territories are not adjacent.");
 
-		TransferTroops(from_territory, to_territory, amount);
+		if (amount > 0)
+			TransferTroops(from_territory, to_territory, amount);
 		pending_conquest_from = null;
 		pending_conquest_to = null;
 		return true;

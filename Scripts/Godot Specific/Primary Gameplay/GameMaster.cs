@@ -355,6 +355,7 @@ public partial class GameMaster : Node {
 		troop_slider_tab.Visible = true;
 		troop_slider_tab.AnimatePanel();
 		troop_slider.Visible = true;
+		troop_slider.MinValue = 1;
 		troop_slider.MaxValue = max;
 		troop_slider.TickCount = max;
 		troop_slider.Value = 1;
@@ -479,6 +480,8 @@ public partial class GameMaster : Node {
 		current_territory = from_territory;
 		additional_territory = to_territory;
 		ActivateTroopSliderTabFortify();
+		troop_slider.MinValue = 0;
+		troop_slider.Value = troop_slider.MaxValue;
 	}
 
 	// Skip Button //
