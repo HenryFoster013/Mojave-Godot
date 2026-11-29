@@ -19,6 +19,8 @@ public partial class GameMaster : Node {
 	[ExportSubgroup("Turn")]
 	[Export] public Label ui_turn_popup;
 	[Export] public Panel ui_turn_popup_bg;
+	[ExportGroup("Stats")]
+	[Export] public PieChart global_pie;
 	[ExportGroup("Tabs")]
 	[Export] public Control troop_slider_tab;
 	[Export] public Control conquest_tab;
@@ -123,6 +125,10 @@ public partial class GameMaster : Node {
 
 	public override void _Process(double delta) {
 		UpdateTurnPopup((float)delta);
+	}
+
+	private void UpdateStats() {
+		global_pie.Update(manager.GetPlayerTerritoryCounts());
 	}
 
 	private void UpdateTurnPopup(float delta) {
@@ -327,6 +333,8 @@ public partial class GameMaster : Node {
 			case TerritoryChangeType.PLACEMENT: label_manager.AnimateLabel(territory, LabelAnimation.BOUNCE); break;
 			case TerritoryChangeType.CONQUEST: label_manager.AnimateLabel(territory, LabelAnimation.BOUNCE); break;
 		}
+
+		UpdateStats();
 	}
 
 	// Generic Action Tabs //

@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://drqt5xs38h4qi" path="res://Graphics/Images/Gradients/Gradient_Vertical.png" id="14_lhtxr"]
 [ext_resource type="Texture2D" uid="uid://dambgr1sw4erq" path="res://Graphics/Images/Gradients/Tick_Icon.png" id="15_52jsp"]
 [ext_resource type="Script" uid="uid://h2bsomih40vo" path="res://Scripts/Godot Specific/UI Effects/FadeIn.cs" id="16_rqd7l"]
+[ext_resource type="Script" uid="uid://cy27fgivn4bgm" path="res://Scripts/Godot Specific/UI Effects/PieChart.cs" id="17_52jsp"]
 [ext_resource type="Script" uid="uid://c3y6i4k7l4but" path="res://Scripts/Godot Specific/Primary Gameplay/3D Expansions/ArrowRenderer3D.cs" id="18_lhtxr"]
 
 [sub_resource type="Environment" id="Environment_eifla"]
@@ -796,7 +797,7 @@ shadow_size = 8
 [node name="World Environment" type="WorldEnvironment" parent="." unique_id=505609779]
 environment = SubResource("Environment_eifla")
 
-[node name="Game Master" type="Node3D" parent="." unique_id=764897770 node_paths=PackedStringArray("map_renderer", "label_manager", "player_controller", "ui_player_colour", "ui_player_name", "ui_game_state", "ui_game_turn", "ui_game_additional", "ui_turn_popup", "ui_turn_popup_bg", "troop_slider_tab", "conquest_tab", "skip_tab", "troop_slider_window", "troop_slider_header", "troop_slider_subheader", "troop_slider", "conquest_header", "conquest_subheader", "conquest_buttons")]
+[node name="Game Master" type="Node3D" parent="." unique_id=764897770 node_paths=PackedStringArray("map_renderer", "label_manager", "player_controller", "ui_player_colour", "ui_player_name", "ui_game_state", "ui_game_turn", "ui_game_additional", "ui_turn_popup", "ui_turn_popup_bg", "global_pie", "troop_slider_tab", "conquest_tab", "skip_tab", "troop_slider_window", "troop_slider_header", "troop_slider_subheader", "troop_slider", "conquest_header", "conquest_subheader", "conquest_buttons")]
 script = ExtResource("1_dr38s")
 map_renderer = NodePath("../Map Renderer")
 label_manager = NodePath("../Map Renderer/Board/Label Manager")
@@ -808,6 +809,7 @@ ui_game_turn = NodePath("../UI/UI Container/Game Info/Game Status Label/Status T
 ui_game_additional = NodePath("../UI/UI Container/Game Info/Game Command Label/Status Text")
 ui_turn_popup = NodePath("../UI/UI Container/Turn Label/Player Label")
 ui_turn_popup_bg = NodePath("../UI/UI Container/Turn Label/Player Turn")
+global_pie = NodePath("../UI/UI Container/Global Pie")
 troop_slider_tab = NodePath("../UI/UI Container/Troop Slider")
 conquest_tab = NodePath("../UI/UI Container/Conquest Tab")
 skip_tab = NodePath("../UI/UI Container/Skip Button")
@@ -1286,7 +1288,16 @@ text = "Henry's Turn"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Global Pie" type="Control" parent="UI/UI Container" unique_id=808965877]
+anchors_preset = 0
+offset_left = 25.0
+offset_top = 81.0
+offset_right = 105.0
+offset_bottom = 161.0
+script = ExtResource("17_52jsp")
+
 [node name="Fade In" type="Control" parent="UI" unique_id=1329449893 node_paths=PackedStringArray("ColourRect")]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

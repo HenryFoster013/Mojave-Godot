@@ -671,6 +671,13 @@ public class GameManager {
 		return player_territories.TryGetValue(player, out var set) ? set : Array.Empty<Territory>();
 	}
 
+	public Dictionary<Player, int> GetPlayerTerritoryCounts() {
+		var counts = new Dictionary<Player, int>();
+		foreach (var entry in player_territories)
+			counts[entry.Key] = entry.Value.Count;
+		return counts;
+	}
+
 	public IReadOnlyCollection<Territory> GetMissingRegionPieces(Player player) {
 		
 		var result =  new HashSet<Territory>();
