@@ -9,7 +9,7 @@ public partial class PieChart : Control {
     private const float start_angle = -90f;
     private const int points_per_circle = 64;
     private const float border_percentage = 0.05f;
-    private const float donut_percentage = 0.6f;
+    private const float donut_percentage = 0.5f;
 
     // Private Variables //
 
