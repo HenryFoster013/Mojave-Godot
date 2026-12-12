@@ -108,6 +108,8 @@ public partial class GameMaster : Node {
 		manager.OnSubTurnChanged += SubTurnChanged;
 		manager.OnInitialPlacementTurn += InitialPlacementTurn;
 		manager.OnLocalConquestDivison += ConquestDivision;
+		manager.OnBotActionStaged += map_renderer.DrawArrowBetween;
+		manager.OnBotActionCleared += map_renderer.ClearArrow;
 		manager.OnLog += LogMessage;
 	}
 
@@ -509,6 +511,7 @@ public partial class GameMaster : Node {
 		if (game_state != State.PRIMARY && sub_turn != SubTurn.NULL)
 			return;
 
+		map_renderer.ClearArrow();
 		ClearTerritories();
 		UpdateAllUI();
 

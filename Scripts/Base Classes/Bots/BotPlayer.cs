@@ -29,7 +29,7 @@ public partial class BotPlayer : Player {
 		SelectObjectives(currency);
 		await RunPlacements();
 		await RunAttacks();
-		await EndPhase(SubTurn.FORTIFY);
+		await RunFortification();
 	}
 
 	// ---------- // ---------- // PLACEMENTS // ----------// ---------- //
@@ -65,9 +65,14 @@ public partial class BotPlayer : Player {
 			for (int i = 0; i < objective.desired_attack_order.Count; i++) {
 
 				var (source, target) = objective.desired_attack_order[i];
+				bool staged = manager.current_player == this && WiseAttack(source, target);
+				if (staged)
+					manager.StageBotAction(source, target);
 				await Pause(DELAY_ATTACK);
 
-				if (!WiseAttack(source, target))
+				if (staged && manager.current_player == this && manager.sub_turn == SubTurn.ATTACK)
+					manager.ClearBotAction();
+				if (!staged || manager.current_player != this || !WiseAttack(source, target))
 					break;
 
 				remaining_steps = objective.desired_attack_order.Skip(i + 1).ToList();
@@ -119,6 +124,50 @@ public partial class BotPlayer : Player {
 
 		float to_share = (to_exposure + 1f) / (from_exposure + to_exposure + 2f);
 		return Math.Clamp((int)MathF.Round(available * to_share), MIN_TROOPS, available);
+	}
+
+	// ---------- // ---------- // FORTIFICATION // ----------// ---------- //
+
+	private async Task RunFortification() {
+		
+		if (manager.current_player != this || manager.sub_turn != SubTurn.FORTIFY)
+			return;
+
+		var move = FindFortification();
+		if (move == null) {
+			await EndPhase(SubTurn.FORTIFY);
+			return;
+		}
+
+		var (source, target) = move.Value;
+		manager.StageBotAction(source, target);
+		await Pause(DELAY_FORTIFY);
+
+		if (manager.current_player != this || manager.sub_turn != SubTurn.FORTIFY)
+			return;
+
+		manager.ClearBotAction();
+		int amount = source.troop_count - MIN_TROOPS;
+		if (source.Owner == this && target.Owner == this && amount > 0
+			&& manager.CalculateRoutesFromTerritory(source).ContainsKey(target)) {
+			manager.SpeakFortification(source, target, amount);
+			return;
+		}
+		manager.SpeakSkip(this);
+	}
+
+	private (Territory source, Territory target)? FindFortification() {
+
+		List<Territory> owned = OwnedTerritories();
+		List<Territory> borders = owned.Where(t => EnemyNeighbours(t) > 0).OrderByDescending(ThreatScore).ToList();
+
+		foreach (Territory source in owned.Where(t => t.troop_count > MIN_TROOPS && EnemyNeighbours(t) == 0).OrderByDescending(t => t.troop_count)) {
+			var routes = manager.CalculateRoutesFromTerritory(source);
+			Territory target = borders.FirstOrDefault(routes.ContainsKey);
+			if (target != null)
+				return (source, target);
+		}
+		return null;
 	}
 
 	// ---------- // ---------- // SKIP // ----------// ---------- //

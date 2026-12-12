@@ -1321,6 +1321,14 @@ color = Color(0, 0, 0, 1)
 
 [node name="BG" parent="." unique_id=2112562202 instance=ExtResource("14_745nf")]
 
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1967475168]
+disable_3d = true
+transparent_bg = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="SubViewport" unique_id=1366550377]
+offset_right = 40.0
+offset_bottom = 40.0
+
 [connection signal="pressed" from="UI/UI Container/Troop Slider/Confirm Button" to="Game Master" method="TroopSliderTabConfirm"]
 [connection signal="pressed" from="UI/UI Container/Conquest Tab/Buttons/Manual" to="Game Master" method="SingleAttack"]
 [connection signal="pressed" from="UI/UI Container/Conquest Tab/Buttons/Blitz" to="Game Master" method="BlitzAttack"]

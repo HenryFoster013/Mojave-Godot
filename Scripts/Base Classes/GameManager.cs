@@ -41,7 +41,12 @@ public class GameManager {
 	public event Action OnSubTurnChanged;
 	public event Action<Territory, TerritoryChangeType> OnTerritoryCountChanged;
 	public event Action<Territory, Territory> OnLocalConquestDivison;
+	public event Action<Territory, Territory> OnBotActionStaged;
+	public event Action OnBotActionCleared;
 	public event Action<string> OnLog;
+
+	internal void StageBotAction(Territory source, Territory target) => OnBotActionStaged?.Invoke(source, target);
+	internal void ClearBotAction() => OnBotActionCleared?.Invoke();
 
 	public bool local_turn => current_player.type == PlayerType.LOCAL;
 	int init_placement_count, init_placement_max, init_base_troops, init_mult_troops;
