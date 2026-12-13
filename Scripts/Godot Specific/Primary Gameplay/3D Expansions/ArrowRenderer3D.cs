@@ -21,7 +21,8 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 	[ExportToolButton("Clear")] public Callable ClearButton => Callable.From(ClearArrow);
 
 	private const float NO_EDGE = 1000f;
-	private const int RENDER_PRIORITY = 100;
+	private const float OUTLINE_WIDTH = 0.008f;
+	private const int RENDER_PRIORITY = 125;
 
 	private ShaderMaterial _mat;
 	private List<Godot.Vector3> verts = new();
@@ -33,23 +34,24 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 
 	public override void _Ready() {
 		CastShadow = ShadowCastingSetting.Off;
-		EnsureMaterial();
+		BuildMaterial();
 		ClearArrow();
 	}
 
-	public void TestDraw() => Draw(TestPoints.ToList());
+	public void TestDraw(){
+		BuildMaterial();
+		Draw(TestPoints.ToList());
+	}
 
-	private void EnsureMaterial() {
-			
+	private void BuildMaterial() {
+		_mat = new ShaderMaterial {Shader = ArrowShader, RenderPriority = RENDER_PRIORITY};
+		_mat.SetShaderParameter("OutlineWidth", OUTLINE_WIDTH);
 	}
 
 	// ----- // DRAW // ----- //
 
 	public void Draw(List<Godot.Vector3> waypoints) {
-
 		if (waypoints.Count < 2) return;
-
-		_mat = new ShaderMaterial {Shader = ArrowShader, RenderPriority = RENDER_PRIORITY};
 
 		verts.Clear();
 		uvs.Clear();
@@ -113,9 +115,6 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 			Godot.Vector2 right = PerpendicularTo((b - a).Normalized()) * Width * 0.5f;
 
 			int _base = verts.Count;
-
-			// "Left" verts sit on the left edge (distance 0) and are `Width` from the right edge, and vice versa.
-			// Moving a vertex along its edge line in MergeShafts keeps these values exactly correct.
 			var on_left  = new Godot.Vector2(0f, Width);
 			var on_right = new Godot.Vector2(Width, 0f);
 
@@ -135,9 +134,6 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 
 		int quad_count = verts.Count / 4;
 
-		GD.Print($"Quad count: {quad_count}");
-
-		// a/b are the two end verts of the first quad and x/y are the two start verts of the connecting quad
 		int a_index = -1;
 		int b_index = -1;
 		int x_index = -1;
@@ -149,8 +145,6 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 			b_index = quad * 4 + 3;
 			x_index = quad * 4 + 4;
 			y_index = quad * 4 + 5;
-
-			GD.Print($"Quads {quad} and {quad + 1} combining edges...");
 
 			CheckJoin(a_index, x_index, b_index, y_index, false);
 		}
@@ -168,27 +162,19 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 		float cross = a_vec.Cross(x_vec);
 		Godot.Vector2 a_x = x_start - a_start;
 
-		GD.Print($"a_start: {a_start}, a_end: {a_end}");
-		GD.Print($"x_start: {x_start}, x_end: {x_end}");
-
 		if (Mathf.IsZeroApprox(cross)) return;
 
 		float t = a_x.Cross(x_vec) / cross;
 		float u = a_x.Cross(a_vec) / cross;
 
 		if (t >= 0f && t <= 1f && u >= 0f && u <= 1f) {
-			GD.Print("Intersection found. Merging!");
 			Godot.Vector3 intersection_point = ThreeDimensional(a_start + t * a_vec);
 			verts[a_index] = intersection_point;
 			verts[x_index] = intersection_point;
 			DrawTriangle(a_index, b_index, y_index);
 		}
 		else {
-			if(second_attempt) {
-				GD.Print("Merge Failed twice, ABORT!");
-				return;
-			}
-			GD.Print("Merge Failed, Handing over!");
+			if(second_attempt) return;
 			CheckJoin(b_index, y_index, a_index, x_index, true);
 		}
 	}
@@ -224,14 +210,12 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 		Godot.Vector2 side = PerpendicularTo(axis / length);
 		float head_half  = HeadWidth * 0.5f;
 		float shaft_half = Width * 0.5f;
-
-		float inner_half = shaft_half - Mathf.Min(OutlineWidth, shaft_half);
+		float inner_half = shaft_half - Mathf.Min(OUTLINE_WIDTH, shaft_half);
 
 		Godot.Vector2 corner_l = base_center - side * head_half;
 		Godot.Vector2 corner_r = base_center + side * head_half;
 		Godot.Vector2 inner_l  = base_center - side * inner_half;
 		Godot.Vector2 inner_r  = base_center + side * inner_half;
-
 		Godot.Vector2 SideDist(Godot.Vector2 p) => new Godot.Vector2(DistToLine(p, tip, corner_l), DistToLine(p, tip, corner_r));
 
 		void Tri(Godot.Vector2 p0, float b0, Godot.Vector2 p1, float b1, Godot.Vector2 p2, float b2) {
