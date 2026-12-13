@@ -964,11 +964,11 @@ surface_material_override/0 = ExtResource("12_lkwq1")
 
 [node name="Arrow Renderer" type="MeshInstance3D" parent="Map Renderer" unique_id=1305605108]
 script = ExtResource("18_lhtxr")
+width = 0.03
 vertical_offset = 0.03
 head_length = 0.08
-head_width = 0.11
 test_points = PackedVector3Array(0, 0, 0, 1, 0, -0.225, 1.11, 0, 0.5, 1.5, 0, 0.425)
-test_colour = Color(0, 0, 0, 0.9411765)
+test_colour = Color(1, 1, 1, 0.2509804)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1547894410]
 layer = 2

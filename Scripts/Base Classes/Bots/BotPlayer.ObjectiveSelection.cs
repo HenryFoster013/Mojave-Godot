@@ -95,7 +95,7 @@ public partial class BotPlayer : Player {
 	private IEnumerable<BotObjective> CollectOpp_SettleRegion() {
 		foreach (Region region in manager.Regions.Values) {
 
-			float ownership = Ownership(region);
+			float ownership = RegionFractionalOwnership(region);
 			if (ownership == 0f) continue;
 
 			Dictionary<Territory, int> placements = [];

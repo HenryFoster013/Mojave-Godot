@@ -343,10 +343,26 @@ public class GameManager {
 		switch (sub_turn) {
 			case SubTurn.PLACE: sub_turn = SubTurn.ATTACK; break;
 			case SubTurn.ATTACK: sub_turn = SubTurn.FORTIFY; break;
-			case SubTurn.FORTIFY: LoadTurn(); break;
+			case SubTurn.FORTIFY: EndFortify(); break;
 		}
 
 		OnUIUpdate?.Invoke();
+	}
+
+	private void EndFortify() {
+		if (GameComplete()) return;
+		LoadTurn();
+	}
+
+	private bool GameComplete() {
+		Player winner = territories.Values.FirstOrDefault()?.Owner;
+		if (winner != null && territories.Values.All(territory => territory.Owner == winner)) {
+			game_state = State.ENDGAME;
+			sub_turn = SubTurn.NULL;
+			OnLog?.Invoke($"{winner.name} has won the game.");
+			return true;
+		}
+		return false;
 	}
 
 	private void ClaimantsTurn() {
@@ -382,6 +398,8 @@ public class GameManager {
 	}
 
 	public bool SpeakSkip(Player player) {
+		if (game_state == State.ENDGAME)
+			return ErrorWrapper("SpeakSkip Fail: The game has ended.");
 		if (player != current_player) 
 			return ErrorWrapper("SpeakSkip Fail: Attempted skip from non-current player");
 		pending_conquest_from = null;

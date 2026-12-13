@@ -9,7 +9,7 @@ public static class GodotUtils {
     */
 
     public const bool FAST_BOTS = false;
-    public const bool SHOW_NAME_TAG = false;
+    public const bool SHOW_NAME_TAG = true;
 
     // ----- // CONSTANTS // ----- //
 
