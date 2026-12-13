@@ -15,6 +15,7 @@
 [ext_resource type="Theme" uid="uid://dytvaprn0wbxw" path="res://Graphics/Fonts/Cascadia_Bold.tres" id="13_7qrvb"]
 [ext_resource type="PackedScene" uid="uid://dngsgugiimoqk" path="res://Data/Prefabs/BG.tscn" id="14_745nf"]
 [ext_resource type="Texture2D" uid="uid://drqt5xs38h4qi" path="res://Graphics/Images/Gradients/Gradient_Vertical.png" id="14_lhtxr"]
+[ext_resource type="Shader" uid="uid://dpxq8jybt2qge" path="res://Scripts/Godot Specific/Shaders/Arrow_Shader.gdshader" id="14_rqd7l"]
 [ext_resource type="Texture2D" uid="uid://dambgr1sw4erq" path="res://Graphics/Images/Gradients/Tick_Icon.png" id="15_52jsp"]
 [ext_resource type="Script" uid="uid://h2bsomih40vo" path="res://Scripts/Godot Specific/UI Effects/FadeIn.cs" id="16_rqd7l"]
 [ext_resource type="Script" uid="uid://cy27fgivn4bgm" path="res://Scripts/Godot Specific/UI Effects/PieChart.cs" id="17_52jsp"]
@@ -583,6 +584,46 @@ shadow_mesh = SubResource("ArrayMesh_ek0ls")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eifla"]
 
+[sub_resource type="Shader" id="Shader_wditk"]
+code = "
+shader_type spatial;
+render_mode unshaded, cull_disabled, depth_test_disabled, shadows_disabled, blend_mix;
+
+uniform vec4 fill_colour : source_color = vec4(1.0, 0.0, 1.0, 1.0);
+uniform vec4 outline_colour : source_color = vec4(1.0);
+uniform float outline_width = 0.008;
+
+void fragment() {
+	float d = min(min(UV.x, UV.y), UV2.x);
+	float aa = max(fwidth(d), 0.00001);
+	float t = smoothstep(outline_width - aa, outline_width, d);
+	vec4 c = mix(outline_colour, fill_colour, t);
+	ALBEDO = c.rgb;
+	ALPHA = c.a;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_v8lit"]
+render_priority = 127
+shader = SubResource("Shader_wditk")
+shader_parameter/fill_colour = Color(1, 1, 1, 0.2509804)
+shader_parameter/outline_colour = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 0.008
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_hagma"]
+_surfaces = [{
+"aabb": AABB(-0.0054878048, 0.03, -0.24939024, 1.5054878, 1e-05, 0.7739404),
+"attribute_data": PackedByteArray("AAAAAM3MTD0AAHpEAAAAAM3MTD0AAAAAAAB6RAAAAAAAAAAAzcxMPQAAekQAAAAAzcxMPQAAAAAAAHpEAAAAAAAAAADNzEw9AAB6RAAAAADNzEw9AAAAAAAAekQAAAAAAAAAAM3MTD0AAHpEAAAAAM3MTD0AAAAAAAB6RAAAAAAAAAAAzcxMPQAAekQAAAAAzcxMPQAAAAAAAHpEAAAAAAAAAADNzEw9AAB6RAAAAADNzEw9AAAAAAAAekQAAAAAAAAAAAAAAAAE16M9AAAAAAAAAACAq609AAAAAAAAAACePuU8v7doPQAAAAAAAAAAAAAAAAAAAAAAAHpEAAAAAJ4+5Ty/t2g9AAB6RAAAAADBt2g9gT7lPAAAekQAAAAAAAAAAAAAAAAE16M9AAAAAMG3aD2BPuU8AAAAAAAAAACHq609AAAAAAAAAAAAAAAA"),
+"format": 34359742513,
+"index_count": 33,
+"index_data": PackedByteArray("AAABAAIAAQACAAMABAAFAAYABQAGAAcACAAJAAoACQAKAAsAAwACAAQABgAHAAkADAANAA4ADwAQABEAEgATABQA"),
+"material": SubResource("ShaderMaterial_v8lit"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 21,
+"vertex_data": PackedByteArray("C9Ozu4/C9TwNzse8C9OzO4/C9TwNzsc8Wph+P4/C9TwoYH++8bN6P4/C9TyBZEe+7imDP4/C9Tx9PWq+8bN6P4/C9TyBZEe+lb6QP4/C9Tx26vA+jeqKP4/C9TzG9QA/lb6QP4/C9Tx26vA+L6+OP4/C9TzrSAY/B1e1P4/C9Tz4w9Q+b4y2P4/C9Tym5+0+AADAP4/C9Tyamdk+U7y0P4/C9TwiMsg+iIi1P4/C9Tyuydg+AADAP4/C9Tyamdk+iIi1P4/C9Tyuydg+7lq2P4/C9Tzw4ek+AADAP4/C9Tyamdk+7lq2P4/C9Tzw4ek+Iye3P4/C9Tx8efo+")
+}]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wwtvl"]
 content_margin_left = 0.0
 content_margin_top = 0.0
@@ -963,12 +1004,12 @@ mesh = SubResource("QuadMesh_gg4i8")
 surface_material_override/0 = ExtResource("12_lkwq1")
 
 [node name="Arrow Renderer" type="MeshInstance3D" parent="Map Renderer" unique_id=1305605108]
+mesh = SubResource("ArrayMesh_hagma")
 script = ExtResource("18_lhtxr")
-width = 0.03
 vertical_offset = 0.03
 head_length = 0.08
+arrow_shader = ExtResource("14_rqd7l")
 test_points = PackedVector3Array(0, 0, 0, 1, 0, -0.225, 1.11, 0, 0.5, 1.5, 0, 0.425)
-test_colour = Color(1, 1, 1, 0.2509804)
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1547894410]
 layer = 2
