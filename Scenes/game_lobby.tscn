@@ -1,0 +1,298 @@
+[gd_scene format=3 uid="uid://cgl0bbyscn1ef"]
+
+[ext_resource type="Script" uid="uid://cgl0bbyscr1pt" path="res://Scripts/Godot Specific/Menus/GameLobby.cs" id="1_gl0bb"]
+[ext_resource type="FontFile" uid="uid://dfexgv86yefwj" path="res://Graphics/Fonts/Cascadia_Code_Bold.ttf" id="2_bold"]
+[ext_resource type="PackedScene" uid="uid://cpl0bbyscn2rw" path="res://Data/Prefabs/Lobby_Player.tscn" id="3_lp0bb"]
+[ext_resource type="FontFile" uid="uid://cp1l1pwvo4fcu" path="res://Graphics/Fonts/Cascadia_Code.ttf" id="4_regular"]
+[ext_resource type="Texture2D" uid="uid://j5l1sbm4xirs" path="res://Graphics/Images/Gradients/Grid.png" id="5_3j5j6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lobby"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.16862746, 0.42745098, 0.52941173, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lobby_hover"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.29333332, 0.5133333, 0.6, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lobby_pressed"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+bg_color = Color(0.10960784, 0.27784315, 0.34411764, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_divider"]
+bg_color = Color(0.16862746, 0.42745098, 0.52941173, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="Theme" id="Theme_lobby"]
+default_font = ExtResource("2_bold")
+default_font_size = 16
+Button/colors/font_color = Color(0.96, 0.94, 0.96, 1)
+Button/colors/font_disabled_color = Color(0.96, 0.94, 0.96, 0.45)
+Button/colors/font_hover_color = Color(0.96, 0.94, 0.96, 1)
+Button/colors/font_hover_pressed_color = Color(0.96, 0.94, 0.96, 1)
+Button/colors/font_pressed_color = Color(0.96, 0.94, 0.96, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_lobby")
+Button/styles/hover = SubResource("StyleBoxFlat_lobby_hover")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_lobby_pressed")
+Button/styles/normal = SubResource("StyleBoxFlat_lobby")
+Button/styles/pressed = SubResource("StyleBoxFlat_lobby_pressed")
+CheckBox/colors/font_color = Color(0.96, 0.94, 0.96, 1)
+CheckBox/colors/font_disabled_color = Color(0.96, 0.94, 0.96, 0.45)
+CheckBox/colors/font_hover_color = Color(0.96, 0.94, 0.96, 1)
+CheckBox/colors/font_hover_pressed_color = Color(0.96, 0.94, 0.96, 1)
+CheckBox/colors/font_pressed_color = Color(0.96, 0.94, 0.96, 1)
+CheckBox/styles/disabled = SubResource("StyleBoxFlat_lobby")
+CheckBox/styles/hover = SubResource("StyleBoxFlat_lobby_hover")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxFlat_lobby_pressed")
+CheckBox/styles/normal = SubResource("StyleBoxFlat_lobby")
+CheckBox/styles/pressed = SubResource("StyleBoxFlat_lobby_pressed")
+LineEdit/colors/caret_color = Color(0.96, 0.94, 0.96, 1)
+LineEdit/colors/font_color = Color(0.96, 0.94, 0.96, 1)
+LineEdit/colors/font_placeholder_color = Color(0.96, 0.94, 0.96, 0.6)
+LineEdit/styles/normal = SubResource("StyleBoxFlat_lobby")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_lobby")
+OptionButton/colors/font_color = Color(0.96, 0.94, 0.96, 1)
+OptionButton/colors/font_disabled_color = Color(0.96, 0.94, 0.96, 0.45)
+OptionButton/colors/font_hover_color = Color(0.96, 0.94, 0.96, 1)
+OptionButton/colors/font_hover_pressed_color = Color(0.96, 0.94, 0.96, 1)
+OptionButton/colors/font_pressed_color = Color(0.96, 0.94, 0.96, 1)
+OptionButton/styles/disabled = SubResource("StyleBoxFlat_lobby")
+OptionButton/styles/hover = SubResource("StyleBoxFlat_lobby_hover")
+OptionButton/styles/hover_pressed = SubResource("StyleBoxFlat_lobby_pressed")
+OptionButton/styles/normal = SubResource("StyleBoxFlat_lobby")
+OptionButton/styles/pressed = SubResource("StyleBoxFlat_lobby_pressed")
+Panel/styles/panel = SubResource("StyleBoxFlat_divider")
+PopupMenu/colors/font_color = Color(0.96, 0.94, 0.96, 1)
+PopupMenu/colors/font_hover_color = Color(0.96, 0.94, 0.96, 1)
+PopupMenu/styles/hover = SubResource("StyleBoxFlat_lobby_hover")
+PopupMenu/styles/panel = SubResource("StyleBoxFlat_lobby")
+
+[sub_resource type="FontVariation" id="FontVariation_placeholder"]
+base_font = ExtResource("4_regular")
+variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qb4cc"]
+bg_color = Color(0.2509804, 0.50980395, 0.6117647, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+shadow_color = Color(0, 0, 0, 0.23921569)
+shadow_size = 1
+shadow_offset = Vector2(8.1, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ybbw1"]
+texture = ExtResource("5_3j5j6")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.29610002, 0.535395, 0.63, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_78emg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1gr01"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mekis"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_or11e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jdxgv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2sgwo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bq2ht"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ribmg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cks26"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hje7b"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g0geq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dut4w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u71j5"]
+
+[node name="Game Lobby" type="Control" unique_id=2051764389 node_paths=PackedStringArray("BackButton", "ConfirmButton", "AddLocalButton", "AddBotButton", "FastBotsToggle", "TurnLabelsToggle", "NameInput", "ColourOption", "PlayerList", "MessageLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_lobby")
+script = ExtResource("1_gl0bb")
+BackButton = NodePath("Ratio Container/Margin/Layout/Buttons/Back")
+ConfirmButton = NodePath("Ratio Container/Margin/Layout/Buttons/Confirm")
+AddLocalButton = NodePath("Ratio Container/Margin/Layout/Form/Add Local")
+AddBotButton = NodePath("Ratio Container/Margin/Layout/Form/Add Bot")
+FastBotsToggle = NodePath("Ratio Container/Margin/Layout/Buttons/Fast Bots")
+TurnLabelsToggle = NodePath("Ratio Container/Margin/Layout/Buttons/Turn Labels")
+NameInput = NodePath("Ratio Container/Margin/Layout/Form/Name Input")
+ColourOption = NodePath("Ratio Container/Margin/Layout/Form/Colour Option")
+PlaceholderFont = SubResource("FontVariation_placeholder")
+PlayerList = NodePath("Ratio Container/Margin/Layout/Player List")
+MessageLabel = NodePath("Ratio Container/Margin/Layout/Message")
+PlayerRowScene = ExtResource("3_lp0bb")
+
+[node name="True Background" type="ColorRect" parent="." unique_id=1408920741]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1596, 0.3175533, 0.38, 1)
+
+[node name="Ratio Container" type="AspectRatioContainer" parent="." unique_id=1826431297]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 9.0
+offset_right = 20.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.95, 0.95)
+ratio = 1.3333333
+
+[node name="Panel" type="Panel" parent="Ratio Container" unique_id=808499134]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qb4cc")
+
+[node name="Grid" type="Panel" parent="Ratio Container" unique_id=1290388576]
+custom_minimum_size = Vector2(792, 592)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(4, 4)
+theme_override_styles/panel = SubResource("StyleBoxTexture_ybbw1")
+
+[node name="Margin" type="MarginContainer" parent="Ratio Container" unique_id=955217036]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="Layout" type="VBoxContainer" parent="Ratio Container/Margin" unique_id=1637402854]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Ratio Container/Margin/Layout" unique_id=402918675]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Create Session"
+horizontal_alignment = 1
+
+[node name="Dividing Line" type="Panel" parent="Ratio Container/Margin/Layout" unique_id=1670844097]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="Form" type="HBoxContainer" parent="Ratio Container/Margin/Layout" unique_id=1906332617]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Name Input" type="LineEdit" parent="Ratio Container/Margin/Layout/Form" unique_id=1229874401]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter name..."
+
+[node name="Colour Option" type="OptionButton" parent="Ratio Container/Margin/Layout/Form" unique_id=716042258]
+custom_minimum_size = Vector2(180, 0)
+custom_maximum_size = Vector2(180, -1)
+layout_mode = 2
+text_overrun_behavior = 5
+
+[node name="Add Local" type="Button" parent="Ratio Container/Margin/Layout/Form" unique_id=1988420176]
+custom_minimum_size = Vector2(109, 0)
+layout_mode = 2
+text = "Add Local"
+
+[node name="Add Bot" type="Button" parent="Ratio Container/Margin/Layout/Form" unique_id=843177025]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Add Bot"
+
+[node name="Player List" type="VBoxContainer" parent="Ratio Container/Margin/Layout" unique_id=2109847530]
+custom_minimum_size = Vector2(0, 374)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Message" type="Label" parent="Ratio Container/Margin/Layout" unique_id=1561230487]
+layout_mode = 2
+text = "error here lol!"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Ratio Container/Margin/Layout" unique_id=318776049]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 2
+
+[node name="Fast Bots" type="CheckBox" parent="Ratio Container/Margin/Layout/Buttons" unique_id=1992073006]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_regular")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_78emg")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1gr01")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mekis")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_or11e")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_jdxgv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2sgwo")
+text = "Fast bots"
+
+[node name="Turn Labels" type="CheckBox" parent="Ratio Container/Margin/Layout/Buttons" unique_id=1948292895]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_regular")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bq2ht")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ribmg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cks26")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_hje7b")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_g0geq")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_dut4w")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u71j5")
+text = "Turn labels"
+
+[node name="Spacer" type="Control" parent="Ratio Container/Margin/Layout/Buttons" unique_id=503152987]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Ratio Container/Margin/Layout/Buttons" unique_id=1754291003]
+custom_minimum_size = Vector2(62, 0)
+layout_mode = 2
+text = "Back"
+
+[node name="Confirm" type="Button" parent="Ratio Container/Margin/Layout/Buttons" unique_id=1021459870]
+custom_minimum_size = Vector2(122, 0)
+layout_mode = 2
+text = "Start Game"

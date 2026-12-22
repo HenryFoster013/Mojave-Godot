@@ -4,12 +4,8 @@ public static class GodotUtils {
 
     // ----- // SETTINGS // ----- //
 
-    /*
-        These need to be editible and saved in future.
-    */
-
-    public const bool FAST_BOTS = false;
-    public const bool SHOW_NAME_TAG = true;
+    public static bool FAST_BOTS = false;
+    public static bool SHOW_NAME_TAG = true;
 
     // ----- // CONSTANTS // ----- //
 

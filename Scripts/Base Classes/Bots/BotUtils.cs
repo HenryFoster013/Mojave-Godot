@@ -6,16 +6,15 @@ public static class BotUtils {
 
 	// ----- // AI DELAYS // ----- //
 
-	public const bool FAST_MODE = GodotUtils.FAST_BOTS;
-	public const float FAST_DELAY = 0.01f;
+	public const float FAST_DELAY = 0.005f;
 
-	public const float DELAY_CLAIM             = FAST_MODE ? FAST_DELAY : 0.10f;   // Seconds a bot waits before claiming a territory
-	public const float DELAY_INITIAL_PLACEMENT = FAST_MODE ? FAST_DELAY : 0.1f;   // Seconds a bot waits before placing an initial troop
-	public const float DELAY_TURN_START        = FAST_MODE ? FAST_DELAY : 1.00f;   // Seconds a bot waits before planning its turn
-	public const float DELAY_PLACEMENT         = FAST_MODE ? FAST_DELAY : 1.00f;   // Seconds a bot pauses before each troop placement
-	public const float DELAY_ATTACK            = FAST_MODE ? FAST_DELAY : 1.00f;   // Seconds a bot pauses before each attack
-	public const float DELAY_FORTIFY           = FAST_MODE ? FAST_DELAY : 1.00f;   // Seconds a bot waits before ending its fortify phase
-	public const float DELAY_PHASE_SKIP        = FAST_MODE ? FAST_DELAY : 1.00f;   // Seconds a bot waits before skipping a phase
+	public static float DELAY_CLAIM             => GodotUtils.FAST_BOTS ? FAST_DELAY : 0.10f;
+	public static float DELAY_INITIAL_PLACEMENT => GodotUtils.FAST_BOTS ? FAST_DELAY : 0.1f;
+	public static float DELAY_TURN_START        => GodotUtils.FAST_BOTS ? FAST_DELAY : 1.00f;
+	public static float DELAY_PLACEMENT         => GodotUtils.FAST_BOTS ? FAST_DELAY : 1.00f;
+	public static float DELAY_ATTACK            => GodotUtils.FAST_BOTS ? FAST_DELAY : 1.00f;
+	public static float DELAY_FORTIFY           => GodotUtils.FAST_BOTS ? FAST_DELAY : 1.00f;
+	public static float DELAY_PHASE_SKIP        => GodotUtils.FAST_BOTS ? FAST_DELAY : 1.00f;
 
 	// ----- // AI DEFAULTS // ----- //
 

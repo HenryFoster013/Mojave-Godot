@@ -57,10 +57,13 @@ public class GameManager {
 
 	// ----- // SETUP // ----- //
 
-	public void LoadJson(string json_text) {
+	public void LoadJson(string json_text, IReadOnlyList<PlayerSetup> setups = null) {
 		ResetBaseInfo();
 		BuildMap(json_text);
-		GenerateTestPlayers();
+		if (setups != null)
+			GeneratePlayers(setups);
+		else
+			GenerateTestPlayers();
 		ConsolidatePlayerIds();
 	}
 
@@ -83,6 +86,15 @@ public class GameManager {
         ];
 
 		OnLog?.Invoke("Test players created.");
+	}
+
+	private void GeneratePlayers(IReadOnlyList<PlayerSetup> setups) {
+		players = [];
+		foreach (PlayerSetup setup in setups) {
+			if (setup.Type == PlayerType.BOT) players.Add(new BotPlayer(this, setup.Name, setup.Colour));
+			else players.Add(new LocalPlayer(this, setup.Name, setup.Colour));
+		}
+		OnLog?.Invoke($"Lobby players created: {players.Count}.");
 	}
 
 	private void ConsolidatePlayerIds() {

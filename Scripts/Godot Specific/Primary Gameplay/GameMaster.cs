@@ -55,7 +55,8 @@ public partial class GameMaster : Node {
 	// ----- // SETUP // ----- //
 
 	public override async void _Ready() {
-		
+
+		GameSettings.Load();
 		GD.Print(" - Start - ");
 		UpdateTurnPopup(2f);
 		await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -79,7 +80,7 @@ public partial class GameMaster : Node {
 			return;
 		}
 		string json_text = FileAccess.GetFileAsString(map_json_path);
-		manager.LoadJson(json_text);
+		manager.LoadJson(json_text, GameLobby.selected_players);
 		GD.Print($"Loaded {Regions.Count} regions and {Territories.Count} territories from Json.");
 	}
 

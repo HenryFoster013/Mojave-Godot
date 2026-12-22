@@ -1,5 +1,7 @@
 namespace Mojave;
 
+public sealed record PlayerSetup(string Name, string Colour, PlayerType Type);
+
 public class Player {
 
     protected GameManager manager;
