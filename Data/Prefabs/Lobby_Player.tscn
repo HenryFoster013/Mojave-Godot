@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cpl0bbyrow1ab" path="res://Scripts/Godot Specific/Menus/LobbyPlayer.cs" id="1_lp0bb"]
 
-[node name="Lobby Player" type="HBoxContainer" unique_id=1573820944 node_paths=PackedStringArray("ColourSwatch", "NameLabel", "TypeLabel", "UpButton", "DownButton", "RemoveButton")]
+[node name="Lobby Player" type="HBoxContainer" unique_id=1573820944 node_paths=PackedStringArray("ColourSwatch", "NameLabel", "TypeButton", "UpButton", "DownButton", "RemoveButton")]
 theme_override_constants/separation = 8
 script = ExtResource("1_lp0bb")
 ColourSwatch = NodePath("Colour Swatch")
 NameLabel = NodePath("Name Label")
-TypeLabel = NodePath("Type Label")
+TypeButton = NodePath("Type Button")
 UpButton = NodePath("Up Button")
 DownButton = NodePath("Down Button")
 RemoveButton = NodePath("Remove Button")
@@ -21,8 +21,9 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Player"
 
-[node name="Type Label" type="Label" parent="." unique_id=1316785029]
+[node name="Type Button" type="Button" parent="." unique_id=1316785029]
 layout_mode = 2
+tooltip_text = "Click to switch between Local and Bot"
 text = "Local"
 
 [node name="Up Button" type="Button" parent="." unique_id=2012846374]

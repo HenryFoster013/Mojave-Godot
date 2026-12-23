@@ -33,13 +33,13 @@ public partial class GameLobby : Control {
 		("Sand Yellow", COLOUR_SAND_YELLOW),
 		("Arizona Gold", COLOUR_ARIZONA_GOLD),
 		("Nuclear Green", COLOUR_NUCLEAR_GREEN),
-		("Mutant Green", COLOUR_MUTANT_GREEN),
+		("Forest Green", COLOUR_MUTANT_GREEN),
 		("Quantum Blue", COLOUR_QUANTUM_BLUE),
-		("Vault Blue", COLOUR_VAULT_BLUE),
-		("Nightskin Purple", COLOUR_NIGHTSKIN_PURPLE),
+		("Ocean Blue", COLOUR_VAULT_BLUE),
+		("Royal Purple", COLOUR_NIGHTSKIN_PURPLE),
 		("Madre Rhubarb", COLOUR_MADRE_RHUBARB),
-		("Legion Red", COLOUR_LEGION_RED),
-		("Mojave Orange", COLOUR_MOJAVE_ORANGE),
+		("Blood Red", COLOUR_LEGION_RED),
+		("Dusky Orange", COLOUR_MOJAVE_ORANGE),
 	];
 
 	private readonly List<PlayerSetup> players = [];
@@ -118,6 +118,14 @@ public partial class GameLobby : Control {
 		RefreshLobby();
 	}
 
+	private void TogglePlayerType(int index) {
+		PlayerSetup player = players[index];
+		players[index] = player with {
+			Type = player.Type == PlayerType.BOT ? PlayerType.LOCAL : PlayerType.BOT,
+		};
+		RefreshPlayerRows();
+	}
+
 	// ----- // UI // ----- //
 
 	private void RefreshLobby() {
@@ -138,8 +146,16 @@ public partial class GameLobby : Control {
 				continue;
 			ColourOption.AddIconItem(Swatch(hex), colour_name, i);
 		}
-		if (ColourOption.ItemCount > 0)
+		ColourOption.Disabled = ColourOption.ItemCount == 0;
+		if (ColourOption.Disabled) {
+			ColourOption.Text = "N/A";
+			ColourOption.Icon = null;
+			ColourOption.AddThemeColorOverride("font_disabled_color", new Color(0.75f, 0.75f, 0.75f));
+		}
+		else {
+			ColourOption.RemoveThemeColorOverride("font_disabled_color");
 			ColourOption.Select(0);
+		}
 	}
 
 	private void RefreshPlayerRows() {
@@ -158,6 +174,7 @@ public partial class GameLobby : Control {
 			row.MoveUpRequested += () => MovePlayer(index, index - 1);
 			row.MoveDownRequested += () => MovePlayer(index, index + 1);
 			row.RemoveRequested += () => RemovePlayer(index);
+			row.TypeChangeRequested += () => TogglePlayerType(index);
 	}
 
 	private void ShowMessage(string text) {

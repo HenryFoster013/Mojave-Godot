@@ -149,8 +149,8 @@ BackButton = NodePath("Ratio Container/Margin/Layout/Buttons/Back")
 ConfirmButton = NodePath("Ratio Container/Margin/Layout/Buttons/Confirm")
 AddLocalButton = NodePath("Ratio Container/Margin/Layout/Form/Add Local")
 AddBotButton = NodePath("Ratio Container/Margin/Layout/Form/Add Bot")
-FastBotsToggle = NodePath("Ratio Container/Margin/Layout/Buttons/Fast Bots")
-TurnLabelsToggle = NodePath("Ratio Container/Margin/Layout/Buttons/Turn Labels")
+FastBotsToggle = NodePath("Ratio Container/Margin/Layout/Top Options/Fast Bots")
+TurnLabelsToggle = NodePath("Ratio Container/Margin/Layout/Top Options/Turn Labels")
 NameInput = NodePath("Ratio Container/Margin/Layout/Form/Name Input")
 ColourOption = NodePath("Ratio Container/Margin/Layout/Form/Colour Option")
 PlaceholderFont = SubResource("FontVariation_placeholder")
@@ -170,16 +170,18 @@ color = Color(0.1596, 0.3175533, 0.38, 1)
 
 [node name="Ratio Container" type="AspectRatioContainer" parent="." unique_id=1826431297]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 20.0
-offset_top = 9.0
-offset_right = 20.0
-offset_bottom = 9.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -280.0
+offset_right = 460.0
+offset_bottom = 360.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.95, 0.95)
+scale = Vector2(0.85, 0.85)
 ratio = 1.3333333
 
 [node name="Panel" type="Panel" parent="Ratio Container" unique_id=808499134]
@@ -206,13 +208,61 @@ theme_override_constants/margin_bottom = 30
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Title" type="Label" parent="Ratio Container/Margin/Layout" unique_id=402918675]
+[node name="New" type="Label" parent="Ratio Container/Margin/Layout" unique_id=402918675]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Create Session"
-horizontal_alignment = 1
+text = "New Session"
 
-[node name="Dividing Line" type="Panel" parent="Ratio Container/Margin/Layout" unique_id=1670844097]
+[node name="Dividing Line 1" type="Panel" parent="Ratio Container/Margin/Layout" unique_id=1670844097]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+
+[node name="Top Options" type="HBoxContainer" parent="Ratio Container/Margin/Layout" unique_id=1440169637]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Ratio Container/Margin/Layout/Top Options" unique_id=524877383]
+layout_mode = 2
+text = "Map"
+
+[node name="Map Option" type="OptionButton" parent="Ratio Container/Margin/Layout/Top Options" unique_id=2023888177]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Spacer" type="Control" parent="Ratio Container/Margin/Layout/Top Options" unique_id=503152987]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Fast Bots" type="CheckBox" parent="Ratio Container/Margin/Layout/Top Options" unique_id=1992073006]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_regular")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_78emg")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_1gr01")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mekis")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_or11e")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_jdxgv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2sgwo")
+text = "Fast bots"
+
+[node name="Spacer2" type="Control" parent="Ratio Container/Margin/Layout/Top Options" unique_id=921085174]
+custom_minimum_size = Vector2(2, 0)
+layout_mode = 2
+
+[node name="Turn Labels" type="CheckBox" parent="Ratio Container/Margin/Layout/Top Options" unique_id=1948292895]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_regular")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bq2ht")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ribmg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cks26")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_hje7b")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_g0geq")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_dut4w")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_u71j5")
+text = "Turn labels"
+
+[node name="Dividing Line 2" type="Panel" parent="Ratio Container/Margin/Layout" unique_id=1552089966]
 custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
 
@@ -258,34 +308,6 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 2
-
-[node name="Fast Bots" type="CheckBox" parent="Ratio Container/Margin/Layout/Buttons" unique_id=1992073006]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("4_regular")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_78emg")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_1gr01")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_mekis")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_or11e")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_jdxgv")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_2sgwo")
-text = "Fast bots"
-
-[node name="Turn Labels" type="CheckBox" parent="Ratio Container/Margin/Layout/Buttons" unique_id=1948292895]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("4_regular")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_bq2ht")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_ribmg")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_cks26")
-theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_hje7b")
-theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_g0geq")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_dut4w")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_u71j5")
-text = "Turn labels"
-
-[node name="Spacer" type="Control" parent="Ratio Container/Margin/Layout/Buttons" unique_id=503152987]
-layout_mode = 2
-size_flags_horizontal = 3
-mouse_filter = 2
 
 [node name="Back" type="Button" parent="Ratio Container/Margin/Layout/Buttons" unique_id=1754291003]
 custom_minimum_size = Vector2(62, 0)

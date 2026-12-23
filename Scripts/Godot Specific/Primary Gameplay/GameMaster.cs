@@ -3,7 +3,7 @@ namespace MojaveGodot;
 public partial class GameMaster : Node {
 
 	[ExportGroup(" - Primary - ")]
-	[Export] public string map_json_path = "res://Data/map_data.json";
+	[Export] public string map_json_path = "res://Data/Boards/Mojave/map_data.json";
 	[Export] public MapRenderer map_renderer;
 	[Export] public LabelManager label_manager;
 	[Export] public PlayerController player_controller;

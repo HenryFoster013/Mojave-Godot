@@ -1,0 +1,1864 @@
+{
+  "metadata": {
+    "name": "Britain and Ireland 1065",
+    "author": "Henry Foster",
+    "territoriesPerTroop": 12,
+    "initialBaseTroops": 35,
+    "initialTroopDeduction": 5
+  },
+  "regions": [
+    {
+      "id": "NORTHUMBRIA",
+      "name": "Northumbria",
+      "color": "#FFD100",
+      "bonus": 4,
+      "territoryIds": [
+        "BAMBURGH",
+        "CRAVEN",
+        "DURHAM",
+        "EAST_RIDING",
+        "HALLAMSHIRE",
+        "LANCASTER",
+        "RICHMOND",
+        "YORK"
+      ],
+      "centroid": {
+        "x": 326.3,
+        "y": 205.84
+      }
+    },
+    {
+      "id": "MERCIA",
+      "name": "Mercia",
+      "color": "#FF0000",
+      "bonus": 4,
+      "territoryIds": [
+        "CHESTER",
+        "DERBY",
+        "LEICESTER",
+        "LINCOLN",
+        "NOTTINGHAM",
+        "SHREWSBURY",
+        "STAFFORD",
+        "WARWICK",
+        "WORCESTER"
+      ],
+      "centroid": {
+        "x": 328.75,
+        "y": 143.19
+      }
+    },
+    {
+      "id": "EAST_MIDLANDS_AND_EAST_ANGLIA",
+      "name": "East Midlands and East Anglia",
+      "color": "#00C343",
+      "bonus": 4,
+      "territoryIds": [
+        "BEDFORD",
+        "CAMBRIDGE",
+        "HUNTINGDON",
+        "NORFOLK",
+        "NORTHAMPTON",
+        "OXFORD",
+        "SUFFOLK"
+      ],
+      "centroid": {
+        "x": 374.37,
+        "y": 120.74
+      }
+    },
+    {
+      "id": "LEOFWINE_S_EARLDOM",
+      "name": "Leofwine's Earldom",
+      "color": "#FF00D7",
+      "bonus": 3,
+      "territoryIds": [
+        "BUCKINGHAM",
+        "ESSEX",
+        "HERTFORD",
+        "KENT",
+        "LONDON",
+        "SURREY"
+      ],
+      "centroid": {
+        "x": 370.52,
+        "y": 83.96
+      }
+    },
+    {
+      "id": "WESSEX",
+      "name": "Wessex",
+      "color": "#AA00FF",
+      "bonus": 5,
+      "territoryIds": [
+        "BERKSHIRE",
+        "CORNWALL",
+        "DEVON",
+        "DORSET",
+        "GLOUCESTER",
+        "HAMPSHIRE",
+        "HEREFORD",
+        "SOMERSET",
+        "SUSSEX",
+        "WILTSHIRE"
+      ],
+      "centroid": {
+        "x": 305.86,
+        "y": 65.72
+      }
+    },
+    {
+      "id": "WALES",
+      "name": "Wales",
+      "color": "#FF5300",
+      "bonus": 4,
+      "territoryIds": [
+        "ANGLESEY",
+        "BRYCHEINIOG",
+        "CEREDIGION",
+        "DYFED",
+        "GWENT",
+        "GWYNEDD",
+        "MORGANNWG",
+        "PERFEDDWLAD",
+        "POWYS",
+        "YSTRAD_TYWI"
+      ],
+      "centroid": {
+        "x": 274.97,
+        "y": 120.15
+      }
+    },
+    {
+      "id": "ALBA",
+      "name": "Alba",
+      "color": "#0024FF",
+      "bonus": 5,
+      "territoryIds": [
+        "ANGUS",
+        "ATHOLL",
+        "CUMBERLAND",
+        "FIFE",
+        "GALLOWAY",
+        "LENNOX",
+        "LOTHIAN",
+        "MAR",
+        "STRATHCLYDE",
+        "STRATHEARN",
+        "TEVIOTDALE"
+      ],
+      "centroid": {
+        "x": 278.85,
+        "y": 276.27
+      }
+    },
+    {
+      "id": "MORAY_AND_THE_NORSE_NORTH",
+      "name": "Moray and the Norse North",
+      "color": "#45A2FF",
+      "bonus": 3,
+      "territoryIds": [
+        "BADENOCH",
+        "BUCHAN",
+        "CAITHNESS",
+        "MORAY",
+        "ORKNEY",
+        "ROSS",
+        "SHETLAND",
+        "SUTHERLAND"
+      ],
+      "centroid": {
+        "x": 268.93,
+        "y": 367.28
+      }
+    },
+    {
+      "id": "KINGDOM_OF_THE_ISLES",
+      "name": "Kingdom of the Isles",
+      "color": "#00FFE0",
+      "bonus": 3,
+      "territoryIds": [
+        "ARGYLL",
+        "ISLAY",
+        "LEWIS",
+        "MANN",
+        "MULL",
+        "SKYE"
+      ],
+      "centroid": {
+        "x": 221.33,
+        "y": 318.5
+      }
+    },
+    {
+      "id": "ULSTER",
+      "name": "Ulster",
+      "color": "#00FF77",
+      "bonus": 3,
+      "territoryIds": [
+        "AIRGIALLA",
+        "DAL_RIATA",
+        "FIR_MANACH",
+        "TIR_CONAILL",
+        "TIR_EOGHAIN",
+        "ULAID"
+      ],
+      "centroid": {
+        "x": 189.18,
+        "y": 222.44
+      }
+    },
+    {
+      "id": "CONNACHT_AND_MEATH",
+      "name": "Connacht and Meath",
+      "color": "#FFA0EF",
+      "bonus": 3,
+      "territoryIds": [
+        "BREGA",
+        "BREIFNE",
+        "IAR_CONNACHT",
+        "MIDE",
+        "SIL_MUIREDAIG",
+        "TIR_AMALGAID",
+        "UI_MAINE"
+      ],
+      "centroid": {
+        "x": 158.72,
+        "y": 181.82
+      }
+    },
+    {
+      "id": "LEINSTER",
+      "name": "Leinster",
+      "color": "#FFE06B",
+      "bonus": 2,
+      "territoryIds": [
+        "DUBLIN",
+        "LAIGIN",
+        "OSRAIGE",
+        "WEXFORD"
+      ],
+      "centroid": {
+        "x": 194.88,
+        "y": 141.89
+      }
+    },
+    {
+      "id": "MUNSTER",
+      "name": "Munster",
+      "color": "#B0FF00",
+      "bonus": 2,
+      "territoryIds": [
+        "DESMUMU",
+        "IARMUMU",
+        "ORMOND",
+        "THOMOND",
+        "WATERFORD"
+      ],
+      "centroid": {
+        "x": 147.0,
+        "y": 125.21
+      }
+    }
+  ],
+  "territories": [
+    {
+      "id": "AIRGIALLA",
+      "name": "Airgialla",
+      "color": "#D200FF",
+      "regionId": "ULSTER",
+      "neighborIds": [
+        "BREGA",
+        "BREIFNE",
+        "FIR_MANACH",
+        "TIR_EOGHAIN",
+        "ULAID"
+      ],
+      "centroid": {
+        "x": 197.5,
+        "y": 207.25
+      }
+    },
+    {
+      "id": "ANGLESEY",
+      "name": "Anglesey",
+      "color": "#00FF89",
+      "regionId": "WALES",
+      "neighborIds": [
+        "DUBLIN",
+        "GWYNEDD",
+        "MANN",
+        "PERFEDDWLAD"
+      ],
+      "centroid": {
+        "x": 257.5,
+        "y": 163.25
+      }
+    },
+    {
+      "id": "ANGUS",
+      "name": "Angus",
+      "color": "#0069FF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "ATHOLL",
+        "FIFE",
+        "MAR",
+        "STRATHEARN"
+      ],
+      "centroid": {
+        "x": 295.5,
+        "y": 315.0
+      }
+    },
+    {
+      "id": "ARGYLL",
+      "name": "Argyll",
+      "color": "#8300FF",
+      "regionId": "KINGDOM_OF_THE_ISLES",
+      "neighborIds": [
+        "BADENOCH",
+        "ISLAY",
+        "LENNOX",
+        "MULL"
+      ],
+      "centroid": {
+        "x": 235.75,
+        "y": 298.0
+      }
+    },
+    {
+      "id": "ATHOLL",
+      "name": "Atholl",
+      "color": "#00B8FF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "ANGUS",
+        "BADENOCH",
+        "LENNOX",
+        "MAR",
+        "MORAY",
+        "STRATHEARN"
+      ],
+      "centroid": {
+        "x": 274.5,
+        "y": 317.75
+      }
+    },
+    {
+      "id": "BADENOCH",
+      "name": "Badenoch",
+      "color": "#001AFF",
+      "regionId": "MORAY_AND_THE_NORSE_NORTH",
+      "neighborIds": [
+        "ARGYLL",
+        "ATHOLL",
+        "LENNOX",
+        "MORAY",
+        "MULL",
+        "ROSS",
+        "SKYE"
+      ],
+      "centroid": {
+        "x": 256.5,
+        "y": 333.5
+      }
+    },
+    {
+      "id": "BAMBURGH",
+      "name": "Bamburgh",
+      "color": "#FF2000",
+      "regionId": "NORTHUMBRIA",
+      "neighborIds": [
+        "DURHAM",
+        "LOTHIAN",
+        "TEVIOTDALE"
+      ],
+      "centroid": {
+        "x": 321.0,
+        "y": 260.0
+      }
+    },
+    {
+      "id": "BEDFORD",
+      "name": "Bedford",
+      "color": "#D2FF00",
+      "regionId": "EAST_MIDLANDS_AND_EAST_ANGLIA",
+      "neighborIds": [
+        "BUCKINGHAM",
+        "CAMBRIDGE",
+        "HERTFORD",
+        "HUNTINGDON",
+        "NORTHAMPTON"
+      ],
+      "centroid": {
+        "x": 355.75,
+        "y": 108.0
+      }
+    },
+    {
+      "id": "BERKSHIRE",
+      "name": "Berkshire",
+      "color": "#00FF59",
+      "regionId": "WESSEX",
+      "neighborIds": [
+        "BUCKINGHAM",
+        "GLOUCESTER",
+        "HAMPSHIRE",
+        "LONDON",
+        "OXFORD",
+        "SURREY",
+        "WILTSHIRE"
+      ],
+      "centroid": {
+        "x": 339.5,
+        "y": 79.5
+      }
+    },
+    {
+      "id": "BREGA",
+      "name": "Brega",
+      "color": "#FF009E",
+      "regionId": "CONNACHT_AND_MEATH",
+      "neighborIds": [
+        "AIRGIALLA",
+        "BREIFNE",
+        "DUBLIN",
+        "MIDE"
+      ],
+      "centroid": {
+        "x": 199.75,
+        "y": 182.0
+      }
+    },
+    {
+      "id": "BREIFNE",
+      "name": "Breifne",
+      "color": "#FF00BD",
+      "regionId": "CONNACHT_AND_MEATH",
+      "neighborIds": [
+        "AIRGIALLA",
+        "BREGA",
+        "FIR_MANACH",
+        "MIDE",
+        "SIL_MUIREDAIG"
+      ],
+      "centroid": {
+        "x": 178.75,
+        "y": 194.0
+      }
+    },
+    {
+      "id": "BRYCHEINIOG",
+      "name": "Brycheiniog",
+      "color": "#00FFF7",
+      "regionId": "WALES",
+      "neighborIds": [
+        "CEREDIGION",
+        "GWENT",
+        "HEREFORD",
+        "MORGANNWG",
+        "POWYS",
+        "YSTRAD_TYWI"
+      ],
+      "centroid": {
+        "x": 282.75,
+        "y": 110.25
+      }
+    },
+    {
+      "id": "BUCHAN",
+      "name": "Buchan",
+      "color": "#2500FF",
+      "regionId": "MORAY_AND_THE_NORSE_NORTH",
+      "neighborIds": [
+        "MAR",
+        "MORAY"
+      ],
+      "centroid": {
+        "x": 309.75,
+        "y": 350.0
+      }
+    },
+    {
+      "id": "BUCKINGHAM",
+      "name": "Buckingham",
+      "color": "#83FF00",
+      "regionId": "LEOFWINE_S_EARLDOM",
+      "neighborIds": [
+        "BEDFORD",
+        "BERKSHIRE",
+        "HERTFORD",
+        "LONDON",
+        "OXFORD"
+      ],
+      "centroid": {
+        "x": 349.0,
+        "y": 95.25
+      }
+    },
+    {
+      "id": "CAITHNESS",
+      "name": "Caithness",
+      "color": "#0500FF",
+      "regionId": "MORAY_AND_THE_NORSE_NORTH",
+      "neighborIds": [
+        "ORKNEY",
+        "SUTHERLAND"
+      ],
+      "centroid": {
+        "x": 275.5,
+        "y": 390.0
+      }
+    },
+    {
+      "id": "CAMBRIDGE",
+      "name": "Cambridge",
+      "color": "#B3FF00",
+      "regionId": "EAST_MIDLANDS_AND_EAST_ANGLIA",
+      "neighborIds": [
+        "BEDFORD",
+        "ESSEX",
+        "HERTFORD",
+        "HUNTINGDON",
+        "NORFOLK",
+        "SUFFOLK"
+      ],
+      "centroid": {
+        "x": 375.5,
+        "y": 113.5
+      }
+    },
+    {
+      "id": "CEREDIGION",
+      "name": "Ceredigion",
+      "color": "#00FF98",
+      "regionId": "WALES",
+      "neighborIds": [
+        "BRYCHEINIOG",
+        "DYFED",
+        "GWYNEDD",
+        "POWYS",
+        "YSTRAD_TYWI"
+      ],
+      "centroid": {
+        "x": 270.25,
+        "y": 120.5
+      }
+    },
+    {
+      "id": "CHESTER",
+      "name": "Chester",
+      "color": "#FF8E00",
+      "regionId": "MERCIA",
+      "neighborIds": [
+        "DERBY",
+        "HALLAMSHIRE",
+        "LANCASTER",
+        "PERFEDDWLAD",
+        "SHREWSBURY",
+        "STAFFORD"
+      ],
+      "centroid": {
+        "x": 301.0,
+        "y": 155.5
+      }
+    },
+    {
+      "id": "CORNWALL",
+      "name": "Cornwall",
+      "color": "#25FF00",
+      "regionId": "WESSEX",
+      "neighborIds": [
+        "DEVON",
+        "WATERFORD"
+      ],
+      "centroid": {
+        "x": 254.0,
+        "y": 40.0
+      }
+    },
+    {
+      "id": "CRAVEN",
+      "name": "Craven",
+      "color": "#FF1000",
+      "regionId": "NORTHUMBRIA",
+      "neighborIds": [
+        "HALLAMSHIRE",
+        "LANCASTER",
+        "RICHMOND",
+        "YORK"
+      ],
+      "centroid": {
+        "x": 318.5,
+        "y": 193.0
+      }
+    },
+    {
+      "id": "CUMBERLAND",
+      "name": "Cumberland",
+      "color": "#0089FF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "DURHAM",
+        "GALLOWAY",
+        "LANCASTER",
+        "MANN",
+        "RICHMOND",
+        "TEVIOTDALE"
+      ],
+      "centroid": {
+        "x": 294.75,
+        "y": 224.25
+      }
+    },
+    {
+      "id": "DAL_RIATA",
+      "name": "Dal Riata",
+      "color": "#E200FF",
+      "regionId": "ULSTER",
+      "neighborIds": [
+        "GALLOWAY",
+        "ISLAY",
+        "TIR_EOGHAIN",
+        "ULAID"
+      ],
+      "centroid": {
+        "x": 208.0,
+        "y": 237.25
+      }
+    },
+    {
+      "id": "DERBY",
+      "name": "Derby",
+      "color": "#FFCD00",
+      "regionId": "MERCIA",
+      "neighborIds": [
+        "CHESTER",
+        "HALLAMSHIRE",
+        "LEICESTER",
+        "NOTTINGHAM",
+        "STAFFORD"
+      ],
+      "centroid": {
+        "x": 329.5,
+        "y": 149.0
+      }
+    },
+    {
+      "id": "DESMUMU",
+      "name": "Desmumu",
+      "color": "#FF002F",
+      "regionId": "MUNSTER",
+      "neighborIds": [
+        "IARMUMU",
+        "THOMOND",
+        "WATERFORD"
+      ],
+      "centroid": {
+        "x": 146.75,
+        "y": 109.5
+      }
+    },
+    {
+      "id": "DEVON",
+      "name": "Devon",
+      "color": "#15FF00",
+      "regionId": "WESSEX",
+      "neighborIds": [
+        "CORNWALL",
+        "SOMERSET"
+      ],
+      "centroid": {
+        "x": 270.75,
+        "y": 55.0
+      }
+    },
+    {
+      "id": "DORSET",
+      "name": "Dorset",
+      "color": "#00FF1A",
+      "regionId": "WESSEX",
+      "neighborIds": [
+        "HAMPSHIRE",
+        "SOMERSET",
+        "WILTSHIRE"
+      ],
+      "centroid": {
+        "x": 310.5,
+        "y": 53.0
+      }
+    },
+    {
+      "id": "DUBLIN",
+      "name": "Dublin",
+      "color": "#FF005F",
+      "regionId": "LEINSTER",
+      "neighborIds": [
+        "ANGLESEY",
+        "BREGA",
+        "LAIGIN",
+        "MIDE"
+      ],
+      "centroid": {
+        "x": 205.0,
+        "y": 164.75
+      }
+    },
+    {
+      "id": "DURHAM",
+      "name": "Durham",
+      "color": "#FF3F00",
+      "regionId": "NORTHUMBRIA",
+      "neighborIds": [
+        "BAMBURGH",
+        "CUMBERLAND",
+        "RICHMOND",
+        "TEVIOTDALE",
+        "YORK"
+      ],
+      "centroid": {
+        "x": 323.25,
+        "y": 231.75
+      }
+    },
+    {
+      "id": "DYFED",
+      "name": "Dyfed",
+      "color": "#00FF79",
+      "regionId": "WALES",
+      "neighborIds": [
+        "CEREDIGION",
+        "WEXFORD",
+        "YSTRAD_TYWI"
+      ],
+      "centroid": {
+        "x": 252.25,
+        "y": 103.5
+      }
+    },
+    {
+      "id": "EAST_RIDING",
+      "name": "East Riding",
+      "color": "#FF6E00",
+      "regionId": "NORTHUMBRIA",
+      "neighborIds": [
+        "HALLAMSHIRE",
+        "LINCOLN",
+        "YORK"
+      ],
+      "centroid": {
+        "x": 359.25,
+        "y": 198.75
+      }
+    },
+    {
+      "id": "ESSEX",
+      "name": "Essex",
+      "color": "#44FF00",
+      "regionId": "LEOFWINE_S_EARLDOM",
+      "neighborIds": [
+        "CAMBRIDGE",
+        "HERTFORD",
+        "KENT",
+        "LONDON",
+        "SUFFOLK"
+      ],
+      "centroid": {
+        "x": 380.5,
+        "y": 97.5
+      }
+    },
+    {
+      "id": "FIFE",
+      "name": "Fife",
+      "color": "#0098FF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "ANGUS",
+        "STRATHEARN"
+      ],
+      "centroid": {
+        "x": 287.5,
+        "y": 294.5
+      }
+    },
+    {
+      "id": "FIR_MANACH",
+      "name": "Fir Manach",
+      "color": "#B300FF",
+      "regionId": "ULSTER",
+      "neighborIds": [
+        "AIRGIALLA",
+        "BREIFNE",
+        "SIL_MUIREDAIG",
+        "TIR_CONAILL",
+        "TIR_EOGHAIN"
+      ],
+      "centroid": {
+        "x": 170.5,
+        "y": 210.25
+      }
+    },
+    {
+      "id": "GALLOWAY",
+      "name": "Galloway",
+      "color": "#00D8FF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "CUMBERLAND",
+        "DAL_RIATA",
+        "MANN",
+        "STRATHCLYDE"
+      ],
+      "centroid": {
+        "x": 252.5,
+        "y": 243.5
+      }
+    },
+    {
+      "id": "GLOUCESTER",
+      "name": "Gloucester",
+      "color": "#00FF2A",
+      "regionId": "WESSEX",
+      "neighborIds": [
+        "BERKSHIRE",
+        "GWENT",
+        "HEREFORD",
+        "OXFORD",
+        "WARWICK",
+        "WILTSHIRE",
+        "WORCESTER"
+      ],
+      "centroid": {
+        "x": 317.25,
+        "y": 93.0
+      }
+    },
+    {
+      "id": "GWENT",
+      "name": "Gwent",
+      "color": "#00F7FF",
+      "regionId": "WALES",
+      "neighborIds": [
+        "BRYCHEINIOG",
+        "GLOUCESTER",
+        "HEREFORD",
+        "MORGANNWG",
+        "SOMERSET",
+        "WILTSHIRE"
+      ],
+      "centroid": {
+        "x": 293.25,
+        "y": 92.25
+      }
+    },
+    {
+      "id": "GWYNEDD",
+      "name": "Gwynedd",
+      "color": "#00FFA8",
+      "regionId": "WALES",
+      "neighborIds": [
+        "ANGLESEY",
+        "CEREDIGION",
+        "PERFEDDWLAD",
+        "POWYS"
+      ],
+      "centroid": {
+        "x": 272.0,
+        "y": 144.75
+      }
+    },
+    {
+      "id": "HALLAMSHIRE",
+      "name": "Hallamshire",
+      "color": "#FF4F00",
+      "regionId": "NORTHUMBRIA",
+      "neighborIds": [
+        "CHESTER",
+        "CRAVEN",
+        "DERBY",
+        "EAST_RIDING",
+        "LANCASTER",
+        "LINCOLN",
+        "NOTTINGHAM",
+        "YORK"
+      ],
+      "centroid": {
+        "x": 327.75,
+        "y": 174.25
+      }
+    },
+    {
+      "id": "HAMPSHIRE",
+      "name": "Hampshire",
+      "color": "#00FF4A",
+      "regionId": "WESSEX",
+      "neighborIds": [
+        "BERKSHIRE",
+        "DORSET",
+        "SURREY",
+        "WILTSHIRE"
+      ],
+      "centroid": {
+        "x": 339.25,
+        "y": 61.75
+      }
+    },
+    {
+      "id": "HEREFORD",
+      "name": "Hereford",
+      "color": "#00FF0B",
+      "regionId": "WESSEX",
+      "neighborIds": [
+        "BRYCHEINIOG",
+        "GLOUCESTER",
+        "GWENT",
+        "POWYS",
+        "SHREWSBURY",
+        "WORCESTER"
+      ],
+      "centroid": {
+        "x": 296.5,
+        "y": 113.25
+      }
+    },
+    {
+      "id": "HERTFORD",
+      "name": "Hertford",
+      "color": "#54FF00",
+      "regionId": "LEOFWINE_S_EARLDOM",
+      "neighborIds": [
+        "BEDFORD",
+        "BUCKINGHAM",
+        "CAMBRIDGE",
+        "ESSEX",
+        "LONDON"
+      ],
+      "centroid": {
+        "x": 365.75,
+        "y": 99.25
+      }
+    },
+    {
+      "id": "HUNTINGDON",
+      "name": "Huntingdon",
+      "color": "#C3FF00",
+      "regionId": "EAST_MIDLANDS_AND_EAST_ANGLIA",
+      "neighborIds": [
+        "BEDFORD",
+        "CAMBRIDGE",
+        "LEICESTER",
+        "LINCOLN",
+        "NORFOLK",
+        "NORTHAMPTON"
+      ],
+      "centroid": {
+        "x": 364.5,
+        "y": 128.5
+      }
+    },
+    {
+      "id": "IARMUMU",
+      "name": "Iarmumu",
+      "color": "#FF004F",
+      "regionId": "MUNSTER",
+      "neighborIds": [
+        "DESMUMU",
+        "THOMOND"
+      ],
+      "centroid": {
+        "x": 127.25,
+        "y": 110.0
+      }
+    },
+    {
+      "id": "IAR_CONNACHT",
+      "name": "Iar Connacht",
+      "color": "#FF00FC",
+      "regionId": "CONNACHT_AND_MEATH",
+      "neighborIds": [
+        "SIL_MUIREDAIG",
+        "TIR_AMALGAID",
+        "UI_MAINE"
+      ],
+      "centroid": {
+        "x": 131.25,
+        "y": 173.0
+      }
+    },
+    {
+      "id": "ISLAY",
+      "name": "Islay",
+      "color": "#6400FF",
+      "regionId": "KINGDOM_OF_THE_ISLES",
+      "neighborIds": [
+        "ARGYLL",
+        "DAL_RIATA",
+        "MULL"
+      ],
+      "centroid": {
+        "x": 224.75,
+        "y": 256.25
+      }
+    },
+    {
+      "id": "KENT",
+      "name": "Kent",
+      "color": "#35FF00",
+      "regionId": "LEOFWINE_S_EARLDOM",
+      "neighborIds": [
+        "ESSEX",
+        "LONDON",
+        "SUSSEX"
+      ],
+      "centroid": {
+        "x": 388.25,
+        "y": 68.5
+      }
+    },
+    {
+      "id": "LAIGIN",
+      "name": "Laigin",
+      "color": "#FF007E",
+      "regionId": "LEINSTER",
+      "neighborIds": [
+        "DUBLIN",
+        "MIDE",
+        "ORMOND",
+        "OSRAIGE",
+        "WEXFORD"
+      ],
+      "centroid": {
+        "x": 198.5,
+        "y": 148.5
+      }
+    },
+    {
+      "id": "LANCASTER",
+      "name": "Lancaster",
+      "color": "#FF0000",
+      "regionId": "NORTHUMBRIA",
+      "neighborIds": [
+        "CHESTER",
+        "CRAVEN",
+        "CUMBERLAND",
+        "HALLAMSHIRE",
+        "RICHMOND"
+      ],
+      "centroid": {
+        "x": 301.75,
+        "y": 187.75
+      }
+    },
+    {
+      "id": "LEICESTER",
+      "name": "Leicester",
+      "color": "#FFDD00",
+      "regionId": "MERCIA",
+      "neighborIds": [
+        "DERBY",
+        "HUNTINGDON",
+        "LINCOLN",
+        "NORTHAMPTON",
+        "NOTTINGHAM",
+        "STAFFORD",
+        "WARWICK"
+      ],
+      "centroid": {
+        "x": 341.75,
+        "y": 134.5
+      }
+    },
+    {
+      "id": "LENNOX",
+      "name": "Lennox",
+      "color": "#00E7FF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "ARGYLL",
+        "ATHOLL",
+        "BADENOCH",
+        "STRATHCLYDE",
+        "STRATHEARN"
+      ],
+      "centroid": {
+        "x": 252.5,
+        "y": 300.25
+      }
+    },
+    {
+      "id": "LEWIS",
+      "name": "Lewis",
+      "color": "#4400FF",
+      "regionId": "KINGDOM_OF_THE_ISLES",
+      "neighborIds": [
+        "SKYE",
+        "SUTHERLAND"
+      ],
+      "centroid": {
+        "x": 202.0,
+        "y": 384.25
+      }
+    },
+    {
+      "id": "LINCOLN",
+      "name": "Lincoln",
+      "color": "#FFFC00",
+      "regionId": "MERCIA",
+      "neighborIds": [
+        "EAST_RIDING",
+        "HALLAMSHIRE",
+        "HUNTINGDON",
+        "LEICESTER",
+        "NORFOLK",
+        "NOTTINGHAM"
+      ],
+      "centroid": {
+        "x": 365.5,
+        "y": 159.75
+      }
+    },
+    {
+      "id": "LONDON",
+      "name": "London",
+      "color": "#64FF00",
+      "regionId": "LEOFWINE_S_EARLDOM",
+      "neighborIds": [
+        "BERKSHIRE",
+        "BUCKINGHAM",
+        "ESSEX",
+        "HERTFORD",
+        "KENT",
+        "SURREY",
+        "SUSSEX"
+      ],
+      "centroid": {
+        "x": 367.0,
+        "y": 84.25
+      }
+    },
+    {
+      "id": "LOTHIAN",
+      "name": "Lothian",
+      "color": "#0079FF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "BAMBURGH",
+        "STRATHCLYDE",
+        "STRATHEARN",
+        "TEVIOTDALE"
+      ],
+      "centroid": {
+        "x": 287.25,
+        "y": 275.75
+      }
+    },
+    {
+      "id": "MANN",
+      "name": "Mann",
+      "color": "#9300FF",
+      "regionId": "KINGDOM_OF_THE_ISLES",
+      "neighborIds": [
+        "ANGLESEY",
+        "CUMBERLAND",
+        "GALLOWAY",
+        "ULAID"
+      ],
+      "centroid": {
+        "x": 255.25,
+        "y": 207.25
+      }
+    },
+    {
+      "id": "MAR",
+      "name": "Mar",
+      "color": "#0059FF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "ANGUS",
+        "ATHOLL",
+        "BUCHAN",
+        "MORAY"
+      ],
+      "centroid": {
+        "x": 298.0,
+        "y": 334.5
+      }
+    },
+    {
+      "id": "MIDE",
+      "name": "Mide",
+      "color": "#FF00AE",
+      "regionId": "CONNACHT_AND_MEATH",
+      "neighborIds": [
+        "BREGA",
+        "BREIFNE",
+        "DUBLIN",
+        "LAIGIN",
+        "ORMOND",
+        "SIL_MUIREDAIG",
+        "UI_MAINE"
+      ],
+      "centroid": {
+        "x": 179.0,
+        "y": 168.0
+      }
+    },
+    {
+      "id": "MORAY",
+      "name": "Moray",
+      "color": "#000BFF",
+      "regionId": "MORAY_AND_THE_NORSE_NORTH",
+      "neighborIds": [
+        "ATHOLL",
+        "BADENOCH",
+        "BUCHAN",
+        "MAR",
+        "ROSS"
+      ],
+      "centroid": {
+        "x": 278.75,
+        "y": 346.0
+      }
+    },
+    {
+      "id": "MORGANNWG",
+      "name": "Morgannwg",
+      "color": "#00FFC8",
+      "regionId": "WALES",
+      "neighborIds": [
+        "BRYCHEINIOG",
+        "GWENT",
+        "YSTRAD_TYWI"
+      ],
+      "centroid": {
+        "x": 280.0,
+        "y": 88.0
+      }
+    },
+    {
+      "id": "MULL",
+      "name": "Mull",
+      "color": "#7400FF",
+      "regionId": "KINGDOM_OF_THE_ISLES",
+      "neighborIds": [
+        "ARGYLL",
+        "BADENOCH",
+        "ISLAY",
+        "SKYE"
+      ],
+      "centroid": {
+        "x": 228.75,
+        "y": 319.75
+      }
+    },
+    {
+      "id": "NORFOLK",
+      "name": "Norfolk",
+      "color": "#A3FF00",
+      "regionId": "EAST_MIDLANDS_AND_EAST_ANGLIA",
+      "neighborIds": [
+        "CAMBRIDGE",
+        "HUNTINGDON",
+        "LINCOLN",
+        "SUFFOLK"
+      ],
+      "centroid": {
+        "x": 396.25,
+        "y": 136.75
+      }
+    },
+    {
+      "id": "NORTHAMPTON",
+      "name": "Northampton",
+      "color": "#E2FF00",
+      "regionId": "EAST_MIDLANDS_AND_EAST_ANGLIA",
+      "neighborIds": [
+        "BEDFORD",
+        "HUNTINGDON",
+        "LEICESTER",
+        "OXFORD",
+        "WARWICK"
+      ],
+      "centroid": {
+        "x": 345.0,
+        "y": 117.25
+      }
+    },
+    {
+      "id": "NOTTINGHAM",
+      "name": "Nottingham",
+      "color": "#FFED00",
+      "regionId": "MERCIA",
+      "neighborIds": [
+        "DERBY",
+        "HALLAMSHIRE",
+        "LEICESTER",
+        "LINCOLN"
+      ],
+      "centroid": {
+        "x": 344.75,
+        "y": 153.5
+      }
+    },
+    {
+      "id": "ORKNEY",
+      "name": "Orkney",
+      "color": "#1500FF",
+      "regionId": "MORAY_AND_THE_NORSE_NORTH",
+      "neighborIds": [
+        "CAITHNESS",
+        "SHETLAND"
+      ],
+      "centroid": {
+        "x": 286.75,
+        "y": 421.75
+      }
+    },
+    {
+      "id": "ORMOND",
+      "name": "Ormond",
+      "color": "#FF0020",
+      "regionId": "MUNSTER",
+      "neighborIds": [
+        "LAIGIN",
+        "MIDE",
+        "OSRAIGE",
+        "THOMOND",
+        "UI_MAINE",
+        "WATERFORD"
+      ],
+      "centroid": {
+        "x": 164.75,
+        "y": 144.5
+      }
+    },
+    {
+      "id": "OSRAIGE",
+      "name": "Osraige",
+      "color": "#FF008E",
+      "regionId": "LEINSTER",
+      "neighborIds": [
+        "LAIGIN",
+        "ORMOND",
+        "WATERFORD",
+        "WEXFORD"
+      ],
+      "centroid": {
+        "x": 182.75,
+        "y": 135.0
+      }
+    },
+    {
+      "id": "OXFORD",
+      "name": "Oxford",
+      "color": "#F2FF00",
+      "regionId": "EAST_MIDLANDS_AND_EAST_ANGLIA",
+      "neighborIds": [
+        "BERKSHIRE",
+        "BUCKINGHAM",
+        "GLOUCESTER",
+        "NORTHAMPTON",
+        "WARWICK"
+      ],
+      "centroid": {
+        "x": 333.75,
+        "y": 100.0
+      }
+    },
+    {
+      "id": "PERFEDDWLAD",
+      "name": "Perfeddwlad",
+      "color": "#00FFD8",
+      "regionId": "WALES",
+      "neighborIds": [
+        "ANGLESEY",
+        "CHESTER",
+        "GWYNEDD",
+        "POWYS",
+        "SHREWSBURY"
+      ],
+      "centroid": {
+        "x": 283.0,
+        "y": 157.0
+      }
+    },
+    {
+      "id": "POWYS",
+      "name": "Powys",
+      "color": "#00FFE7",
+      "regionId": "WALES",
+      "neighborIds": [
+        "BRYCHEINIOG",
+        "CEREDIGION",
+        "GWYNEDD",
+        "HEREFORD",
+        "PERFEDDWLAD",
+        "SHREWSBURY"
+      ],
+      "centroid": {
+        "x": 285.0,
+        "y": 128.75
+      }
+    },
+    {
+      "id": "RICHMOND",
+      "name": "Richmond",
+      "color": "#FF2F00",
+      "regionId": "NORTHUMBRIA",
+      "neighborIds": [
+        "CRAVEN",
+        "CUMBERLAND",
+        "DURHAM",
+        "LANCASTER",
+        "YORK"
+      ],
+      "centroid": {
+        "x": 318.25,
+        "y": 210.75
+      }
+    },
+    {
+      "id": "ROSS",
+      "name": "Ross",
+      "color": "#003AFF",
+      "regionId": "MORAY_AND_THE_NORSE_NORTH",
+      "neighborIds": [
+        "BADENOCH",
+        "MORAY",
+        "SKYE",
+        "SUTHERLAND"
+      ],
+      "centroid": {
+        "x": 243.5,
+        "y": 354.5
+      }
+    },
+    {
+      "id": "SHETLAND",
+      "name": "Shetland",
+      "color": "#3500FF",
+      "regionId": "MORAY_AND_THE_NORSE_NORTH",
+      "neighborIds": [
+        "ORKNEY"
+      ],
+      "centroid": {
+        "x": 337.75,
+        "y": 476.0
+      }
+    },
+    {
+      "id": "SHREWSBURY",
+      "name": "Shrewsbury",
+      "color": "#FF7E00",
+      "regionId": "MERCIA",
+      "neighborIds": [
+        "CHESTER",
+        "HEREFORD",
+        "PERFEDDWLAD",
+        "POWYS",
+        "STAFFORD",
+        "WORCESTER"
+      ],
+      "centroid": {
+        "x": 300.0,
+        "y": 137.75
+      }
+    },
+    {
+      "id": "SIL_MUIREDAIG",
+      "name": "Sil Muiredaig",
+      "color": "#FF00CD",
+      "regionId": "CONNACHT_AND_MEATH",
+      "neighborIds": [
+        "BREIFNE",
+        "FIR_MANACH",
+        "IAR_CONNACHT",
+        "MIDE",
+        "TIR_AMALGAID",
+        "UI_MAINE"
+      ],
+      "centroid": {
+        "x": 154.0,
+        "y": 189.75
+      }
+    },
+    {
+      "id": "SKYE",
+      "name": "Skye",
+      "color": "#5400FF",
+      "regionId": "KINGDOM_OF_THE_ISLES",
+      "neighborIds": [
+        "BADENOCH",
+        "LEWIS",
+        "MULL",
+        "ROSS"
+      ],
+      "centroid": {
+        "x": 208.25,
+        "y": 346.5
+      }
+    },
+    {
+      "id": "SOMERSET",
+      "name": "Somerset",
+      "color": "#05FF00",
+      "regionId": "WESSEX",
+      "neighborIds": [
+        "DEVON",
+        "DORSET",
+        "GWENT",
+        "WILTSHIRE"
+      ],
+      "centroid": {
+        "x": 293.5,
+        "y": 60.75
+      }
+    },
+    {
+      "id": "STAFFORD",
+      "name": "Stafford",
+      "color": "#FFAE00",
+      "regionId": "MERCIA",
+      "neighborIds": [
+        "CHESTER",
+        "DERBY",
+        "LEICESTER",
+        "SHREWSBURY",
+        "WARWICK",
+        "WORCESTER"
+      ],
+      "centroid": {
+        "x": 316.0,
+        "y": 143.0
+      }
+    },
+    {
+      "id": "STRATHCLYDE",
+      "name": "Strathclyde",
+      "color": "#00C8FF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "GALLOWAY",
+        "LENNOX",
+        "LOTHIAN",
+        "STRATHEARN",
+        "TEVIOTDALE"
+      ],
+      "centroid": {
+        "x": 267.75,
+        "y": 267.75
+      }
+    },
+    {
+      "id": "STRATHEARN",
+      "name": "Strathearn",
+      "color": "#00A8FF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "ANGUS",
+        "ATHOLL",
+        "FIFE",
+        "LENNOX",
+        "LOTHIAN",
+        "STRATHCLYDE"
+      ],
+      "centroid": {
+        "x": 271.0,
+        "y": 300.75
+      }
+    },
+    {
+      "id": "SUFFOLK",
+      "name": "Suffolk",
+      "color": "#93FF00",
+      "regionId": "EAST_MIDLANDS_AND_EAST_ANGLIA",
+      "neighborIds": [
+        "CAMBRIDGE",
+        "ESSEX",
+        "NORFOLK"
+      ],
+      "centroid": {
+        "x": 393.5,
+        "y": 113.75
+      }
+    },
+    {
+      "id": "SURREY",
+      "name": "Surrey",
+      "color": "#74FF00",
+      "regionId": "LEOFWINE_S_EARLDOM",
+      "neighborIds": [
+        "BERKSHIRE",
+        "HAMPSHIRE",
+        "LONDON",
+        "SUSSEX"
+      ],
+      "centroid": {
+        "x": 358.5,
+        "y": 71.0
+      }
+    },
+    {
+      "id": "SUSSEX",
+      "name": "Sussex",
+      "color": "#00FF69",
+      "regionId": "WESSEX",
+      "neighborIds": [
+        "KENT",
+        "LONDON",
+        "SURREY"
+      ],
+      "centroid": {
+        "x": 371.25,
+        "y": 60.5
+      }
+    },
+    {
+      "id": "SUTHERLAND",
+      "name": "Sutherland",
+      "color": "#002AFF",
+      "regionId": "MORAY_AND_THE_NORSE_NORTH",
+      "neighborIds": [
+        "CAITHNESS",
+        "LEWIS",
+        "ROSS"
+      ],
+      "centroid": {
+        "x": 253.25,
+        "y": 379.5
+      }
+    },
+    {
+      "id": "TEVIOTDALE",
+      "name": "Teviotdale",
+      "color": "#004AFF",
+      "regionId": "ALBA",
+      "neighborIds": [
+        "BAMBURGH",
+        "CUMBERLAND",
+        "DURHAM",
+        "LOTHIAN",
+        "STRATHCLYDE"
+      ],
+      "centroid": {
+        "x": 299.0,
+        "y": 255.5
+      }
+    },
+    {
+      "id": "THOMOND",
+      "name": "Thomond",
+      "color": "#FF003F",
+      "regionId": "MUNSTER",
+      "neighborIds": [
+        "DESMUMU",
+        "IARMUMU",
+        "ORMOND",
+        "UI_MAINE"
+      ],
+      "centroid": {
+        "x": 142.25,
+        "y": 148.75
+      }
+    },
+    {
+      "id": "TIR_AMALGAID",
+      "name": "Tir Amalgaid",
+      "color": "#FF00ED",
+      "regionId": "CONNACHT_AND_MEATH",
+      "neighborIds": [
+        "IAR_CONNACHT",
+        "SIL_MUIREDAIG"
+      ],
+      "centroid": {
+        "x": 127.0,
+        "y": 199.25
+      }
+    },
+    {
+      "id": "TIR_CONAILL",
+      "name": "Tir Conaill",
+      "color": "#A300FF",
+      "regionId": "ULSTER",
+      "neighborIds": [
+        "FIR_MANACH",
+        "TIR_EOGHAIN"
+      ],
+      "centroid": {
+        "x": 165.75,
+        "y": 232.25
+      }
+    },
+    {
+      "id": "TIR_EOGHAIN",
+      "name": "Tir Eoghain",
+      "color": "#C300FF",
+      "regionId": "ULSTER",
+      "neighborIds": [
+        "AIRGIALLA",
+        "DAL_RIATA",
+        "FIR_MANACH",
+        "TIR_CONAILL",
+        "ULAID"
+      ],
+      "centroid": {
+        "x": 189.5,
+        "y": 229.5
+      }
+    },
+    {
+      "id": "UI_MAINE",
+      "name": "Ui Maine",
+      "color": "#FF00DD",
+      "regionId": "CONNACHT_AND_MEATH",
+      "neighborIds": [
+        "IAR_CONNACHT",
+        "MIDE",
+        "ORMOND",
+        "SIL_MUIREDAIG",
+        "THOMOND"
+      ],
+      "centroid": {
+        "x": 155.0,
+        "y": 166.25
+      }
+    },
+    {
+      "id": "ULAID",
+      "name": "Ulaid",
+      "color": "#F200FF",
+      "regionId": "ULSTER",
+      "neighborIds": [
+        "AIRGIALLA",
+        "DAL_RIATA",
+        "MANN",
+        "TIR_EOGHAIN"
+      ],
+      "centroid": {
+        "x": 217.75,
+        "y": 214.75
+      }
+    },
+    {
+      "id": "WARWICK",
+      "name": "Warwick",
+      "color": "#FFBD00",
+      "regionId": "MERCIA",
+      "neighborIds": [
+        "GLOUCESTER",
+        "LEICESTER",
+        "NORTHAMPTON",
+        "OXFORD",
+        "STAFFORD",
+        "WORCESTER"
+      ],
+      "centroid": {
+        "x": 329.25,
+        "y": 119.75
+      }
+    },
+    {
+      "id": "WATERFORD",
+      "name": "Waterford",
+      "color": "#FF0010",
+      "regionId": "MUNSTER",
+      "neighborIds": [
+        "CORNWALL",
+        "DESMUMU",
+        "ORMOND",
+        "OSRAIGE",
+        "WEXFORD"
+      ],
+      "centroid": {
+        "x": 169.25,
+        "y": 115.25
+      }
+    },
+    {
+      "id": "WEXFORD",
+      "name": "Wexford",
+      "color": "#FF006E",
+      "regionId": "LEINSTER",
+      "neighborIds": [
+        "DYFED",
+        "LAIGIN",
+        "OSRAIGE",
+        "WATERFORD"
+      ],
+      "centroid": {
+        "x": 196.75,
+        "y": 124.5
+      }
+    },
+    {
+      "id": "WILTSHIRE",
+      "name": "Wiltshire",
+      "color": "#00FF3A",
+      "regionId": "WESSEX",
+      "neighborIds": [
+        "BERKSHIRE",
+        "DORSET",
+        "GLOUCESTER",
+        "GWENT",
+        "HAMPSHIRE",
+        "SOMERSET"
+      ],
+      "centroid": {
+        "x": 320.25,
+        "y": 72.5
+      }
+    },
+    {
+      "id": "WORCESTER",
+      "name": "Worcester",
+      "color": "#FF9E00",
+      "regionId": "MERCIA",
+      "neighborIds": [
+        "GLOUCESTER",
+        "HEREFORD",
+        "SHREWSBURY",
+        "STAFFORD",
+        "WARWICK"
+      ],
+      "centroid": {
+        "x": 310.25,
+        "y": 116.5
+      }
+    },
+    {
+      "id": "YORK",
+      "name": "York",
+      "color": "#FF5F00",
+      "regionId": "NORTHUMBRIA",
+      "neighborIds": [
+        "CRAVEN",
+        "DURHAM",
+        "EAST_RIDING",
+        "HALLAMSHIRE",
+        "RICHMOND"
+      ],
+      "centroid": {
+        "x": 342.75,
+        "y": 198.5
+      }
+    },
+    {
+      "id": "YSTRAD_TYWI",
+      "name": "Ystrad Tywi",
+      "color": "#00FFB8",
+      "regionId": "WALES",
+      "neighborIds": [
+        "BRYCHEINIOG",
+        "CEREDIGION",
+        "DYFED",
+        "MORGANNWG"
+      ],
+      "centroid": {
+        "x": 269.25,
+        "y": 101.25
+      }
+    }
+  ]
+}
