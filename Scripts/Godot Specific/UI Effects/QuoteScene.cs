@@ -5,7 +5,7 @@ public partial class QuoteScene : Node {
     [Export] public RichTextLabel QuoteLabel;
     [Export] public ColorRect CoveringColourRect;
 
-    const string NEXT_SCENE = "res://Scenes/base_game.tscn";
+    const string NEXT_SCENE = "res://Scenes/main_menu.tscn";
     const string PATH = "res://Data/quotes.txt";
     const float FADETIME = 2.0f;
     const float PAUSETIME = 2.0f;

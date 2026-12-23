@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cpl0bbyscn2rw"]
+
+[ext_resource type="Script" uid="uid://cpl0bbyrow1ab" path="res://Scripts/Godot Specific/Menus/LobbyPlayer.cs" id="1_lp0bb"]
+
+[node name="Lobby Player" type="HBoxContainer" unique_id=1573820944 node_paths=PackedStringArray("ColourSwatch", "NameLabel", "TypeButton", "UpButton", "DownButton", "RemoveButton")]
+theme_override_constants/separation = 8
+script = ExtResource("1_lp0bb")
+ColourSwatch = NodePath("Colour Swatch")
+NameLabel = NodePath("Name Label")
+TypeButton = NodePath("Type Button")
+UpButton = NodePath("Up Button")
+DownButton = NodePath("Down Button")
+RemoveButton = NodePath("Remove Button")
+
+[node name="Colour Swatch" type="ColorRect" parent="." unique_id=1097364285]
+custom_minimum_size = Vector2(8, 16)
+layout_mode = 2
+
+[node name="Name Label" type="Label" parent="." unique_id=1952081473]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Player"
+
+[node name="Type Button" type="Button" parent="." unique_id=1316785029]
+layout_mode = 2
+tooltip_text = "Click to switch between Local and Bot"
+text = "Local"
+
+[node name="Up Button" type="Button" parent="." unique_id=2012846374]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "▲"
+
+[node name="Down Button" type="Button" parent="." unique_id=708394615]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "▼"
+
+[node name="Remove Button" type="Button" parent="." unique_id=1861057236]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "X"

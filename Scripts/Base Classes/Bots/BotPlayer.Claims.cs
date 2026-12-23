@@ -14,13 +14,13 @@ public partial class BotPlayer : Player {
 	}
 
 	private Territory ChooseClaim() {
-		List<Territory> our_pieces = Free(manager.GetMissingRegionPieces(this));
+		List<Territory> our_pieces = UnclaimedTerritories(manager.GetMissingRegionPieces(this));
 		if (our_pieces.Count > 0)
-			return Pick(our_pieces);
+			return PickAtRandom(our_pieces);
 
-		List<Territory> their_pieces = Free(manager.GetOtherMissingRegionPieces(this));
+		List<Territory> their_pieces = UnclaimedTerritories(manager.GetOtherMissingRegionPieces(this));
 		if (their_pieces.Count > 0 && random.Next(C_TOTAL_DECISION_CHANCE) < C_IMMENENT_DISRUPTION_CHANCE)
-			return Pick(their_pieces);
+			return PickAtRandom(their_pieces);
 
 		if (manager.GetPlayerTerritories(this).Count == 0 || random.Next(C_TOTAL_DECISION_CHANCE) < C_MISTAKE_CHANCE)
 			return RandomFreeTerritory();
@@ -31,6 +31,6 @@ public partial class BotPlayer : Player {
 		return DisruptiveFreeTerritory() ?? RandomFreeTerritory();
 	}
 
-	private Territory RandomFreeTerritory() => Pick(FreeTerritories());
+	private Territory RandomFreeTerritory() => PickAtRandom(FreeTerritories());
 	private Territory DisruptiveFreeTerritory() => GameManager.Shuffle(FreeTerritories()).FirstOrDefault(t => t.neighbours.Any(IsEnemy));
 }

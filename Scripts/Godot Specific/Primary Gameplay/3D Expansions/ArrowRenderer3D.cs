@@ -4,43 +4,48 @@ namespace MojaveGodot;
 public partial class ArrowRenderer3D : MeshInstance3D {
 	
 	[ExportGroup("Body")]
-	[Export] public float width = 0.05f;
-	[Export] public float vertical_offset = 0.1f;
+	[Export] public float Width = 0.05f;
+	[Export] public float VerticalOffset = 0.1f;
 
 	[ExportGroup("Head")]
-	[Export] public float head_length = 0.1f;
-	[Export] public float head_width = 0.1f;
+	[Export] public float HeadLength = 0.1f;
+	[Export] public float HeadWidth = 0.1f;
+
+	[ExportGroup("Shader")]
+	[Export] public Shader ArrowShader;
 
 	[ExportGroup("Testing")]
-	[Export] public Godot.Vector3[] test_points;
-	[Export] public Color test_colour = new Color(1.0f, 0f, 1f, 1.0f);
+	[Export] public Godot.Vector3[] TestPoints;
 
 	[ExportToolButton("Draw")] public Callable DrawButton => Callable.From(TestDraw);
 	[ExportToolButton("Clear")] public Callable ClearButton => Callable.From(ClearArrow);
 
-	private StandardMaterial3D _mat;
+	private const float NO_EDGE = 1000f;
+	private const float OUTLINE_WIDTH = 0.008f;
+	private const int RENDER_PRIORITY = 125;
+
+	private ShaderMaterial _mat;
 	private List<Godot.Vector3> verts = new();
+	private List<Godot.Vector2> uvs = new();
+	private List<Godot.Vector2> uvs2 = new();
 	private List<int> indices = new();
 
 	// ----- // START // ----- //
 
 	public override void _Ready() {
-		ApplyTestingMaterial();
+		CastShadow = ShadowCastingSetting.Off;
+		BuildMaterial();
 		ClearArrow();
 	}
 
-	public void TestDraw() {
-		ApplyTestingMaterial();
-		Draw(test_points.ToList());
+	public void TestDraw(){
+		BuildMaterial();
+		Draw(TestPoints.ToList());
 	}
 
-	private void ApplyTestingMaterial() {
-		_mat = new StandardMaterial3D {
-			ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-			AlbedoColor = test_colour,
-			CullMode = BaseMaterial3D.CullModeEnum.Disabled,
-			Transparency = BaseMaterial3D.TransparencyEnum.Alpha
-		};
+	private void BuildMaterial() {
+		_mat = new ShaderMaterial {Shader = ArrowShader, RenderPriority = RENDER_PRIORITY};
+		_mat.SetShaderParameter("OutlineWidth", OUTLINE_WIDTH);
 	}
 
 	// ----- // DRAW // ----- //
@@ -49,10 +54,12 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 		if (waypoints.Count < 2) return;
 
 		verts.Clear();
+		uvs.Clear();
+		uvs2.Clear();
 		indices.Clear();
 
 		List<Godot.Vector2> flattened_points = waypoints.Select(p => new Godot.Vector2(p.X, p.Z)).ToList();
-		List<Godot.Vector2> headless_points = TrimTip(flattened_points, head_length);
+		List<Godot.Vector2> headless_points = TrimTip(flattened_points, HeadLength);
 
 		AppendShafts(headless_points);
 		if(waypoints.Count > 2) // Needs more than one quad
@@ -62,6 +69,8 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 		var arrays = new Godot.Collections.Array();
 		arrays.Resize((int)Mesh.ArrayType.Max);
 		arrays[(int)Mesh.ArrayType.Vertex] = verts.ToArray();
+		arrays[(int)Mesh.ArrayType.TexUV]  = uvs.ToArray();
+		arrays[(int)Mesh.ArrayType.TexUV2] = uvs2.ToArray();
 		arrays[(int)Mesh.ArrayType.Index]  = indices.ToArray();
 
 		var array_mesh = new ArrayMesh();
@@ -74,14 +83,26 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 
 	// ----- // HELPERS // ----- //
 
-	private Godot.Vector3 ThreeDimensional(Godot.Vector2 p) => new Godot.Vector3(p.X, vertical_offset, p.Y);
+	private Godot.Vector3 ThreeDimensional(Godot.Vector2 p) => new Godot.Vector3(p.X, VerticalOffset, p.Y);
 	private Godot.Vector2 TwoDimensional(Godot.Vector3 p) => new Godot.Vector2(p.X, p.Z);
 	private Godot.Vector2 PerpendicularTo(Godot.Vector2 dir) => new Godot.Vector2(-dir.Y, dir.X);
+
+	private static float DistToLine(Godot.Vector2 p, Godot.Vector2 a, Godot.Vector2 b) {
+		Godot.Vector2 ab = b - a;
+		return Mathf.Abs(ab.Cross(p - a)) / ab.Length();
+	}
 
 	// ----- // MESH BUILDING // ----- //
 
 	private void DrawTriangle(int index_a, int index_b, int index_c) {
 		indices.AddRange(new[] { index_a, index_b, index_c });
+	}
+
+	private int AddVertex(Godot.Vector2 p, Godot.Vector2 side_dist, float base_dist) {
+		verts.Add(ThreeDimensional(p));
+		uvs.Add(side_dist);
+		uvs2.Add(new Godot.Vector2(base_dist, 0f));
+		return verts.Count - 1;
 	}
 
 	// First iteration, adding the quad shafts //
@@ -91,11 +112,16 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 		for (int i = 0; i < polyline.Count - 1; i++) {
 			Godot.Vector2 a = polyline[i];
 			Godot.Vector2 b = polyline[i + 1];
-			Godot.Vector2 right = PerpendicularTo((b - a).Normalized()) * width * 0.5f;
+			Godot.Vector2 right = PerpendicularTo((b - a).Normalized()) * Width * 0.5f;
 
 			int _base = verts.Count;
+			var on_left  = new Godot.Vector2(0f, Width);
+			var on_right = new Godot.Vector2(Width, 0f);
 
-			verts.AddRange(new[] { ThreeDimensional(a - right), ThreeDimensional(a + right), ThreeDimensional(b - right), ThreeDimensional(b + right) });
+			AddVertex(a - right, on_left,  NO_EDGE);
+			AddVertex(a + right, on_right, NO_EDGE);
+			AddVertex(b - right, on_left,  NO_EDGE);
+			AddVertex(b + right, on_right, NO_EDGE);
 
 			DrawTriangle(_base, _base + 1, _base + 2);
 			DrawTriangle(_base + 1, _base + 2, _base + 3);
@@ -108,9 +134,6 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 
 		int quad_count = verts.Count / 4;
 
-		GD.Print($"Quad count: {quad_count}");
-
-		// a/b are the two end verts of the first quad and x/y are the two start verts of the connecting quad
 		int a_index = -1;
 		int b_index = -1;
 		int x_index = -1;
@@ -122,8 +145,6 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 			b_index = quad * 4 + 3;
 			x_index = quad * 4 + 4;
 			y_index = quad * 4 + 5;
-
-			GD.Print($"Quads {quad} and {quad + 1} combining edges...");
 
 			CheckJoin(a_index, x_index, b_index, y_index, false);
 		}
@@ -141,27 +162,19 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 		float cross = a_vec.Cross(x_vec);
 		Godot.Vector2 a_x = x_start - a_start;
 
-		GD.Print($"a_start: {a_start}, a_end: {a_end}");
-		GD.Print($"x_start: {x_start}, x_end: {x_end}");
-
 		if (Mathf.IsZeroApprox(cross)) return;
 
 		float t = a_x.Cross(x_vec) / cross;
 		float u = a_x.Cross(a_vec) / cross;
 
 		if (t >= 0f && t <= 1f && u >= 0f && u <= 1f) {
-			GD.Print("Intersection found. Merging!");
 			Godot.Vector3 intersection_point = ThreeDimensional(a_start + t * a_vec);
 			verts[a_index] = intersection_point;
 			verts[x_index] = intersection_point;
 			DrawTriangle(a_index, b_index, y_index);
 		}
 		else {
-			if(second_attempt) {
-				GD.Print("Merge Failed twice, ABORT!");
-				return;
-			}
-			GD.Print("Merge Failed, Handing over!");
+			if(second_attempt) return;
 			CheckJoin(b_index, y_index, a_index, x_index, true);
 		}
 	}
@@ -190,9 +203,31 @@ public partial class ArrowRenderer3D : MeshInstance3D {
 	}
 
 	private void AppendHead(Godot.Vector2 base_center, Godot.Vector2 tip) {
-		Godot.Vector2 right = PerpendicularTo((tip - base_center).Normalized()) * (head_width * 0.5f);
-		int _base = verts.Count;
-		verts.AddRange(new[] { ThreeDimensional(tip), ThreeDimensional(base_center - right), ThreeDimensional(base_center + right) });
-		indices.AddRange(new[] { _base, _base + 1, _base + 2 });
+		Godot.Vector2 axis = tip - base_center;
+		float length = axis.Length();
+		if (length < 0.0001f) return;
+
+		Godot.Vector2 side = PerpendicularTo(axis / length);
+		float head_half  = HeadWidth * 0.5f;
+		float shaft_half = Width * 0.5f;
+		float inner_half = shaft_half - Mathf.Min(OUTLINE_WIDTH, shaft_half);
+
+		Godot.Vector2 corner_l = base_center - side * head_half;
+		Godot.Vector2 corner_r = base_center + side * head_half;
+		Godot.Vector2 inner_l  = base_center - side * inner_half;
+		Godot.Vector2 inner_r  = base_center + side * inner_half;
+		Godot.Vector2 SideDist(Godot.Vector2 p) => new Godot.Vector2(DistToLine(p, tip, corner_l), DistToLine(p, tip, corner_r));
+
+		void Tri(Godot.Vector2 p0, float b0, Godot.Vector2 p1, float b1, Godot.Vector2 p2, float b2) {
+			int i = verts.Count;
+			AddVertex(p0, SideDist(p0), b0);
+			AddVertex(p1, SideDist(p1), b1);
+			AddVertex(p2, SideDist(p2), b2);
+			DrawTriangle(i, i + 1, i + 2);
+		}
+
+		Tri(tip, length,  corner_l, 0f,      inner_l, 0f);
+		Tri(tip, NO_EDGE, inner_l,  NO_EDGE, inner_r, NO_EDGE);
+		Tri(tip, length,  inner_r,  0f,      corner_r, 0f);
 	}
 }

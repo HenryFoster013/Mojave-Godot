@@ -1,0 +1,2708 @@
+{
+  "metadata": {
+    "name": "WW1 Europe",
+    "author": "Henry Foster",
+    "territoriesPerTroop": 12,
+    "initialBaseTroops": 35,
+    "initialTroopDeduction": 5
+  },
+  "regions": [
+    {
+      "id": "AUSTRIA_HUNGARY",
+      "name": "Austria-Hungary",
+      "color": "#FF005B",
+      "bonus": 6,
+      "territoryIds": [
+        "AUSTRIA",
+        "BANAT",
+        "BOHEMIA",
+        "BOSNIA",
+        "BUKOVINA",
+        "CARNIOLA",
+        "CROATIA",
+        "DALMATIA",
+        "GALICIA_AND_LODOMERIA",
+        "HUNGARY",
+        "MORAVIA",
+        "SLOVAKIA",
+        "TRANSYLVANIA",
+        "TYROL"
+      ],
+      "centroid": {
+        "x": 249.47,
+        "y": 193.33
+      }
+    },
+    {
+      "id": "BALKANS",
+      "name": "Balkans",
+      "color": "#00FF77",
+      "bonus": 5,
+      "territoryIds": [
+        "ALBANIA",
+        "BULGARIA",
+        "DOBRUJA",
+        "EPIRUS",
+        "MACEDONIA",
+        "MOLDAVIA",
+        "MONTENEGRO",
+        "MOREA",
+        "SALONIKA",
+        "SERBIA",
+        "THRACE",
+        "WALLACHIA"
+      ],
+      "centroid": {
+        "x": 294.45,
+        "y": 149.32
+      }
+    },
+    {
+      "id": "BRITISH_ISLES",
+      "name": "British Isles",
+      "color": "#FF0000",
+      "bonus": 3,
+      "territoryIds": [
+        "CORNWALL",
+        "IRELAND",
+        "LONDON",
+        "MIDLANDS",
+        "NORTHERN_ENGLAND",
+        "SCOTLAND",
+        "ULSTER",
+        "WALES"
+      ],
+      "centroid": {
+        "x": 66.13,
+        "y": 261.67
+      }
+    },
+    {
+      "id": "FRANCE_AND_LOW_COUNTRIES",
+      "name": "French Empire",
+      "color": "#45A2FF",
+      "bonus": 6,
+      "territoryIds": [
+        "AQUITAINE",
+        "ARDENNES",
+        "AUVERGNE",
+        "BRITTANY",
+        "BURGUNDY",
+        "CHAMPAGNE",
+        "FLANDERS",
+        "LANGUEDOC",
+        "LOIRE",
+        "NORMANDY",
+        "PARIS",
+        "PICARDY",
+        "PROVENCE"
+      ],
+      "centroid": {
+        "x": 120.04,
+        "y": 190.58
+      }
+    },
+    {
+      "id": "GERMAN_EMPIRE",
+      "name": "German Empire",
+      "color": "#FFFFFF",
+      "bonus": 7,
+      "territoryIds": [
+        "ALSACE_LORRAINE",
+        "BAVARIA",
+        "BRANDENBURG",
+        "EAST_PRUSSIA",
+        "HANOVER",
+        "MECKLENBURG",
+        "NETHERLANDS",
+        "POMERANIA",
+        "POSEN",
+        "RHINELAND",
+        "SAXONY",
+        "SILESIA",
+        "WESTPHALIA",
+        "WEST_PRUSSIA",
+        "WURTTEMBERG"
+      ],
+      "centroid": {
+        "x": 201.43,
+        "y": 237.59
+      }
+    },
+    {
+      "id": "IBERIA",
+      "name": "Iberia",
+      "color": "#FF5300",
+      "bonus": 3,
+      "territoryIds": [
+        "ANDALUSIA",
+        "ARAGON",
+        "CASTILE",
+        "CATALONIA",
+        "GALICIA",
+        "LEON",
+        "PORTUGAL",
+        "VALENCIA"
+      ],
+      "centroid": {
+        "x": 64.64,
+        "y": 122.13
+      }
+    },
+    {
+      "id": "ITALY_AND_SWITZERLAND",
+      "name": "Italy and Switzerland",
+      "color": "#00C343",
+      "bonus": 4,
+      "territoryIds": [
+        "CALABRIA",
+        "LOMBARDY",
+        "NAPLES",
+        "PIEDMONT",
+        "ROME",
+        "SARDINIA",
+        "SICILY",
+        "SWITZERLAND",
+        "TUSCANY",
+        "VENETIA"
+      ],
+      "centroid": {
+        "x": 191.0,
+        "y": 150.37
+      }
+    },
+    {
+      "id": "NORTH_AFRICA",
+      "name": "North Africa",
+      "color": "#FFD100",
+      "bonus": 4,
+      "territoryIds": [
+        "ALGIERS",
+        "CYRENAICA",
+        "EGYPT",
+        "MOROCCO",
+        "ORAN",
+        "TRIPOLI",
+        "TUNISIA"
+      ],
+      "centroid": {
+        "x": 152.57,
+        "y": 50.47
+      }
+    },
+    {
+      "id": "OTTOMAN_EMPIRE",
+      "name": "Ottoman Empire",
+      "color": "#FFE06B",
+      "bonus": 4,
+      "territoryIds": [
+        "ADANA",
+        "ANKARA",
+        "BAGHDAD",
+        "BURSA",
+        "CONSTANTINOPLE",
+        "DIYARBAKIR",
+        "ERZURUM",
+        "KONYA",
+        "MOSUL",
+        "PALESTINE",
+        "SIVAS",
+        "SMYRNA",
+        "SYRIA",
+        "TREBIZOND"
+      ],
+      "centroid": {
+        "x": 403.54,
+        "y": 90.76
+      }
+    },
+    {
+      "id": "RUSSIAN_INTERIOR",
+      "name": "Russian Interior",
+      "color": "#B39DDB",
+      "bonus": 7,
+      "territoryIds": [
+        "ARCHANGEL",
+        "ASTRAKHAN",
+        "BAKU",
+        "CAUCASUS",
+        "CRIMEA",
+        "DON",
+        "KAZAN",
+        "KHARKOV",
+        "KUBAN",
+        "MOSCOW",
+        "MURMANSK",
+        "NIZHNY_NOVGOROD",
+        "NOVGOROD",
+        "OREL",
+        "SARATOV",
+        "TAMBOV",
+        "TAURIA",
+        "VOLOGDA"
+      ],
+      "centroid": {
+        "x": 432.37,
+        "y": 294.19
+      }
+    },
+    {
+      "id": "SCANDINAVIA",
+      "name": "Scandinavia",
+      "color": "#72B7AA",
+      "bonus": 4,
+      "territoryIds": [
+        "DENMARK",
+        "FINLAND",
+        "GOTALAND",
+        "KARELIA",
+        "LAPLAND",
+        "NORRLAND",
+        "NORTHERN_NORWAY",
+        "OSTROBOTHNIA",
+        "SOUTHERN_NORWAY",
+        "SVEALAND",
+        "TRONDELAG"
+      ],
+      "centroid": {
+        "x": 251.49,
+        "y": 380.86
+      }
+    },
+    {
+      "id": "WESTERN_RUSSIA",
+      "name": "Russian Front",
+      "color": "#7765A8",
+      "bonus": 7,
+      "territoryIds": [
+        "BESSARABIA",
+        "COURLAND",
+        "KIEV",
+        "LITHUANIA",
+        "LIVONIA",
+        "LUBLIN",
+        "MINSK",
+        "ODESSA",
+        "PETROGRAD",
+        "PODOLIA",
+        "PSKOV",
+        "SMOLENSK",
+        "VILNA",
+        "VOLHYNIA",
+        "WARSAW"
+      ],
+      "centroid": {
+        "x": 325.04,
+        "y": 268.0
+      }
+    }
+  ],
+  "territories": [
+    {
+      "id": "ADANA",
+      "name": "Adana",
+      "color": "#FF009E",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "ANKARA",
+        "DIYARBAKIR",
+        "KONYA",
+        "SIVAS",
+        "SYRIA"
+      ],
+      "centroid": {
+        "x": 389.17,
+        "y": 93.91
+      }
+    },
+    {
+      "id": "ALBANIA",
+      "name": "Albania",
+      "color": "#00FFDA",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "CALABRIA",
+        "EPIRUS",
+        "MACEDONIA",
+        "MONTENEGRO"
+      ],
+      "centroid": {
+        "x": 260.17,
+        "y": 129.82
+      }
+    },
+    {
+      "id": "ALGIERS",
+      "name": "Algiers",
+      "color": "#FF0035",
+      "regionId": "NORTH_AFRICA",
+      "neighborIds": [
+        "ORAN",
+        "PROVENCE",
+        "TRIPOLI",
+        "TUNISIA"
+      ],
+      "centroid": {
+        "x": 140.97,
+        "y": 57.5
+      }
+    },
+    {
+      "id": "ALSACE_LORRAINE",
+      "name": "Alsace Lorraine",
+      "color": "#C1FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "ARDENNES",
+        "CHAMPAGNE",
+        "RHINELAND",
+        "SWITZERLAND",
+        "WURTTEMBERG"
+      ],
+      "centroid": {
+        "x": 156.99,
+        "y": 209.23
+      }
+    },
+    {
+      "id": "ANDALUSIA",
+      "name": "Andalusia",
+      "color": "#FF7400",
+      "regionId": "IBERIA",
+      "neighborIds": [
+        "CASTILE",
+        "LEON",
+        "MOROCCO",
+        "PORTUGAL",
+        "VALENCIA"
+      ],
+      "centroid": {
+        "x": 55.97,
+        "y": 100.19
+      }
+    },
+    {
+      "id": "ANKARA",
+      "name": "Ankara",
+      "color": "#FF00B3",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "ADANA",
+        "BURSA",
+        "KONYA",
+        "SIVAS"
+      ],
+      "centroid": {
+        "x": 367.43,
+        "y": 121.64
+      }
+    },
+    {
+      "id": "AQUITAINE",
+      "name": "Aquitaine",
+      "color": "#FFB300",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "ARAGON",
+        "AUVERGNE",
+        "LANGUEDOC",
+        "LOIRE"
+      ],
+      "centroid": {
+        "x": 95.63,
+        "y": 163.09
+      }
+    },
+    {
+      "id": "ARAGON",
+      "name": "Aragon",
+      "color": "#FF9400",
+      "regionId": "IBERIA",
+      "neighborIds": [
+        "AQUITAINE",
+        "CASTILE",
+        "CATALONIA",
+        "LANGUEDOC",
+        "LEON",
+        "VALENCIA"
+      ],
+      "centroid": {
+        "x": 89.48,
+        "y": 136.6
+      }
+    },
+    {
+      "id": "ARCHANGEL",
+      "name": "Archangel",
+      "color": "#C100FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "KAZAN",
+        "MURMANSK",
+        "NIZHNY_NOVGOROD",
+        "PETROGRAD",
+        "VOLOGDA"
+      ],
+      "centroid": {
+        "x": 456.81,
+        "y": 384.41
+      }
+    },
+    {
+      "id": "ARDENNES",
+      "name": "Ardennes",
+      "color": "#E1FF00",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "ALSACE_LORRAINE",
+        "CHAMPAGNE",
+        "FLANDERS",
+        "NETHERLANDS",
+        "PICARDY",
+        "RHINELAND"
+      ],
+      "centroid": {
+        "x": 142.25,
+        "y": 223.15
+      }
+    },
+    {
+      "id": "ASTRAKHAN",
+      "name": "Astrakhan",
+      "color": "#FF00FD",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "CAUCASUS",
+        "DON",
+        "KUBAN",
+        "SARATOV"
+      ],
+      "centroid": {
+        "x": 475.29,
+        "y": 188.44
+      }
+    },
+    {
+      "id": "AUSTRIA",
+      "name": "Austria",
+      "color": "#0EFF00",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "BAVARIA",
+        "BOHEMIA",
+        "CARNIOLA",
+        "CROATIA",
+        "HUNGARY",
+        "MORAVIA",
+        "TYROL"
+      ],
+      "centroid": {
+        "x": 219.1,
+        "y": 197.25
+      }
+    },
+    {
+      "id": "AUVERGNE",
+      "name": "Auvergne",
+      "color": "#FFF300",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "AQUITAINE",
+        "BURGUNDY",
+        "LANGUEDOC",
+        "LOIRE",
+        "PARIS",
+        "PROVENCE"
+      ],
+      "centroid": {
+        "x": 117.64,
+        "y": 172.87
+      }
+    },
+    {
+      "id": "BAGHDAD",
+      "name": "Baghdad",
+      "color": "#FF0054",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "MOSUL"
+      ],
+      "centroid": {
+        "x": 459.9,
+        "y": 47.26
+      }
+    },
+    {
+      "id": "BAKU",
+      "name": "Baku",
+      "color": "#FF00F3",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "CAUCASUS"
+      ],
+      "centroid": {
+        "x": 481.94,
+        "y": 124.83
+      }
+    },
+    {
+      "id": "BANAT",
+      "name": "Banat",
+      "color": "#00FF3C",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "BOSNIA",
+        "HUNGARY",
+        "SERBIA",
+        "SLOVAKIA",
+        "TRANSYLVANIA",
+        "WALLACHIA"
+      ],
+      "centroid": {
+        "x": 267.18,
+        "y": 176.76
+      }
+    },
+    {
+      "id": "BAVARIA",
+      "name": "Bavaria",
+      "color": "#8DFF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "AUSTRIA",
+        "BOHEMIA",
+        "SAXONY",
+        "TYROL",
+        "WURTTEMBERG"
+      ],
+      "centroid": {
+        "x": 191.82,
+        "y": 208.5
+      }
+    },
+    {
+      "id": "BESSARABIA",
+      "name": "Bessarabia",
+      "color": "#2300FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "DOBRUJA",
+        "MOLDAVIA",
+        "ODESSA",
+        "PODOLIA"
+      ],
+      "centroid": {
+        "x": 338.4,
+        "y": 191.89
+      }
+    },
+    {
+      "id": "BOHEMIA",
+      "name": "Bohemia",
+      "color": "#23FF00",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "AUSTRIA",
+        "BAVARIA",
+        "MORAVIA",
+        "SAXONY",
+        "SILESIA"
+      ],
+      "centroid": {
+        "x": 214.19,
+        "y": 219.28
+      }
+    },
+    {
+      "id": "BOSNIA",
+      "name": "Bosnia",
+      "color": "#00FF1C",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "BANAT",
+        "CROATIA",
+        "DALMATIA",
+        "HUNGARY",
+        "MONTENEGRO",
+        "SERBIA"
+      ],
+      "centroid": {
+        "x": 245.13,
+        "y": 157.11
+      }
+    },
+    {
+      "id": "BRANDENBURG",
+      "name": "Brandenburg",
+      "color": "#6DFF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "HANOVER",
+        "MECKLENBURG",
+        "POMERANIA",
+        "POSEN",
+        "SAXONY"
+      ],
+      "centroid": {
+        "x": 203.37,
+        "y": 244.37
+      }
+    },
+    {
+      "id": "BRITTANY",
+      "name": "Brittany",
+      "color": "#FFA900",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "CORNWALL",
+        "LOIRE",
+        "NORMANDY"
+      ],
+      "centroid": {
+        "x": 75.84,
+        "y": 198.02
+      }
+    },
+    {
+      "id": "BUKOVINA",
+      "name": "Bukovina",
+      "color": "#00FF5B",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "GALICIA_AND_LODOMERIA",
+        "MOLDAVIA",
+        "PODOLIA",
+        "TRANSYLVANIA",
+        "VOLHYNIA"
+      ],
+      "centroid": {
+        "x": 300.58,
+        "y": 203.59
+      }
+    },
+    {
+      "id": "BULGARIA",
+      "name": "Bulgaria",
+      "color": "#00E5FF",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "MACEDONIA",
+        "SALONIKA",
+        "SERBIA",
+        "THRACE",
+        "WALLACHIA"
+      ],
+      "centroid": {
+        "x": 289.91,
+        "y": 147.29
+      }
+    },
+    {
+      "id": "BURGUNDY",
+      "name": "Burgundy",
+      "color": "#F6FF00",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "AUVERGNE",
+        "CHAMPAGNE",
+        "PARIS",
+        "PIEDMONT",
+        "PROVENCE",
+        "SWITZERLAND"
+      ],
+      "centroid": {
+        "x": 134.32,
+        "y": 186.15
+      }
+    },
+    {
+      "id": "BURSA",
+      "name": "Bursa",
+      "color": "#FF00C8",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "ANKARA",
+        "CONSTANTINOPLE",
+        "KONYA",
+        "SMYRNA"
+      ],
+      "centroid": {
+        "x": 340.2,
+        "y": 121.03
+      }
+    },
+    {
+      "id": "CALABRIA",
+      "name": "Calabria",
+      "color": "#00FFC5",
+      "regionId": "ITALY_AND_SWITZERLAND",
+      "neighborIds": [
+        "ALBANIA",
+        "CYRENAICA",
+        "NAPLES",
+        "SICILY"
+      ],
+      "centroid": {
+        "x": 231.5,
+        "y": 116.25
+      }
+    },
+    {
+      "id": "CARNIOLA",
+      "name": "Carniola",
+      "color": "#19FF00",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "AUSTRIA",
+        "CROATIA",
+        "TYROL",
+        "VENETIA"
+      ],
+      "centroid": {
+        "x": 217.82,
+        "y": 179.81
+      }
+    },
+    {
+      "id": "CASTILE",
+      "name": "Castile",
+      "color": "#FF7F00",
+      "regionId": "IBERIA",
+      "neighborIds": [
+        "ANDALUSIA",
+        "ARAGON",
+        "LEON",
+        "VALENCIA"
+      ],
+      "centroid": {
+        "x": 71.54,
+        "y": 118.98
+      }
+    },
+    {
+      "id": "CATALONIA",
+      "name": "Catalonia",
+      "color": "#FF9E00",
+      "regionId": "IBERIA",
+      "neighborIds": [
+        "ARAGON",
+        "LANGUEDOC"
+      ],
+      "centroid": {
+        "x": 112.05,
+        "y": 135.32
+      }
+    },
+    {
+      "id": "CAUCASUS",
+      "name": "Caucasus",
+      "color": "#EC00FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "ASTRAKHAN",
+        "BAKU",
+        "ERZURUM",
+        "KUBAN"
+      ],
+      "centroid": {
+        "x": 456.45,
+        "y": 145.7
+      }
+    },
+    {
+      "id": "CHAMPAGNE",
+      "name": "Champagne",
+      "color": "#ECFF00",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "ALSACE_LORRAINE",
+        "ARDENNES",
+        "BURGUNDY",
+        "PARIS",
+        "PICARDY"
+      ],
+      "centroid": {
+        "x": 141.64,
+        "y": 205.18
+      }
+    },
+    {
+      "id": "CONSTANTINOPLE",
+      "name": "Constantinople",
+      "color": "#FF00DE",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "BURSA",
+        "CRIMEA",
+        "SMYRNA"
+      ],
+      "centroid": {
+        "x": 319.73,
+        "y": 120.3
+      }
+    },
+    {
+      "id": "CORNWALL",
+      "name": "Cornwall",
+      "color": "#FF2A00",
+      "regionId": "BRITISH_ISLES",
+      "neighborIds": [
+        "BRITTANY",
+        "IRELAND",
+        "LONDON",
+        "MIDLANDS",
+        "WALES"
+      ],
+      "centroid": {
+        "x": 70.29,
+        "y": 227.67
+      }
+    },
+    {
+      "id": "COURLAND",
+      "name": "Courland",
+      "color": "#0027FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "EAST_PRUSSIA",
+        "LITHUANIA",
+        "LIVONIA"
+      ],
+      "centroid": {
+        "x": 283.57,
+        "y": 291.52
+      }
+    },
+    {
+      "id": "CRIMEA",
+      "name": "Crimea",
+      "color": "#6200FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "CONSTANTINOPLE",
+        "KUBAN",
+        "ODESSA",
+        "TAURIA"
+      ],
+      "centroid": {
+        "x": 376.14,
+        "y": 170.18
+      }
+    },
+    {
+      "id": "CROATIA",
+      "name": "Croatia",
+      "color": "#04FF00",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "AUSTRIA",
+        "BOSNIA",
+        "CARNIOLA",
+        "DALMATIA",
+        "HUNGARY"
+      ],
+      "centroid": {
+        "x": 231.97,
+        "y": 174.06
+      }
+    },
+    {
+      "id": "CYRENAICA",
+      "name": "Cyrenaica",
+      "color": "#FF0015",
+      "regionId": "NORTH_AFRICA",
+      "neighborIds": [
+        "CALABRIA",
+        "EGYPT",
+        "MOREA",
+        "TRIPOLI"
+      ],
+      "centroid": {
+        "x": 275.79,
+        "y": 38.34
+      }
+    },
+    {
+      "id": "DALMATIA",
+      "name": "Dalmatia",
+      "color": "#00FF07",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "BOSNIA",
+        "CROATIA"
+      ],
+      "centroid": {
+        "x": 232.29,
+        "y": 155.69
+      }
+    },
+    {
+      "id": "DENMARK",
+      "name": "Denmark",
+      "color": "#00A5FF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "GOTALAND",
+        "HANOVER",
+        "MECKLENBURG",
+        "SOUTHERN_NORWAY"
+      ],
+      "centroid": {
+        "x": 174.89,
+        "y": 288.05
+      }
+    },
+    {
+      "id": "DIYARBAKIR",
+      "name": "Diyarbakir",
+      "color": "#FF0074",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "ADANA",
+        "ERZURUM",
+        "MOSUL",
+        "SIVAS",
+        "SYRIA",
+        "TREBIZOND"
+      ],
+      "centroid": {
+        "x": 424.05,
+        "y": 96.0
+      }
+    },
+    {
+      "id": "DOBRUJA",
+      "name": "Dobruja",
+      "color": "#00BAFF",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "BESSARABIA",
+        "MOLDAVIA",
+        "ODESSA",
+        "THRACE",
+        "WALLACHIA"
+      ],
+      "centroid": {
+        "x": 326.48,
+        "y": 169.3
+      }
+    },
+    {
+      "id": "DON",
+      "name": "Don",
+      "color": "#D700FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "ASTRAKHAN",
+        "KHARKOV",
+        "KUBAN",
+        "SARATOV",
+        "TAMBOV",
+        "TAURIA"
+      ],
+      "centroid": {
+        "x": 435.16,
+        "y": 202.7
+      }
+    },
+    {
+      "id": "EAST_PRUSSIA",
+      "name": "East Prussia",
+      "color": "#38FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "COURLAND",
+        "LITHUANIA",
+        "WARSAW",
+        "WEST_PRUSSIA"
+      ],
+      "centroid": {
+        "x": 271.07,
+        "y": 265.93
+      }
+    },
+    {
+      "id": "EGYPT",
+      "name": "Egypt",
+      "color": "#FF000B",
+      "regionId": "NORTH_AFRICA",
+      "neighborIds": [
+        "CYRENAICA",
+        "PALESTINE"
+      ],
+      "centroid": {
+        "x": 334.81,
+        "y": 33.43
+      }
+    },
+    {
+      "id": "EPIRUS",
+      "name": "Epirus",
+      "color": "#00FFEF",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "ALBANIA",
+        "MACEDONIA",
+        "MOREA",
+        "SALONIKA"
+      ],
+      "centroid": {
+        "x": 273.17,
+        "y": 115.35
+      }
+    },
+    {
+      "id": "ERZURUM",
+      "name": "Erzurum",
+      "color": "#FF006A",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "CAUCASUS",
+        "DIYARBAKIR",
+        "MOSUL",
+        "TREBIZOND"
+      ],
+      "centroid": {
+        "x": 439.98,
+        "y": 118.04
+      }
+    },
+    {
+      "id": "FINLAND",
+      "name": "Finland",
+      "color": "#0066FF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "KARELIA",
+        "OSTROBOTHNIA",
+        "SVEALAND"
+      ],
+      "centroid": {
+        "x": 291.4,
+        "y": 351.76
+      }
+    },
+    {
+      "id": "FLANDERS",
+      "name": "Flanders",
+      "color": "#FFFD00",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "ARDENNES",
+        "LONDON",
+        "NETHERLANDS",
+        "PICARDY"
+      ],
+      "centroid": {
+        "x": 129.42,
+        "y": 227.87
+      }
+    },
+    {
+      "id": "GALICIA",
+      "name": "Galicia",
+      "color": "#FF5F00",
+      "regionId": "IBERIA",
+      "neighborIds": [
+        "LEON",
+        "PORTUGAL"
+      ],
+      "centroid": {
+        "x": 39.35,
+        "y": 146.14
+      }
+    },
+    {
+      "id": "GALICIA_AND_LODOMERIA",
+      "name": "Galicia and Lodomeria",
+      "color": "#00FF46",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "BUKOVINA",
+        "LUBLIN",
+        "SLOVAKIA",
+        "TRANSYLVANIA",
+        "VOLHYNIA"
+      ],
+      "centroid": {
+        "x": 283.24,
+        "y": 212.69
+      }
+    },
+    {
+      "id": "GOTALAND",
+      "name": "Gotaland",
+      "color": "#0090FF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "DENMARK",
+        "SOUTHERN_NORWAY",
+        "SVEALAND"
+      ],
+      "centroid": {
+        "x": 208.65,
+        "y": 298.83
+      }
+    },
+    {
+      "id": "HANOVER",
+      "name": "Hanover",
+      "color": "#97FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "BRANDENBURG",
+        "DENMARK",
+        "MECKLENBURG",
+        "SAXONY",
+        "WESTPHALIA"
+      ],
+      "centroid": {
+        "x": 177.36,
+        "y": 250.35
+      }
+    },
+    {
+      "id": "HUNGARY",
+      "name": "Hungary",
+      "color": "#00FF27",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "AUSTRIA",
+        "BANAT",
+        "BOSNIA",
+        "CROATIA",
+        "MORAVIA",
+        "SLOVAKIA"
+      ],
+      "centroid": {
+        "x": 249.89,
+        "y": 185.45
+      }
+    },
+    {
+      "id": "IRELAND",
+      "name": "Ireland",
+      "color": "#FF0000",
+      "regionId": "BRITISH_ISLES",
+      "neighborIds": [
+        "CORNWALL",
+        "ULSTER",
+        "WALES"
+      ],
+      "centroid": {
+        "x": 33.01,
+        "y": 251.73
+      }
+    },
+    {
+      "id": "KARELIA",
+      "name": "Karelia",
+      "color": "#0046FF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "FINLAND",
+        "LAPLAND",
+        "MURMANSK",
+        "OSTROBOTHNIA",
+        "PETROGRAD"
+      ],
+      "centroid": {
+        "x": 338.0,
+        "y": 359.25
+      }
+    },
+    {
+      "id": "KAZAN",
+      "name": "Kazan",
+      "color": "#FF00E8",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "ARCHANGEL",
+        "NIZHNY_NOVGOROD",
+        "SARATOV"
+      ],
+      "centroid": {
+        "x": 489.83,
+        "y": 293.7
+      }
+    },
+    {
+      "id": "KHARKOV",
+      "name": "Kharkov",
+      "color": "#9700FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "DON",
+        "KIEV",
+        "OREL",
+        "TAMBOV",
+        "TAURIA"
+      ],
+      "centroid": {
+        "x": 396.86,
+        "y": 221.82
+      }
+    },
+    {
+      "id": "KIEV",
+      "name": "Kiev",
+      "color": "#3800FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "KHARKOV",
+        "MINSK",
+        "ODESSA",
+        "OREL",
+        "PODOLIA",
+        "SMOLENSK",
+        "TAURIA",
+        "VOLHYNIA"
+      ],
+      "centroid": {
+        "x": 349.62,
+        "y": 221.59
+      }
+    },
+    {
+      "id": "KONYA",
+      "name": "Konya",
+      "color": "#FF00BE",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "ADANA",
+        "ANKARA",
+        "BURSA",
+        "SMYRNA"
+      ],
+      "centroid": {
+        "x": 356.55,
+        "y": 97.56
+      }
+    },
+    {
+      "id": "KUBAN",
+      "name": "Kuban",
+      "color": "#B700FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "ASTRAKHAN",
+        "CAUCASUS",
+        "CRIMEA",
+        "DON",
+        "TAURIA",
+        "TREBIZOND"
+      ],
+      "centroid": {
+        "x": 424.01,
+        "y": 170.29
+      }
+    },
+    {
+      "id": "LANGUEDOC",
+      "name": "Languedoc",
+      "color": "#FFDE00",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "AQUITAINE",
+        "ARAGON",
+        "AUVERGNE",
+        "CATALONIA",
+        "PROVENCE"
+      ],
+      "centroid": {
+        "x": 117.49,
+        "y": 154.59
+      }
+    },
+    {
+      "id": "LAPLAND",
+      "name": "Lapland",
+      "color": "#0051FF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "KARELIA",
+        "MURMANSK",
+        "NORRLAND",
+        "NORTHERN_NORWAY",
+        "OSTROBOTHNIA"
+      ],
+      "centroid": {
+        "x": 311.77,
+        "y": 428.22
+      }
+    },
+    {
+      "id": "LEON",
+      "name": "Leon",
+      "color": "#FF6A00",
+      "regionId": "IBERIA",
+      "neighborIds": [
+        "ANDALUSIA",
+        "ARAGON",
+        "CASTILE",
+        "GALICIA",
+        "PORTUGAL"
+      ],
+      "centroid": {
+        "x": 59.59,
+        "y": 136.84
+      }
+    },
+    {
+      "id": "LITHUANIA",
+      "name": "Lithuania",
+      "color": "#001CFF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "COURLAND",
+        "EAST_PRUSSIA",
+        "LIVONIA",
+        "LUBLIN",
+        "VILNA",
+        "WARSAW"
+      ],
+      "centroid": {
+        "x": 293.08,
+        "y": 267.08
+      }
+    },
+    {
+      "id": "LIVONIA",
+      "name": "Livonia",
+      "color": "#0012FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "COURLAND",
+        "LITHUANIA",
+        "PETROGRAD",
+        "PSKOV",
+        "VILNA"
+      ],
+      "centroid": {
+        "x": 307.89,
+        "y": 308.99
+      }
+    },
+    {
+      "id": "LOIRE",
+      "name": "Loire",
+      "color": "#FFC800",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "AQUITAINE",
+        "AUVERGNE",
+        "BRITTANY",
+        "NORMANDY",
+        "PARIS"
+      ],
+      "centroid": {
+        "x": 98.89,
+        "y": 191.57
+      }
+    },
+    {
+      "id": "LOMBARDY",
+      "name": "Lombardy",
+      "color": "#00FF86",
+      "regionId": "ITALY_AND_SWITZERLAND",
+      "neighborIds": [
+        "PIEDMONT",
+        "SWITZERLAND",
+        "TUSCANY",
+        "TYROL",
+        "VENETIA"
+      ],
+      "centroid": {
+        "x": 177.29,
+        "y": 173.34
+      }
+    },
+    {
+      "id": "LONDON",
+      "name": "London",
+      "color": "#FF4A00",
+      "regionId": "BRITISH_ISLES",
+      "neighborIds": [
+        "CORNWALL",
+        "FLANDERS",
+        "MIDLANDS",
+        "NORMANDY",
+        "PICARDY"
+      ],
+      "centroid": {
+        "x": 99.57,
+        "y": 234.8
+      }
+    },
+    {
+      "id": "LUBLIN",
+      "name": "Lublin",
+      "color": "#0031FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "GALICIA_AND_LODOMERIA",
+        "LITHUANIA",
+        "SLOVAKIA",
+        "VOLHYNIA",
+        "WARSAW"
+      ],
+      "centroid": {
+        "x": 282.37,
+        "y": 234.87
+      }
+    },
+    {
+      "id": "MACEDONIA",
+      "name": "Macedonia",
+      "color": "#00FFFA",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "ALBANIA",
+        "BULGARIA",
+        "EPIRUS",
+        "MONTENEGRO",
+        "SALONIKA",
+        "SERBIA"
+      ],
+      "centroid": {
+        "x": 271.25,
+        "y": 137.54
+      }
+    },
+    {
+      "id": "MECKLENBURG",
+      "name": "Mecklenburg",
+      "color": "#82FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "BRANDENBURG",
+        "DENMARK",
+        "HANOVER",
+        "POMERANIA"
+      ],
+      "centroid": {
+        "x": 195.86,
+        "y": 261.55
+      }
+    },
+    {
+      "id": "MIDLANDS",
+      "name": "Midlands",
+      "color": "#FF3F00",
+      "regionId": "BRITISH_ISLES",
+      "neighborIds": [
+        "CORNWALL",
+        "LONDON",
+        "NORTHERN_ENGLAND",
+        "WALES"
+      ],
+      "centroid": {
+        "x": 91.07,
+        "y": 246.23
+      }
+    },
+    {
+      "id": "MINSK",
+      "name": "Minsk",
+      "color": "#0E00FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "KIEV",
+        "SMOLENSK",
+        "VILNA",
+        "VOLHYNIA"
+      ],
+      "centroid": {
+        "x": 328.71,
+        "y": 251.18
+      }
+    },
+    {
+      "id": "MOLDAVIA",
+      "name": "Moldavia",
+      "color": "#00C5FF",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "BESSARABIA",
+        "BUKOVINA",
+        "DOBRUJA",
+        "PODOLIA",
+        "TRANSYLVANIA",
+        "WALLACHIA"
+      ],
+      "centroid": {
+        "x": 318.84,
+        "y": 187.99
+      }
+    },
+    {
+      "id": "MONTENEGRO",
+      "name": "Montenegro",
+      "color": "#00FFD0",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "ALBANIA",
+        "BOSNIA",
+        "MACEDONIA",
+        "SERBIA"
+      ],
+      "centroid": {
+        "x": 253.72,
+        "y": 146.02
+      }
+    },
+    {
+      "id": "MORAVIA",
+      "name": "Moravia",
+      "color": "#00FF12",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "AUSTRIA",
+        "BOHEMIA",
+        "HUNGARY",
+        "SILESIA",
+        "SLOVAKIA"
+      ],
+      "centroid": {
+        "x": 236.84,
+        "y": 210.95
+      }
+    },
+    {
+      "id": "MOREA",
+      "name": "Morea",
+      "color": "#00FAFF",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "CYRENAICA",
+        "EPIRUS",
+        "SMYRNA"
+      ],
+      "centroid": {
+        "x": 284.25,
+        "y": 95.75
+      }
+    },
+    {
+      "id": "MOROCCO",
+      "name": "Morocco",
+      "color": "#FF004A",
+      "regionId": "NORTH_AFRICA",
+      "neighborIds": [
+        "ANDALUSIA",
+        "ORAN"
+      ],
+      "centroid": {
+        "x": 53.83,
+        "y": 50.85
+      }
+    },
+    {
+      "id": "MOSCOW",
+      "name": "Moscow",
+      "color": "#A200FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "NIZHNY_NOVGOROD",
+        "NOVGOROD",
+        "OREL",
+        "SMOLENSK",
+        "TAMBOV",
+        "VOLOGDA"
+      ],
+      "centroid": {
+        "x": 403.48,
+        "y": 282.79
+      }
+    },
+    {
+      "id": "MOSUL",
+      "name": "Mosul",
+      "color": "#FF005F",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "BAGHDAD",
+        "DIYARBAKIR",
+        "ERZURUM",
+        "SYRIA"
+      ],
+      "centroid": {
+        "x": 444.89,
+        "y": 79.59
+      }
+    },
+    {
+      "id": "MURMANSK",
+      "name": "Murmansk",
+      "color": "#7800FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "ARCHANGEL",
+        "KARELIA",
+        "LAPLAND",
+        "NORTHERN_NORWAY",
+        "PETROGRAD"
+      ],
+      "centroid": {
+        "x": 372.56,
+        "y": 421.88
+      }
+    },
+    {
+      "id": "NAPLES",
+      "name": "Naples",
+      "color": "#00FFBA",
+      "regionId": "ITALY_AND_SWITZERLAND",
+      "neighborIds": [
+        "CALABRIA",
+        "ROME"
+      ],
+      "centroid": {
+        "x": 221.19,
+        "y": 130.71
+      }
+    },
+    {
+      "id": "NETHERLANDS",
+      "name": "Netherlands",
+      "color": "#D7FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "ARDENNES",
+        "FLANDERS",
+        "RHINELAND",
+        "WESTPHALIA"
+      ],
+      "centroid": {
+        "x": 144.26,
+        "y": 243.18
+      }
+    },
+    {
+      "id": "NIZHNY_NOVGOROD",
+      "name": "Nizhny Novgorod",
+      "color": "#E100FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "ARCHANGEL",
+        "KAZAN",
+        "MOSCOW",
+        "SARATOV",
+        "TAMBOV",
+        "VOLOGDA"
+      ],
+      "centroid": {
+        "x": 456.5,
+        "y": 296.82
+      }
+    },
+    {
+      "id": "NORMANDY",
+      "name": "Normandy",
+      "color": "#FFBE00",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "BRITTANY",
+        "LOIRE",
+        "LONDON",
+        "PARIS",
+        "PICARDY"
+      ],
+      "centroid": {
+        "x": 94.69,
+        "y": 207.55
+      }
+    },
+    {
+      "id": "NORRLAND",
+      "name": "Norrland",
+      "color": "#007BFF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "LAPLAND",
+        "NORTHERN_NORWAY",
+        "OSTROBOTHNIA",
+        "SVEALAND",
+        "TRONDELAG"
+      ],
+      "centroid": {
+        "x": 248.39,
+        "y": 403.26
+      }
+    },
+    {
+      "id": "NORTHERN_ENGLAND",
+      "name": "Northern England",
+      "color": "#FF3500",
+      "regionId": "BRITISH_ISLES",
+      "neighborIds": [
+        "MIDLANDS",
+        "SCOTLAND",
+        "WALES"
+      ],
+      "centroid": {
+        "x": 78.75,
+        "y": 269.32
+      }
+    },
+    {
+      "id": "NORTHERN_NORWAY",
+      "name": "Northern Norway",
+      "color": "#0071FF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "LAPLAND",
+        "MURMANSK",
+        "NORRLAND",
+        "TRONDELAG"
+      ],
+      "centroid": {
+        "x": 281.56,
+        "y": 454.01
+      }
+    },
+    {
+      "id": "NOVGOROD",
+      "name": "Novgorod",
+      "color": "#6D00FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "MOSCOW",
+        "PETROGRAD",
+        "PSKOV",
+        "SMOLENSK",
+        "VOLOGDA"
+      ],
+      "centroid": {
+        "x": 376.9,
+        "y": 311.62
+      }
+    },
+    {
+      "id": "ODESSA",
+      "name": "Odessa",
+      "color": "#4D00FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "BESSARABIA",
+        "CRIMEA",
+        "DOBRUJA",
+        "KIEV",
+        "TAURIA"
+      ],
+      "centroid": {
+        "x": 358.05,
+        "y": 190.99
+      }
+    },
+    {
+      "id": "ORAN",
+      "name": "Oran",
+      "color": "#FF003F",
+      "regionId": "NORTH_AFRICA",
+      "neighborIds": [
+        "ALGIERS",
+        "MOROCCO",
+        "VALENCIA"
+      ],
+      "centroid": {
+        "x": 96.0,
+        "y": 51.53
+      }
+    },
+    {
+      "id": "OREL",
+      "name": "Orel",
+      "color": "#8200FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "KHARKOV",
+        "KIEV",
+        "MOSCOW",
+        "SMOLENSK",
+        "TAMBOV"
+      ],
+      "centroid": {
+        "x": 382.31,
+        "y": 249.03
+      }
+    },
+    {
+      "id": "OSTROBOTHNIA",
+      "name": "Ostrobothnia",
+      "color": "#005BFF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "FINLAND",
+        "KARELIA",
+        "LAPLAND",
+        "NORRLAND"
+      ],
+      "centroid": {
+        "x": 310.7,
+        "y": 383.17
+      }
+    },
+    {
+      "id": "PALESTINE",
+      "name": "Palestine",
+      "color": "#FF00A9",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "EGYPT",
+        "SYRIA"
+      ],
+      "centroid": {
+        "x": 386.34,
+        "y": 43.96
+      }
+    },
+    {
+      "id": "PARIS",
+      "name": "Paris",
+      "color": "#FFD300",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "AUVERGNE",
+        "BURGUNDY",
+        "CHAMPAGNE",
+        "LOIRE",
+        "NORMANDY",
+        "PICARDY"
+      ],
+      "centroid": {
+        "x": 117.39,
+        "y": 202.8
+      }
+    },
+    {
+      "id": "PETROGRAD",
+      "name": "Petrograd",
+      "color": "#4300FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "ARCHANGEL",
+        "KARELIA",
+        "LIVONIA",
+        "MURMANSK",
+        "NOVGOROD",
+        "PSKOV",
+        "VOLOGDA"
+      ],
+      "centroid": {
+        "x": 357.5,
+        "y": 347.25
+      }
+    },
+    {
+      "id": "PICARDY",
+      "name": "Picardy",
+      "color": "#FFE800",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "ARDENNES",
+        "CHAMPAGNE",
+        "FLANDERS",
+        "LONDON",
+        "NORMANDY",
+        "PARIS"
+      ],
+      "centroid": {
+        "x": 120.28,
+        "y": 218.88
+      }
+    },
+    {
+      "id": "PIEDMONT",
+      "name": "Piedmont",
+      "color": "#00FF66",
+      "regionId": "ITALY_AND_SWITZERLAND",
+      "neighborIds": [
+        "BURGUNDY",
+        "LOMBARDY",
+        "PROVENCE",
+        "SWITZERLAND",
+        "TUSCANY"
+      ],
+      "centroid": {
+        "x": 163.22,
+        "y": 167.07
+      }
+    },
+    {
+      "id": "PODOLIA",
+      "name": "Podolia",
+      "color": "#1900FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "BESSARABIA",
+        "BUKOVINA",
+        "KIEV",
+        "MOLDAVIA",
+        "VOLHYNIA"
+      ],
+      "centroid": {
+        "x": 325.44,
+        "y": 211.02
+      }
+    },
+    {
+      "id": "POMERANIA",
+      "name": "Pomerania",
+      "color": "#62FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "BRANDENBURG",
+        "MECKLENBURG",
+        "POSEN",
+        "WEST_PRUSSIA"
+      ],
+      "centroid": {
+        "x": 223.96,
+        "y": 256.16
+      }
+    },
+    {
+      "id": "PORTUGAL",
+      "name": "Portugal",
+      "color": "#FF5400",
+      "regionId": "IBERIA",
+      "neighborIds": [
+        "ANDALUSIA",
+        "GALICIA",
+        "LEON"
+      ],
+      "centroid": {
+        "x": 34.82,
+        "y": 116.6
+      }
+    },
+    {
+      "id": "POSEN",
+      "name": "Posen",
+      "color": "#58FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "BRANDENBURG",
+        "POMERANIA",
+        "SILESIA",
+        "WARSAW",
+        "WEST_PRUSSIA"
+      ],
+      "centroid": {
+        "x": 232.07,
+        "y": 240.19
+      }
+    },
+    {
+      "id": "PROVENCE",
+      "name": "Provence",
+      "color": "#CCFF00",
+      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "neighborIds": [
+        "ALGIERS",
+        "AUVERGNE",
+        "BURGUNDY",
+        "LANGUEDOC",
+        "PIEDMONT",
+        "SARDINIA"
+      ],
+      "centroid": {
+        "x": 146.61,
+        "y": 162.59
+      }
+    },
+    {
+      "id": "PSKOV",
+      "name": "Pskov",
+      "color": "#2E00FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "LIVONIA",
+        "NOVGOROD",
+        "PETROGRAD",
+        "SMOLENSK",
+        "VILNA"
+      ],
+      "centroid": {
+        "x": 337.34,
+        "y": 298.94
+      }
+    },
+    {
+      "id": "RHINELAND",
+      "name": "Rhineland",
+      "color": "#B7FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "ALSACE_LORRAINE",
+        "ARDENNES",
+        "NETHERLANDS",
+        "WESTPHALIA",
+        "WURTTEMBERG"
+      ],
+      "centroid": {
+        "x": 158.54,
+        "y": 225.0
+      }
+    },
+    {
+      "id": "ROME",
+      "name": "Rome",
+      "color": "#00FFA5",
+      "regionId": "ITALY_AND_SWITZERLAND",
+      "neighborIds": [
+        "NAPLES",
+        "SARDINIA",
+        "TUSCANY"
+      ],
+      "centroid": {
+        "x": 204.95,
+        "y": 139.88
+      }
+    },
+    {
+      "id": "SALONIKA",
+      "name": "Salonika",
+      "color": "#00EFFF",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "BULGARIA",
+        "EPIRUS",
+        "MACEDONIA",
+        "THRACE"
+      ],
+      "centroid": {
+        "x": 285.88,
+        "y": 127.22
+      }
+    },
+    {
+      "id": "SARATOV",
+      "name": "Saratov",
+      "color": "#F600FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "ASTRAKHAN",
+        "DON",
+        "KAZAN",
+        "NIZHNY_NOVGOROD",
+        "TAMBOV"
+      ],
+      "centroid": {
+        "x": 475.14,
+        "y": 229.85
+      }
+    },
+    {
+      "id": "SARDINIA",
+      "name": "Sardinia",
+      "color": "#00FF7B",
+      "regionId": "ITALY_AND_SWITZERLAND",
+      "neighborIds": [
+        "PROVENCE",
+        "ROME",
+        "TUNISIA"
+      ],
+      "centroid": {
+        "x": 171.57,
+        "y": 125.2
+      }
+    },
+    {
+      "id": "SAXONY",
+      "name": "Saxony",
+      "color": "#78FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "BAVARIA",
+        "BOHEMIA",
+        "BRANDENBURG",
+        "HANOVER",
+        "SILESIA",
+        "WESTPHALIA"
+      ],
+      "centroid": {
+        "x": 199.04,
+        "y": 230.59
+      }
+    },
+    {
+      "id": "SCOTLAND",
+      "name": "Scotland",
+      "color": "#FF1500",
+      "regionId": "BRITISH_ISLES",
+      "neighborIds": [
+        "NORTHERN_ENGLAND",
+        "SOUTHERN_NORWAY",
+        "ULSTER"
+      ],
+      "centroid": {
+        "x": 64.26,
+        "y": 296.75
+      }
+    },
+    {
+      "id": "SERBIA",
+      "name": "Serbia",
+      "color": "#00FFE5",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "BANAT",
+        "BOSNIA",
+        "BULGARIA",
+        "MACEDONIA",
+        "MONTENEGRO",
+        "WALLACHIA"
+      ],
+      "centroid": {
+        "x": 267.58,
+        "y": 156.92
+      }
+    },
+    {
+      "id": "SICILY",
+      "name": "Sicily",
+      "color": "#00FFB0",
+      "regionId": "ITALY_AND_SWITZERLAND",
+      "neighborIds": [
+        "CALABRIA",
+        "TRIPOLI",
+        "TUNISIA"
+      ],
+      "centroid": {
+        "x": 212.68,
+        "y": 96.43
+      }
+    },
+    {
+      "id": "SILESIA",
+      "name": "Silesia",
+      "color": "#4DFF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "BOHEMIA",
+        "MORAVIA",
+        "POSEN",
+        "SAXONY",
+        "SLOVAKIA",
+        "WARSAW"
+      ],
+      "centroid": {
+        "x": 236.63,
+        "y": 226.2
+      }
+    },
+    {
+      "id": "SIVAS",
+      "name": "Sivas",
+      "color": "#FF0094",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "ADANA",
+        "ANKARA",
+        "DIYARBAKIR",
+        "TREBIZOND"
+      ],
+      "centroid": {
+        "x": 394.88,
+        "y": 116.06
+      }
+    },
+    {
+      "id": "SLOVAKIA",
+      "name": "Slovakia",
+      "color": "#00FF31",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "BANAT",
+        "GALICIA_AND_LODOMERIA",
+        "HUNGARY",
+        "LUBLIN",
+        "MORAVIA",
+        "SILESIA",
+        "WARSAW"
+      ],
+      "centroid": {
+        "x": 259.44,
+        "y": 209.47
+      }
+    },
+    {
+      "id": "SMOLENSK",
+      "name": "Smolensk",
+      "color": "#5800FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "KIEV",
+        "MINSK",
+        "MOSCOW",
+        "NOVGOROD",
+        "OREL",
+        "PSKOV"
+      ],
+      "centroid": {
+        "x": 357.15,
+        "y": 272.7
+      }
+    },
+    {
+      "id": "SMYRNA",
+      "name": "Smyrna",
+      "color": "#FF00D3",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "BURSA",
+        "CONSTANTINOPLE",
+        "KONYA",
+        "MOREA"
+      ],
+      "centroid": {
+        "x": 327.24,
+        "y": 103.51
+      }
+    },
+    {
+      "id": "SOUTHERN_NORWAY",
+      "name": "Southern Norway",
+      "color": "#00B0FF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "DENMARK",
+        "GOTALAND",
+        "SCOTLAND",
+        "SVEALAND",
+        "TRONDELAG"
+      ],
+      "centroid": {
+        "x": 165.42,
+        "y": 336.04
+      }
+    },
+    {
+      "id": "SVEALAND",
+      "name": "Svealand",
+      "color": "#0086FF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "FINLAND",
+        "GOTALAND",
+        "NORRLAND",
+        "SOUTHERN_NORWAY",
+        "TRONDELAG"
+      ],
+      "centroid": {
+        "x": 220.45,
+        "y": 339.99
+      }
+    },
+    {
+      "id": "SWITZERLAND",
+      "name": "Switzerland",
+      "color": "#00FF71",
+      "regionId": "ITALY_AND_SWITZERLAND",
+      "neighborIds": [
+        "ALSACE_LORRAINE",
+        "BURGUNDY",
+        "LOMBARDY",
+        "PIEDMONT",
+        "TYROL",
+        "WURTTEMBERG"
+      ],
+      "centroid": {
+        "x": 164.3,
+        "y": 186.29
+      }
+    },
+    {
+      "id": "SYRIA",
+      "name": "Syria",
+      "color": "#FF0089",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "ADANA",
+        "DIYARBAKIR",
+        "MOSUL",
+        "PALESTINE"
+      ],
+      "centroid": {
+        "x": 403.16,
+        "y": 74.4
+      }
+    },
+    {
+      "id": "TAMBOV",
+      "name": "Tambov",
+      "color": "#CC00FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "DON",
+        "KHARKOV",
+        "MOSCOW",
+        "NIZHNY_NOVGOROD",
+        "OREL",
+        "SARATOV"
+      ],
+      "centroid": {
+        "x": 432.27,
+        "y": 248.59
+      }
+    },
+    {
+      "id": "TAURIA",
+      "name": "Tauria",
+      "color": "#8D00FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "CRIMEA",
+        "DON",
+        "KHARKOV",
+        "KIEV",
+        "KUBAN",
+        "ODESSA"
+      ],
+      "centroid": {
+        "x": 384.66,
+        "y": 196.14
+      }
+    },
+    {
+      "id": "THRACE",
+      "name": "Thrace",
+      "color": "#00D0FF",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "BULGARIA",
+        "DOBRUJA",
+        "SALONIKA",
+        "WALLACHIA"
+      ],
+      "centroid": {
+        "x": 311.49,
+        "y": 140.88
+      }
+    },
+    {
+      "id": "TRANSYLVANIA",
+      "name": "Transylvania",
+      "color": "#00FF51",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "BANAT",
+        "BUKOVINA",
+        "GALICIA_AND_LODOMERIA",
+        "MOLDAVIA",
+        "WALLACHIA"
+      ],
+      "centroid": {
+        "x": 287.22,
+        "y": 187.22
+      }
+    },
+    {
+      "id": "TREBIZOND",
+      "name": "Trebizond",
+      "color": "#FF007F",
+      "regionId": "OTTOMAN_EMPIRE",
+      "neighborIds": [
+        "DIYARBAKIR",
+        "ERZURUM",
+        "KUBAN",
+        "SIVAS"
+      ],
+      "centroid": {
+        "x": 415.0,
+        "y": 120.72
+      }
+    },
+    {
+      "id": "TRIPOLI",
+      "name": "Tripoli",
+      "color": "#FF0020",
+      "regionId": "NORTH_AFRICA",
+      "neighborIds": [
+        "ALGIERS",
+        "CYRENAICA",
+        "SICILY",
+        "TUNISIA"
+      ],
+      "centroid": {
+        "x": 206.99,
+        "y": 38.16
+      }
+    },
+    {
+      "id": "TRONDELAG",
+      "name": "Trondelag",
+      "color": "#009BFF",
+      "regionId": "SCANDINAVIA",
+      "neighborIds": [
+        "NORRLAND",
+        "NORTHERN_NORWAY",
+        "SOUTHERN_NORWAY",
+        "SVEALAND"
+      ],
+      "centroid": {
+        "x": 192.95,
+        "y": 380.33
+      }
+    },
+    {
+      "id": "TUNISIA",
+      "name": "Tunisia",
+      "color": "#FF002A",
+      "regionId": "NORTH_AFRICA",
+      "neighborIds": [
+        "ALGIERS",
+        "SARDINIA",
+        "SICILY",
+        "TRIPOLI"
+      ],
+      "centroid": {
+        "x": 175.49,
+        "y": 64.77
+      }
+    },
+    {
+      "id": "TUSCANY",
+      "name": "Tuscany",
+      "color": "#00FF90",
+      "regionId": "ITALY_AND_SWITZERLAND",
+      "neighborIds": [
+        "LOMBARDY",
+        "PIEDMONT",
+        "ROME",
+        "VENETIA"
+      ],
+      "centroid": {
+        "x": 192.39,
+        "y": 154.51
+      }
+    },
+    {
+      "id": "TYROL",
+      "name": "Tyrol",
+      "color": "#2EFF00",
+      "regionId": "AUSTRIA_HUNGARY",
+      "neighborIds": [
+        "AUSTRIA",
+        "BAVARIA",
+        "CARNIOLA",
+        "LOMBARDY",
+        "SWITZERLAND",
+        "VENETIA",
+        "WURTTEMBERG"
+      ],
+      "centroid": {
+        "x": 190.95,
+        "y": 187.14
+      }
+    },
+    {
+      "id": "ULSTER",
+      "name": "Ulster",
+      "color": "#FF0B00",
+      "regionId": "BRITISH_ISLES",
+      "neighborIds": [
+        "IRELAND",
+        "SCOTLAND",
+        "WALES"
+      ],
+      "centroid": {
+        "x": 42.24,
+        "y": 269.72
+      }
+    },
+    {
+      "id": "VALENCIA",
+      "name": "Valencia",
+      "color": "#FF8900",
+      "regionId": "IBERIA",
+      "neighborIds": [
+        "ANDALUSIA",
+        "ARAGON",
+        "CASTILE",
+        "ORAN"
+      ],
+      "centroid": {
+        "x": 86.57,
+        "y": 107.66
+      }
+    },
+    {
+      "id": "VENETIA",
+      "name": "Venetia",
+      "color": "#00FF9B",
+      "regionId": "ITALY_AND_SWITZERLAND",
+      "neighborIds": [
+        "CARNIOLA",
+        "LOMBARDY",
+        "TUSCANY",
+        "TYROL"
+      ],
+      "centroid": {
+        "x": 197.02,
+        "y": 176.35
+      }
+    },
+    {
+      "id": "VILNA",
+      "name": "Vilna",
+      "color": "#0400FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "LITHUANIA",
+        "LIVONIA",
+        "MINSK",
+        "PSKOV",
+        "VOLHYNIA"
+      ],
+      "centroid": {
+        "x": 313.38,
+        "y": 272.21
+      }
+    },
+    {
+      "id": "VOLHYNIA",
+      "name": "Volhynia",
+      "color": "#0007FF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "BUKOVINA",
+        "GALICIA_AND_LODOMERIA",
+        "KIEV",
+        "LUBLIN",
+        "MINSK",
+        "PODOLIA",
+        "VILNA"
+      ],
+      "centroid": {
+        "x": 308.32,
+        "y": 229.33
+      }
+    },
+    {
+      "id": "VOLOGDA",
+      "name": "Vologda",
+      "color": "#AC00FF",
+      "regionId": "RUSSIAN_INTERIOR",
+      "neighborIds": [
+        "ARCHANGEL",
+        "MOSCOW",
+        "NIZHNY_NOVGOROD",
+        "NOVGOROD",
+        "PETROGRAD"
+      ],
+      "centroid": {
+        "x": 420.08,
+        "y": 334.69
+      }
+    },
+    {
+      "id": "WALES",
+      "name": "Wales",
+      "color": "#FF2000",
+      "regionId": "BRITISH_ISLES",
+      "neighborIds": [
+        "CORNWALL",
+        "IRELAND",
+        "MIDLANDS",
+        "NORTHERN_ENGLAND",
+        "ULSTER"
+      ],
+      "centroid": {
+        "x": 70.49,
+        "y": 243.53
+      }
+    },
+    {
+      "id": "WALLACHIA",
+      "name": "Wallachia",
+      "color": "#00DAFF",
+      "regionId": "BALKANS",
+      "neighborIds": [
+        "BANAT",
+        "BULGARIA",
+        "DOBRUJA",
+        "MOLDAVIA",
+        "SERBIA",
+        "THRACE",
+        "TRANSYLVANIA"
+      ],
+      "centroid": {
+        "x": 295.36,
+        "y": 167.11
+      }
+    },
+    {
+      "id": "WARSAW",
+      "name": "Warsaw",
+      "color": "#003CFF",
+      "regionId": "WESTERN_RUSSIA",
+      "neighborIds": [
+        "EAST_PRUSSIA",
+        "LITHUANIA",
+        "LUBLIN",
+        "POSEN",
+        "SILESIA",
+        "SLOVAKIA",
+        "WEST_PRUSSIA"
+      ],
+      "centroid": {
+        "x": 262.81,
+        "y": 240.66
+      }
+    },
+    {
+      "id": "WESTPHALIA",
+      "name": "Westphalia",
+      "color": "#ACFF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "HANOVER",
+        "NETHERLANDS",
+        "RHINELAND",
+        "SAXONY",
+        "WURTTEMBERG"
+      ],
+      "centroid": {
+        "x": 165.71,
+        "y": 235.43
+      }
+    },
+    {
+      "id": "WEST_PRUSSIA",
+      "name": "West Prussia",
+      "color": "#43FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "EAST_PRUSSIA",
+        "POMERANIA",
+        "POSEN",
+        "WARSAW"
+      ],
+      "centroid": {
+        "x": 247.91,
+        "y": 258.72
+      }
+    },
+    {
+      "id": "WURTTEMBERG",
+      "name": "Wurttemberg",
+      "color": "#A2FF00",
+      "regionId": "GERMAN_EMPIRE",
+      "neighborIds": [
+        "ALSACE_LORRAINE",
+        "BAVARIA",
+        "RHINELAND",
+        "SWITZERLAND",
+        "TYROL",
+        "WESTPHALIA"
+      ],
+      "centroid": {
+        "x": 171.71,
+        "y": 205.63
+      }
+    }
+  ]
+}

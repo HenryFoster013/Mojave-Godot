@@ -2,8 +2,10 @@ namespace MojaveGodot;
 
 public abstract partial class MapRenderer : Node {
 
-	[Export] public Texture2D colour_map_texture;
-	[Export] public Texture2D overlay_texture;
+	private Texture2D colour_map_texture;
+	private Texture2D background_texture;
+	private Texture2D overlay_texture;
+	private Texture2D highlight_overlay_texture;
 
 	protected LabelManager label_manager;
 	protected GameMaster game_master;
@@ -37,16 +39,34 @@ public abstract partial class MapRenderer : Node {
 
 	// ----- // START // ----- //
 
+	public bool LoadBoard(string board_path) {
+		colour_map_texture = LoadBoardTexture($"{board_path}/Colour_Map.png");
+		background_texture = LoadBoardTexture($"{board_path}/BG.png");
+		overlay_texture = LoadBoardTexture($"{board_path}/Overlay.png");
+		highlight_overlay_texture = LoadBoardTexture($"{board_path}/Overlay_Highlight.png");
+		
+		if (colour_map_texture == null || background_texture == null ||
+			overlay_texture == null || highlight_overlay_texture == null)
+			return false;
+
+		shader_material = GetShaderMaterial();
+		return shader_material != null;
+	}
+
+	private static Texture2D LoadBoardTexture(string path) {
+		Texture2D texture = ResourceLoader.Load<Texture2D>(path);
+		if (texture == null)
+			GD.PushError($"Board texture could not be loaded: '{path}'.");
+		return texture;
+	}
+
 	public virtual void Setup(GameMaster _game_master, LabelManager _label_manager) {
 		game_master = _game_master;
 		label_manager = _label_manager;
 
 		colour_map_image = colour_map_texture.GetImage();
 		colour_map_image.Decompress();
-		shader_material = GetShaderMaterial();
 		region_shaders.Add(shader_material);
-
-		if (shader_material == null || game_master == null) return;
 
 		SetRenderOrder();
 		BuildIdMap();
@@ -132,9 +152,10 @@ public abstract partial class MapRenderer : Node {
 	}
 
 	private void SetupShader() {
+		shader_material.SetShaderParameter("albedo_texture", background_texture);
 		shader_material.SetShaderParameter("id_map", id_map);
-		if (overlay_texture != null)
-			shader_material.SetShaderParameter("overlay", overlay_texture);
+		shader_material.SetShaderParameter("overlay", overlay_texture);
+		shader_material.SetShaderParameter("highlight_overlay", highlight_overlay_texture);
 		shader_material.SetShaderParameter("owner_lut", owner_lut);
 		shader_material.SetShaderParameter("region_lut", region_lut);
 		shader_material.SetShaderParameter("highlight_lut", highlight_lut);

@@ -1,0 +1,708 @@
+{
+  "map": "EUROPE",
+  "name": "Europe, August 1914",
+  "players": [
+	{
+	  "id": 0,
+	  "name": "German Empire",
+	  "colour": "GREY",
+	  "bonusTroops": 5
+	},
+	{
+	  "id": 1,
+	  "name": "Austria-Hungary",
+	  "colour": "WHITE",
+	  "bonusTroops": 3
+	},
+	{
+	  "id": 2,
+	  "name": "Ottoman Empire",
+	  "colour": "ORANGE",
+	  "bonusTroops": 2
+	},
+	{
+	  "id": 3,
+	  "name": "Bulgaria",
+	  "colour": "BROWN",
+	  "bonusTroops": 1
+	},
+	{
+	  "id": 4,
+	  "name": "British Empire",
+	  "colour": "RED",
+	  "bonusTroops": 4
+	},
+	{
+	  "id": 5,
+	  "name": "France",
+	  "colour": "BLUE",
+	  "bonusTroops": 4
+	},
+	{
+	  "id": 6,
+	  "name": "Russian Empire",
+	  "colour": "GREEN",
+	  "bonusTroops": 4
+	},
+	{
+	  "id": 7,
+	  "name": "Serbia and Montenegro",
+	  "colour": "PURPLE",
+	  "bonusTroops": 2
+	},
+	{
+	  "id": 8,
+	  "name": "Belgium",
+	  "colour": "YELLOW",
+	  "bonusTroops": 1
+	},
+	{
+	  "id": 9,
+	  "name": "Italy",
+	  "colour": "CYAN",
+	  "bonusTroops": 2
+	},
+	{
+	  "id": 10,
+	  "name": "Romania",
+	  "colour": "PINK",
+	  "bonusTroops": 1
+	},
+	{
+	  "id": 11,
+	  "name": "Spain",
+	  "colour": "GOLD",
+	  "bonusTroops": 0
+	},
+	{
+	  "id": 12,
+	  "name": "Portugal",
+	  "colour": "LIME",
+	  "bonusTroops": 0
+	},
+	{
+	  "id": 13,
+	  "name": "Norway",
+	  "colour": "MAROON",
+	  "bonusTroops": 0
+	},
+	{
+	  "id": 14,
+	  "name": "Sweden",
+	  "colour": "NAVY",
+	  "bonusTroops": 0
+	},
+	{
+	  "id": 15,
+	  "name": "Denmark",
+	  "colour": "CORAL",
+	  "bonusTroops": 0
+	},
+	{
+	  "id": 16,
+	  "name": "Netherlands",
+	  "colour": "TAN",
+	  "bonusTroops": 0
+	},
+	{
+	  "id": 17,
+	  "name": "Switzerland",
+	  "colour": "MAGENTA",
+	  "bonusTroops": 0
+	},
+	{
+	  "id": 18,
+	  "name": "Greece",
+	  "colour": "LIGHT_BLUE",
+	  "bonusTroops": 0
+	},
+	{
+	  "id": 19,
+	  "name": "Albania",
+	  "colour": "OLIVE",
+	  "bonusTroops": 0
+	}
+  ],
+  "territories": {
+	"ADANA": {
+	  "playerId": 2,
+	  "troops": 2
+	},
+	"ALBANIA": {
+	  "playerId": 19,
+	  "troops": 1
+	},
+	"ALGIERS": {
+	  "playerId": 5,
+	  "troops": 3
+	},
+	"ALSACE_LORRAINE": {
+	  "playerId": 0,
+	  "troops": 10
+	},
+	"ANDALUSIA": {
+	  "playerId": 11,
+	  "troops": 1
+	},
+	"ANKARA": {
+	  "playerId": 2,
+	  "troops": 2
+	},
+	"AQUITAINE": {
+	  "playerId": 5,
+	  "troops": 2
+	},
+	"ARAGON": {
+	  "playerId": 11,
+	  "troops": 1
+	},
+	"ARCHANGEL": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"ARDENNES": {
+	  "playerId": 8,
+	  "troops": 4
+	},
+	"ASTRAKHAN": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"AUSTRIA": {
+	  "playerId": 1,
+	  "troops": 5
+	},
+	"AUVERGNE": {
+	  "playerId": 5,
+	  "troops": 2
+	},
+	"BAGHDAD": {
+	  "playerId": 2,
+	  "troops": 2
+	},
+	"BAKU": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"BANAT": {
+	  "playerId": 1,
+	  "troops": 4
+	},
+	"BAVARIA": {
+	  "playerId": 0,
+	  "troops": 4
+	},
+	"BESSARABIA": {
+	  "playerId": 6,
+	  "troops": 2
+	},
+	"BOHEMIA": {
+	  "playerId": 1,
+	  "troops": 3
+	},
+	"BOSNIA": {
+	  "playerId": 1,
+	  "troops": 5
+	},
+	"BRANDENBURG": {
+	  "playerId": 0,
+	  "troops": 6
+	},
+	"BRITTANY": {
+	  "playerId": 5,
+	  "troops": 2
+	},
+	"BUKOVINA": {
+	  "playerId": 1,
+	  "troops": 2
+	},
+	"BULGARIA": {
+	  "playerId": 3,
+	  "troops": 6
+	},
+	"BURGUNDY": {
+	  "playerId": 5,
+	  "troops": 5
+	},
+	"BURSA": {
+	  "playerId": 2,
+	  "troops": 3
+	},
+	"CALABRIA": {
+	  "playerId": 9,
+	  "troops": 1
+	},
+	"CARNIOLA": {
+	  "playerId": 1,
+	  "troops": 2
+	},
+	"CASTILE": {
+	  "playerId": 11,
+	  "troops": 1
+	},
+	"CATALONIA": {
+	  "playerId": 11,
+	  "troops": 1
+	},
+	"CAUCASUS": {
+	  "playerId": 6,
+	  "troops": 4
+	},
+	"CHAMPAGNE": {
+	  "playerId": 5,
+	  "troops": 9
+	},
+	"CONSTANTINOPLE": {
+	  "playerId": 2,
+	  "troops": 6
+	},
+	"CORNWALL": {
+	  "playerId": 4,
+	  "troops": 2
+	},
+	"COURLAND": {
+	  "playerId": 6,
+	  "troops": 2
+	},
+	"CRIMEA": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"CROATIA": {
+	  "playerId": 1,
+	  "troops": 3
+	},
+	"CYRENAICA": {
+	  "playerId": 9,
+	  "troops": 2
+	},
+	"DALMATIA": {
+	  "playerId": 1,
+	  "troops": 2
+	},
+	"DENMARK": {
+	  "playerId": 15,
+	  "troops": 1
+	},
+	"DIYARBAKIR": {
+	  "playerId": 2,
+	  "troops": 2
+	},
+	"DOBRUJA": {
+	  "playerId": 10,
+	  "troops": 2
+	},
+	"DON": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"EAST_PRUSSIA": {
+	  "playerId": 0,
+	  "troops": 6
+	},
+	"EGYPT": {
+	  "playerId": 4,
+	  "troops": 5
+	},
+	"EPIRUS": {
+	  "playerId": 18,
+	  "troops": 1
+	},
+	"ERZURUM": {
+	  "playerId": 2,
+	  "troops": 5
+	},
+	"FINLAND": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"FLANDERS": {
+	  "playerId": 8,
+	  "troops": 4
+	},
+	"GALICIA": {
+	  "playerId": 11,
+	  "troops": 1
+	},
+	"GALICIA_AND_LODOMERIA": {
+	  "playerId": 1,
+	  "troops": 8
+	},
+	"GOTALAND": {
+	  "playerId": 14,
+	  "troops": 1
+	},
+	"HANOVER": {
+	  "playerId": 0,
+	  "troops": 2
+	},
+	"HUNGARY": {
+	  "playerId": 1,
+	  "troops": 4
+	},
+	"IRELAND": {
+	  "playerId": 4,
+	  "troops": 3
+	},
+	"KARELIA": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"KAZAN": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"KHARKOV": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"KIEV": {
+	  "playerId": 6,
+	  "troops": 4
+	},
+	"KONYA": {
+	  "playerId": 2,
+	  "troops": 2
+	},
+	"KUBAN": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"LANGUEDOC": {
+	  "playerId": 5,
+	  "troops": 2
+	},
+	"LAPLAND": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"LEON": {
+	  "playerId": 11,
+	  "troops": 1
+	},
+	"LITHUANIA": {
+	  "playerId": 6,
+	  "troops": 6
+	},
+	"LIVONIA": {
+	  "playerId": 6,
+	  "troops": 2
+	},
+	"LOIRE": {
+	  "playerId": 5,
+	  "troops": 2
+	},
+	"LOMBARDY": {
+	  "playerId": 9,
+	  "troops": 4
+	},
+	"LONDON": {
+	  "playerId": 4,
+	  "troops": 8
+	},
+	"LUBLIN": {
+	  "playerId": 6,
+	  "troops": 5
+	},
+	"MACEDONIA": {
+	  "playerId": 7,
+	  "troops": 3
+	},
+	"MECKLENBURG": {
+	  "playerId": 0,
+	  "troops": 1
+	},
+	"MIDLANDS": {
+	  "playerId": 4,
+	  "troops": 3
+	},
+	"MINSK": {
+	  "playerId": 6,
+	  "troops": 2
+	},
+	"MOLDAVIA": {
+	  "playerId": 10,
+	  "troops": 4
+	},
+	"MONTENEGRO": {
+	  "playerId": 7,
+	  "troops": 3
+	},
+	"MORAVIA": {
+	  "playerId": 1,
+	  "troops": 2
+	},
+	"MOREA": {
+	  "playerId": 18,
+	  "troops": 1
+	},
+	"MOROCCO": {
+	  "playerId": 5,
+	  "troops": 2
+	},
+	"MOSCOW": {
+	  "playerId": 6,
+	  "troops": 5
+	},
+	"MOSUL": {
+	  "playerId": 2,
+	  "troops": 2
+	},
+	"MURMANSK": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"NAPLES": {
+	  "playerId": 9,
+	  "troops": 2
+	},
+	"NETHERLANDS": {
+	  "playerId": 16,
+	  "troops": 1
+	},
+	"NIZHNY_NOVGOROD": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"NORMANDY": {
+	  "playerId": 5,
+	  "troops": 2
+	},
+	"NORRLAND": {
+	  "playerId": 14,
+	  "troops": 1
+	},
+	"NORTHERN_ENGLAND": {
+	  "playerId": 4,
+	  "troops": 3
+	},
+	"NORTHERN_NORWAY": {
+	  "playerId": 13,
+	  "troops": 1
+	},
+	"NOVGOROD": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"ODESSA": {
+	  "playerId": 6,
+	  "troops": 2
+	},
+	"ORAN": {
+	  "playerId": 5,
+	  "troops": 2
+	},
+	"OREL": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"OSTROBOTHNIA": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"PALESTINE": {
+	  "playerId": 2,
+	  "troops": 3
+	},
+	"PARIS": {
+	  "playerId": 5,
+	  "troops": 8
+	},
+	"PETROGRAD": {
+	  "playerId": 6,
+	  "troops": 5
+	},
+	"PICARDY": {
+	  "playerId": 5,
+	  "troops": 7
+	},
+	"PIEDMONT": {
+	  "playerId": 9,
+	  "troops": 2
+	},
+	"PODOLIA": {
+	  "playerId": 6,
+	  "troops": 5
+	},
+	"POMERANIA": {
+	  "playerId": 0,
+	  "troops": 2
+	},
+	"PORTUGAL": {
+	  "playerId": 12,
+	  "troops": 1
+	},
+	"POSEN": {
+	  "playerId": 0,
+	  "troops": 3
+	},
+	"PROVENCE": {
+	  "playerId": 5,
+	  "troops": 3
+	},
+	"PSKOV": {
+	  "playerId": 6,
+	  "troops": 2
+	},
+	"RHINELAND": {
+	  "playerId": 0,
+	  "troops": 9
+	},
+	"ROME": {
+	  "playerId": 9,
+	  "troops": 3
+	},
+	"SALONIKA": {
+	  "playerId": 18,
+	  "troops": 1
+	},
+	"SARATOV": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"SARDINIA": {
+	  "playerId": 9,
+	  "troops": 1
+	},
+	"SAXONY": {
+	  "playerId": 0,
+	  "troops": 3
+	},
+	"SCOTLAND": {
+	  "playerId": 4,
+	  "troops": 3
+	},
+	"SERBIA": {
+	  "playerId": 7,
+	  "troops": 8
+	},
+	"SICILY": {
+	  "playerId": 9,
+	  "troops": 2
+	},
+	"SILESIA": {
+	  "playerId": 0,
+	  "troops": 3
+	},
+	"SIVAS": {
+	  "playerId": 2,
+	  "troops": 2
+	},
+	"SLOVAKIA": {
+	  "playerId": 1,
+	  "troops": 2
+	},
+	"SMOLENSK": {
+	  "playerId": 6,
+	  "troops": 2
+	},
+	"SMYRNA": {
+	  "playerId": 2,
+	  "troops": 3
+	},
+	"SOUTHERN_NORWAY": {
+	  "playerId": 13,
+	  "troops": 1
+	},
+	"SVEALAND": {
+	  "playerId": 14,
+	  "troops": 1
+	},
+	"SWITZERLAND": {
+	  "playerId": 17,
+	  "troops": 1
+	},
+	"SYRIA": {
+	  "playerId": 2,
+	  "troops": 3
+	},
+	"TAMBOV": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"TAURIA": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"THRACE": {
+	  "playerId": 3,
+	  "troops": 4
+	},
+	"TRANSYLVANIA": {
+	  "playerId": 1,
+	  "troops": 2
+	},
+	"TREBIZOND": {
+	  "playerId": 2,
+	  "troops": 2
+	},
+	"TRIPOLI": {
+	  "playerId": 9,
+	  "troops": 2
+	},
+	"TRONDELAG": {
+	  "playerId": 13,
+	  "troops": 1
+	},
+	"TUNISIA": {
+	  "playerId": 5,
+	  "troops": 2
+	},
+	"TUSCANY": {
+	  "playerId": 9,
+	  "troops": 2
+	},
+	"TYROL": {
+	  "playerId": 1,
+	  "troops": 3
+	},
+	"ULSTER": {
+	  "playerId": 4,
+	  "troops": 3
+	},
+	"VALENCIA": {
+	  "playerId": 11,
+	  "troops": 1
+	},
+	"VENETIA": {
+	  "playerId": 9,
+	  "troops": 4
+	},
+	"VILNA": {
+	  "playerId": 6,
+	  "troops": 3
+	},
+	"VOLHYNIA": {
+	  "playerId": 6,
+	  "troops": 6
+	},
+	"VOLOGDA": {
+	  "playerId": 6,
+	  "troops": 1
+	},
+	"WALES": {
+	  "playerId": 4,
+	  "troops": 2
+	},
+	"WALLACHIA": {
+	  "playerId": 10,
+	  "troops": 5
+	},
+	"WARSAW": {
+	  "playerId": 6,
+	  "troops": 9
+	},
+	"WESTPHALIA": {
+	  "playerId": 0,
+	  "troops": 7
+	},
+	"WEST_PRUSSIA": {
+	  "playerId": 0,
+	  "troops": 2
+	},
+	"WURTTEMBERG": {
+	  "playerId": 0,
+	  "troops": 3
+	}
+  }
+}

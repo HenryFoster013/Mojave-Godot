@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5jccimwhs8cd"
-path="res://.godot/imported/BG.png-5d7d9571a675bfe6883a5118223bc270.ctex"
+uid="uid://66yn35ir10oj"
+path="res://.godot/imported/Colour_Map.png-5abf8a94a2c442938045af9cc50a0de0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Data/Board/BG.png"
-dest_files=["res://.godot/imported/BG.png-5d7d9571a675bfe6883a5118223bc270.ctex"]
+source_file="res://Data/Board/Europe/Colour_Map.png"
+dest_files=["res://.godot/imported/Colour_Map.png-5abf8a94a2c442938045af9cc50a0de0.ctex"]
 
 [params]
 

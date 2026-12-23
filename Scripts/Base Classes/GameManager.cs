@@ -41,7 +41,12 @@ public class GameManager {
 	public event Action OnSubTurnChanged;
 	public event Action<Territory, TerritoryChangeType> OnTerritoryCountChanged;
 	public event Action<Territory, Territory> OnLocalConquestDivison;
+	public event Action<Territory, Territory> OnBotActionStaged;
+	public event Action OnBotActionCleared;
 	public event Action<string> OnLog;
+
+	internal void StageBotAction(Territory source, Territory target) => OnBotActionStaged?.Invoke(source, target);
+	internal void ClearBotAction() => OnBotActionCleared?.Invoke();
 
 	public bool local_turn => current_player.type == PlayerType.LOCAL;
 	int init_placement_count, init_placement_max, init_base_troops, init_mult_troops;
@@ -52,10 +57,13 @@ public class GameManager {
 
 	// ----- // SETUP // ----- //
 
-	public void LoadJson(string json_text) {
+	public void LoadJson(string json_text, IReadOnlyList<PlayerSetup> setups = null) {
 		ResetBaseInfo();
 		BuildMap(json_text);
-		GenerateTestPlayers();
+		if (setups != null)
+			GeneratePlayers(setups);
+		else
+			GenerateTestPlayers();
 		ConsolidatePlayerIds();
 	}
 
@@ -78,6 +86,15 @@ public class GameManager {
         ];
 
 		OnLog?.Invoke("Test players created.");
+	}
+
+	private void GeneratePlayers(IReadOnlyList<PlayerSetup> setups) {
+		players = [];
+		foreach (PlayerSetup setup in setups) {
+			if (setup.Type == PlayerType.BOT) players.Add(new BotPlayer(this, setup.Name, setup.Colour));
+			else players.Add(new LocalPlayer(this, setup.Name, setup.Colour));
+		}
+		OnLog?.Invoke($"Lobby players created: {players.Count}.");
 	}
 
 	private void ConsolidatePlayerIds() {
@@ -338,10 +355,26 @@ public class GameManager {
 		switch (sub_turn) {
 			case SubTurn.PLACE: sub_turn = SubTurn.ATTACK; break;
 			case SubTurn.ATTACK: sub_turn = SubTurn.FORTIFY; break;
-			case SubTurn.FORTIFY: LoadTurn(); break;
+			case SubTurn.FORTIFY: EndFortify(); break;
 		}
 
 		OnUIUpdate?.Invoke();
+	}
+
+	private void EndFortify() {
+		if (GameComplete()) return;
+		LoadTurn();
+	}
+
+	private bool GameComplete() {
+		Player winner = territories.Values.FirstOrDefault()?.Owner;
+		if (winner != null && territories.Values.All(territory => territory.Owner == winner)) {
+			game_state = State.ENDGAME;
+			sub_turn = SubTurn.NULL;
+			OnLog?.Invoke($"{winner.name} has won the game.");
+			return true;
+		}
+		return false;
 	}
 
 	private void ClaimantsTurn() {
@@ -377,6 +410,8 @@ public class GameManager {
 	}
 
 	public bool SpeakSkip(Player player) {
+		if (game_state == State.ENDGAME)
+			return ErrorWrapper("SpeakSkip Fail: The game has ended.");
 		if (player != current_player) 
 			return ErrorWrapper("SpeakSkip Fail: Attempted skip from non-current player");
 		pending_conquest_from = null;
@@ -488,8 +523,8 @@ public class GameManager {
 			return ErrorWrapper("SpeakConquestDivision Fail: A territory is null.");
 		if (from_territory != pending_conquest_from || to_territory != pending_conquest_to)
 			return ErrorWrapper("SpeakConquestDivision Fail: Territories do not match the pending conquest.");
-		if (amount < 1)
-			return ErrorWrapper("SpeakConquestDivision Fail: Amount is less than one.");
+		if (amount < 0)
+			return ErrorWrapper("SpeakConquestDivision Fail: Amount is less than zero.");
 		if (from_territory.troop_count - amount < MIN_TROOPS)
 			return ErrorWrapper("SpeakConquestDivision Fail: Attacking territory cannot sustain the loss.");
 		if (from_territory.Owner != current_player || to_territory.Owner != current_player)
@@ -497,7 +532,8 @@ public class GameManager {
 		if (!from_territory.IsAdjacentTo(to_territory))
 			return ErrorWrapper("SpeakConquestDivision Fail: Territories are not adjacent.");
 
-		TransferTroops(from_territory, to_territory, amount);
+		if (amount > 0)
+			TransferTroops(from_territory, to_territory, amount);
 		pending_conquest_from = null;
 		pending_conquest_to = null;
 		return true;
@@ -668,6 +704,13 @@ public class GameManager {
 
 	public IReadOnlyCollection<Territory> GetPlayerTerritories(Player player) {
 		return player_territories.TryGetValue(player, out var set) ? set : Array.Empty<Territory>();
+	}
+
+	public Dictionary<Player, int> GetPlayerTerritoryCounts() {
+		var counts = new Dictionary<Player, int>();
+		foreach (var entry in player_territories)
+			counts[entry.Key] = entry.Value.Count;
+		return counts;
 	}
 
 	public IReadOnlyCollection<Territory> GetMissingRegionPieces(Player player) {

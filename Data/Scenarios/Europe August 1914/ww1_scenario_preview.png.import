@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dv06siv2bgt5g"
-path="res://.godot/imported/Colour_Map.png-b01be0cc96f61664b85643607261f6c1.ctex"
+uid="uid://6himvq6dh3wu"
+path="res://.godot/imported/ww1_scenario_preview.png-16b2d0bcf944a7c73c743a7a8704177c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Data/Board/Colour_Map.png"
-dest_files=["res://.godot/imported/Colour_Map.png-b01be0cc96f61664b85643607261f6c1.ctex"]
+source_file="res://Data/Scenarios/Europe August 1914/ww1_scenario_preview.png"
+dest_files=["res://.godot/imported/ww1_scenario_preview.png-16b2d0bcf944a7c73c743a7a8704177c.ctex"]
 
 [params]
 

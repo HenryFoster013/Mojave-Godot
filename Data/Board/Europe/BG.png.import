@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bokl8ojv48kky"
-path="res://.godot/imported/Overlay_Highlight.png-ac901b65837ae4951424f9424be6845d.ctex"
+uid="uid://df6s6ablpl3ub"
+path="res://.godot/imported/BG.png-a3a6fd8f3acee4ad0bf1db1913ebb9d1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Data/Board/Overlay_Highlight.png"
-dest_files=["res://.godot/imported/Overlay_Highlight.png-ac901b65837ae4951424f9424be6845d.ctex"]
+source_file="res://Data/Board/Europe/BG.png"
+dest_files=["res://.godot/imported/BG.png-a3a6fd8f3acee4ad0bf1db1913ebb9d1.ctex"]
 
 [params]
 
@@ -37,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

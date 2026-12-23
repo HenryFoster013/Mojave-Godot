@@ -3,7 +3,7 @@ namespace MojaveGodot;
 public partial class GameMaster : Node {
 
 	[ExportGroup(" - Primary - ")]
-	[Export] public string map_json_path = "res://Data/map_data.json";
+	[Export] public string board_name = "Mojave";
 	[Export] public MapRenderer map_renderer;
 	[Export] public LabelManager label_manager;
 	[Export] public PlayerController player_controller;
@@ -19,6 +19,8 @@ public partial class GameMaster : Node {
 	[ExportSubgroup("Turn")]
 	[Export] public Label ui_turn_popup;
 	[Export] public Panel ui_turn_popup_bg;
+	[ExportGroup("Stats")]
+	[Export] public PieChart global_pie;
 	[ExportGroup("Tabs")]
 	[Export] public Control troop_slider_tab;
 	[Export] public Control conquest_tab;
@@ -53,13 +55,17 @@ public partial class GameMaster : Node {
 	// ----- // SETUP // ----- //
 
 	public override async void _Ready() {
-		
+
+		GameSettings.Load();
+		if (GameLobby.selected_board != null)
+			board_name = GameLobby.selected_board;
 		GD.Print(" - Start - ");
 		UpdateTurnPopup(2f);
 		await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 
 		GD.Print("Initial frame buffered, loading data.");
-		LoadJson();
+		if (!LoadBoard())
+			return;
 		Subscribe();
 		LoadExports();
 
@@ -68,17 +74,29 @@ public partial class GameMaster : Node {
 		SetupTabs();
 	}
 
-	// JSON
+	// Board
 
-	private void LoadJson() {
-		manager = new GameManager();
-		if (!FileAccess.FileExists(map_json_path)) {
-			GD.PrintErr($"Json not found at '{map_json_path}'!");
-			return;
+	private bool LoadBoard() {
+		if (string.IsNullOrWhiteSpace(board_name) || board_name == "." || board_name == ".." ||
+			board_name.Contains('/') || board_name.Contains('\\')) {
+			GD.PushError($"Invalid board folder name '{board_name}'.");
+			return false;
 		}
+
+		string board_path = $"res://Data/Board/{board_name}";
+		string map_json_path = $"{board_path}/map_data.json";
+		if (!FileAccess.FileExists(map_json_path)) {
+			GD.PushError($"Board data not found at '{map_json_path}'.");
+			return false;
+		}
+		if (!map_renderer.LoadBoard(board_path))
+			return false;
+
+		manager = new GameManager();
 		string json_text = FileAccess.GetFileAsString(map_json_path);
-		manager.LoadJson(json_text);
+		manager.LoadJson(json_text, GameLobby.selected_players);
 		GD.Print($"Loaded {Regions.Count} regions and {Territories.Count} territories from Json.");
+		return true;
 	}
 
 	private void LoadExports() {
@@ -106,6 +124,8 @@ public partial class GameMaster : Node {
 		manager.OnSubTurnChanged += SubTurnChanged;
 		manager.OnInitialPlacementTurn += InitialPlacementTurn;
 		manager.OnLocalConquestDivison += ConquestDivision;
+		manager.OnBotActionStaged += map_renderer.DrawArrowBetween;
+		manager.OnBotActionCleared += map_renderer.ClearArrow;
 		manager.OnLog += LogMessage;
 	}
 
@@ -123,6 +143,10 @@ public partial class GameMaster : Node {
 
 	public override void _Process(double delta) {
 		UpdateTurnPopup((float)delta);
+	}
+
+	private void UpdateStats() {
+		global_pie.Update(manager.GetPlayerTerritoryCounts());
 	}
 
 	private void UpdateTurnPopup(float delta) {
@@ -327,6 +351,8 @@ public partial class GameMaster : Node {
 			case TerritoryChangeType.PLACEMENT: label_manager.AnimateLabel(territory, LabelAnimation.BOUNCE); break;
 			case TerritoryChangeType.CONQUEST: label_manager.AnimateLabel(territory, LabelAnimation.BOUNCE); break;
 		}
+
+		UpdateStats();
 	}
 
 	// Generic Action Tabs //
@@ -355,6 +381,7 @@ public partial class GameMaster : Node {
 		troop_slider_tab.Visible = true;
 		troop_slider_tab.AnimatePanel();
 		troop_slider.Visible = true;
+		troop_slider.MinValue = 1;
 		troop_slider.MaxValue = max;
 		troop_slider.TickCount = max;
 		troop_slider.Value = 1;
@@ -479,6 +506,8 @@ public partial class GameMaster : Node {
 		current_territory = from_territory;
 		additional_territory = to_territory;
 		ActivateTroopSliderTabFortify();
+		troop_slider.MinValue = 0;
+		troop_slider.Value = troop_slider.MaxValue;
 	}
 
 	// Skip Button //
@@ -498,6 +527,7 @@ public partial class GameMaster : Node {
 		if (game_state != State.PRIMARY && sub_turn != SubTurn.NULL)
 			return;
 
+		map_renderer.ClearArrow();
 		ClearTerritories();
 		UpdateAllUI();
 
