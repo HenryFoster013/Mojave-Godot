@@ -36,7 +36,7 @@
     {
       "id": "BALKANS",
       "name": "Balkans",
-      "color": "#FF00D7",
+      "color": "#00FF77",
       "bonus": 5,
       "territoryIds": [
         "ALBANIA",
@@ -60,7 +60,7 @@
     {
       "id": "BRITISH_ISLES",
       "name": "British Isles",
-      "color": "#0024FF",
+      "color": "#FF0000",
       "bonus": 3,
       "territoryIds": [
         "CORNWALL",
@@ -79,7 +79,7 @@
     },
     {
       "id": "FRANCE_AND_LOW_COUNTRIES",
-      "name": "France and Low Countries",
+      "name": "French Empire",
       "color": "#45A2FF",
       "bonus": 6,
       "territoryIds": [
@@ -92,7 +92,6 @@
         "FLANDERS",
         "LANGUEDOC",
         "LOIRE",
-        "NETHERLANDS",
         "NORMANDY",
         "PARIS",
         "PICARDY",
@@ -106,7 +105,7 @@
     {
       "id": "GERMAN_EMPIRE",
       "name": "German Empire",
-      "color": "#FFD100",
+      "color": "#FFFFFF",
       "bonus": 7,
       "territoryIds": [
         "ALSACE_LORRAINE",
@@ -115,6 +114,7 @@
         "EAST_PRUSSIA",
         "HANOVER",
         "MECKLENBURG",
+        "NETHERLANDS",
         "POMERANIA",
         "POSEN",
         "RHINELAND",
@@ -174,7 +174,7 @@
     {
       "id": "NORTH_AFRICA",
       "name": "North Africa",
-      "color": "#FFFFFF",
+      "color": "#FFD100",
       "bonus": 4,
       "territoryIds": [
         "ALGIERS",
@@ -219,7 +219,7 @@
     {
       "id": "RUSSIAN_INTERIOR",
       "name": "Russian Interior",
-      "color": "#FF0000",
+      "color": "#B39DDB",
       "bonus": 7,
       "territoryIds": [
         "ARCHANGEL",
@@ -249,7 +249,7 @@
     {
       "id": "SCANDINAVIA",
       "name": "Scandinavia",
-      "color": "#FFA0EF",
+      "color": "#72B7AA",
       "bonus": 4,
       "territoryIds": [
         "DENMARK",
@@ -271,8 +271,8 @@
     },
     {
       "id": "WESTERN_RUSSIA",
-      "name": "Western Russia",
-      "color": "#00FF77",
+      "name": "Russian Front",
+      "color": "#7765A8",
       "bonus": 7,
       "territoryIds": [
         "BESSARABIA",
@@ -1089,6 +1089,7 @@
       "regionId": "FRANCE_AND_LOW_COUNTRIES",
       "neighborIds": [
         "ARDENNES",
+        "LONDON",
         "NETHERLANDS",
         "PICARDY"
       ],
@@ -1423,8 +1424,9 @@
       "regionId": "BRITISH_ISLES",
       "neighborIds": [
         "CORNWALL",
+        "FLANDERS",
         "MIDLANDS",
-        "NETHERLANDS",
+        "NORMANDY",
         "PICARDY"
       ],
       "centroid": {
@@ -1664,11 +1666,10 @@
       "id": "NETHERLANDS",
       "name": "Netherlands",
       "color": "#D7FF00",
-      "regionId": "FRANCE_AND_LOW_COUNTRIES",
+      "regionId": "GERMAN_EMPIRE",
       "neighborIds": [
         "ARDENNES",
         "FLANDERS",
-        "LONDON",
         "RHINELAND",
         "WESTPHALIA"
       ],
@@ -1703,6 +1704,7 @@
       "neighborIds": [
         "BRITTANY",
         "LOIRE",
+        "LONDON",
         "PARIS",
         "PICARDY"
       ],

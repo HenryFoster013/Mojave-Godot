@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://66yn35ir10oj"
-path="res://.godot/imported/WW1_Europe_Colour_Map.png-fcde8792c28413721c3d5d37c9ec4ff5.ctex"
+uid="uid://df6s6ablpl3ub"
+path="res://.godot/imported/BG.png-a3a6fd8f3acee4ad0bf1db1913ebb9d1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Data/Board/Europe/WW1_Europe_Colour_Map.png"
-dest_files=["res://.godot/imported/WW1_Europe_Colour_Map.png-fcde8792c28413721c3d5d37c9ec4ff5.ctex"]
+source_file="res://Data/Board/Europe/BG.png"
+dest_files=["res://.godot/imported/BG.png-a3a6fd8f3acee4ad0bf1db1913ebb9d1.ctex"]
 
 [params]
 
@@ -37,4 +37,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

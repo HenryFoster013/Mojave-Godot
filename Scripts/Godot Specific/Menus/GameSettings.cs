@@ -7,6 +7,8 @@ public static class GameSettings {
 	private const string PATH = "user://settings.json";
 	private static bool loaded;
 
+	public static string selected_board = "Mojave";
+
 	public static void Load() {
 		
 		if (loaded) return;
@@ -43,6 +45,14 @@ public static class GameSettings {
 
 			GodotUtils.FAST_BOTS = fast;
 			GodotUtils.SHOW_NAME_TAG = show_labels;
+			if (settings["selected_board"] != null) {
+				if (settings["selected_board"] is JsonValue board
+					&& board.TryGetValue(out string board_name)
+					&& !string.IsNullOrWhiteSpace(board_name))
+					selected_board = board_name;
+				else
+					GD.PushError($"Invalid selected_board in {PATH}: expected a non-empty string.");
+			}
 		}
 		catch (JsonException error) {
 			GD.PushError($"Could not parse settings in {PATH}: {error.Message}");
@@ -61,6 +71,7 @@ public static class GameSettings {
 		JsonObject settings = new() {
 			["fast_bots"] = GodotUtils.FAST_BOTS,
 			["show_turn_labels"] = GodotUtils.SHOW_NAME_TAG,
+			["selected_board"] = selected_board,
 		};
 
 		if (!file.StoreString(settings.ToJsonString())) {

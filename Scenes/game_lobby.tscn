@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cpl0bbyscn2rw" path="res://Data/Prefabs/Lobby_Player.tscn" id="3_lp0bb"]
 [ext_resource type="FontFile" uid="uid://cp1l1pwvo4fcu" path="res://Graphics/Fonts/Cascadia_Code.ttf" id="4_regular"]
 [ext_resource type="Texture2D" uid="uid://j5l1sbm4xirs" path="res://Graphics/Images/Gradients/Grid.png" id="5_3j5j6"]
+[ext_resource type="Texture2D" uid="uid://cx6ssj3mwsmo5" path="res://Graphics/Images/Gradients/Drop_Shadow.png" id="5_ooewe"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lobby"]
 content_margin_left = 6.0
@@ -136,7 +137,7 @@ modulate_color = Color(0.29610002, 0.535395, 0.63, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u71j5"]
 
-[node name="Game Lobby" type="Control" unique_id=2051764389 node_paths=PackedStringArray("BackButton", "ConfirmButton", "AddLocalButton", "AddBotButton", "FastBotsToggle", "TurnLabelsToggle", "NameInput", "ColourOption", "PlayerList", "MessageLabel")]
+[node name="Game Lobby" type="Control" unique_id=2051764389 node_paths=PackedStringArray("BackButton", "ConfirmButton", "AddLocalButton", "AddBotButton", "FastBotsToggle", "TurnLabelsToggle", "MapOption", "NameInput", "ColourOption", "PlayerList", "MessageLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -151,6 +152,7 @@ AddLocalButton = NodePath("Ratio Container/Margin/Layout/Form/Add Local")
 AddBotButton = NodePath("Ratio Container/Margin/Layout/Form/Add Bot")
 FastBotsToggle = NodePath("Ratio Container/Margin/Layout/Top Options/Fast Bots")
 TurnLabelsToggle = NodePath("Ratio Container/Margin/Layout/Top Options/Turn Labels")
+MapOption = NodePath("Ratio Container/Margin/Layout/Top Options/Map Option")
 NameInput = NodePath("Ratio Container/Margin/Layout/Form/Name Input")
 ColourOption = NodePath("Ratio Container/Margin/Layout/Form/Colour Option")
 PlaceholderFont = SubResource("FontVariation_placeholder")
@@ -167,6 +169,21 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.1596, 0.3175533, 0.38, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1651386915]
+modulate = Color(0.6864, 0.82192, 0.88, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -300.0
+offset_right = -400.0
+offset_bottom = -300.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+texture = ExtResource("5_ooewe")
 
 [node name="Ratio Container" type="AspectRatioContainer" parent="." unique_id=1826431297]
 layout_mode = 1

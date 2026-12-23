@@ -4,7 +4,6 @@ public partial class MapRenderer3D : MapRenderer {
 
 	[Export] public MeshInstance3D mesh;
 	[Export] public Godot.Vector2 map_world_size = new Godot.Vector2(2048, 2048);
-	[Export] public Godot.Vector2 map_pixel_size = new Godot.Vector2(2048, 2048);
 	[Export] public ArrowRenderer3D arrow_renderer;
 
 	[ExportGroup("Noise")]
@@ -14,6 +13,7 @@ public partial class MapRenderer3D : MapRenderer {
 	private Godot.Vector2 noise_offset;
 
 	[ExportGroup("Props")]
+	[Export] public string prop_board = "Mojave";
 	[Export] public Node3D prop_holder;
 	[Export] public ShaderMaterial prop_material;
 	[Export] public string[] prop_names = {};
@@ -31,12 +31,21 @@ public partial class MapRenderer3D : MapRenderer {
 		ScrollNoise(delta);
 	}
 
-	protected override ShaderMaterial GetShaderMaterial()
-		=> mesh.GetSurfaceOverrideMaterial(0) as ShaderMaterial;
+	protected override ShaderMaterial GetShaderMaterial() {
+		ShaderMaterial material = mesh.GetSurfaceOverrideMaterial(0) as ShaderMaterial;
+		if (material == null) {
+			GD.PushError("Board mesh is missing a shader material.");
+			return null;
+		}
+		material = (ShaderMaterial)material.Duplicate();
+		mesh.SetSurfaceOverrideMaterial(0, material);
+		return material;
+	}
 
 	public override Territory GetTerritoryAtCoords(Godot.Vector2 world_pos) {
 
 		Godot.Vector2 normalized = (world_pos + map_world_size / 2f) / map_world_size;
+		Godot.Vector2 map_pixel_size = new Godot.Vector2(colour_map_image.GetWidth(), colour_map_image.GetHeight());
 		Godot.Vector2 pixel_pos = normalized * map_pixel_size;
 
 		if (pixel_pos.X < 0 || pixel_pos.Y < 0 || pixel_pos.X >= map_pixel_size.X || pixel_pos.Y >= map_pixel_size.Y)
@@ -48,7 +57,11 @@ public partial class MapRenderer3D : MapRenderer {
 	}
 
 	private void SetupProps() {
-	
+		if (game_master.board_name != prop_board) {
+			prop_holder.Visible = false;
+			return;
+		}
+
 		if (prop_meshes.Length != prop_names.Length) {
 			GD.PushError("Prop names and meshes do not match!");
 			return;
@@ -56,6 +69,11 @@ public partial class MapRenderer3D : MapRenderer {
 	
 		for (int i = 0; i < prop_meshes.Length; i++) {
 			var territory = game_master.GetTerritoryByID(prop_names[i]);
+			if (territory == null) {
+				GD.PushError($"Prop territory '{prop_names[i]}' was not found on board '{prop_board}'.");
+				prop_meshes[i].Visible = false;
+				continue;
+			}
 			ShaderMaterial new_mat = (ShaderMaterial)prop_material.Duplicate();
 			float lut_u = (territory.render_order + 0.5f) / (float)territory_order.Count;
 			

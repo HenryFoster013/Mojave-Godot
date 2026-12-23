@@ -16,6 +16,7 @@ public partial class GameLobby : Control {
 	[Export] public Button AddBotButton;
 	[Export] public CheckBox FastBotsToggle;
 	[Export] public CheckBox TurnLabelsToggle;
+	[Export] public OptionButton MapOption;
 	[ExportGroup(" - Player Form - ")]
 	[Export] public LineEdit NameInput;
 	[Export] public OptionButton ColourOption;
@@ -28,6 +29,7 @@ public partial class GameLobby : Control {
 	const string GAME_SCENE = "res://Scenes/base_game.tscn";
 	const string MENU_SCENE = "res://Scenes/main_menu.tscn";
 	const int MIN_PLAYERS = 2;
+	const string BOARD_PATH = "res://Data/Board";
 
 	static readonly (string Name, string Hex)[] PALETTE = [
 		("Sand Yellow", COLOUR_SAND_YELLOW),
@@ -44,6 +46,7 @@ public partial class GameLobby : Control {
 
 	private readonly List<PlayerSetup> players = [];
 	public static IReadOnlyList<PlayerSetup> selected_players { get; private set; }
+	public static string selected_board { get; private set; }
 
 	// ----- // SETUP // ----- //
 
@@ -60,6 +63,8 @@ public partial class GameLobby : Control {
 		NameInput.TextChanged += UpdateNameFont;
 		UpdateNameFont(NameInput.Text);
 		RefreshLobby();
+		SetupMapOptions();
+		MapOption.ItemSelected += OnMapSelected;
 	}
 
 	// ----- // BUTTONS // ----- //
@@ -70,6 +75,10 @@ public partial class GameLobby : Control {
 	}
 
 	private void OnConfirmPressed() {
+		if (MapOption.Selected < 0) {
+			ShowMessage("No board is available to start.");
+			return;
+		}
 		if (players.Count < MIN_PLAYERS) {
 			ShowMessage($"Need at least {MIN_PLAYERS} players to start.");
 			return;
@@ -78,6 +87,7 @@ public partial class GameLobby : Control {
 	}
 
 	private void StartGame() {
+		selected_board = MapOption.GetItemText(MapOption.Selected);
 		selected_players = players.ToList();
 		GetTree().ChangeSceneToFile(GAME_SCENE);
 	}
@@ -127,6 +137,47 @@ public partial class GameLobby : Control {
 	}
 
 	// ----- // UI // ----- //
+
+	private void SetupMapOptions() {
+		MapOption.Clear();
+		using DirAccess directory = DirAccess.Open(BOARD_PATH);
+		if (directory == null) {
+			GD.PushError($"Could not open board folder '{BOARD_PATH}': {DirAccess.GetOpenError()}");
+			MapOption.Disabled = true;
+			ShowMessage("Could not open the board folder.");
+			return;
+		}
+
+		string[] boards = directory.GetDirectories();
+		Array.Sort(boards, StringComparer.Ordinal);
+		int selected_index = -1;
+		for (int i = 0; i < boards.Length; i++) {
+			MapOption.AddItem(boards[i]);
+			if (boards[i] == GameSettings.selected_board)
+				selected_index = i;
+		}
+		if (boards.Length == 0) {
+			MapOption.Disabled = true;
+			ShowMessage("No board folders were found.");
+			return;
+		}
+		if (selected_index < 0) {
+			selected_index = Array.IndexOf(boards, "Mojave");
+			if (selected_index < 0)
+				selected_index = 0;
+			GD.PushWarning($"Saved board '{GameSettings.selected_board}' was not found; using '{boards[selected_index]}'.");
+			ShowMessage($"Saved board '{GameSettings.selected_board}' was not found. Select a map.");
+		}
+		MapOption.Select(selected_index);
+	}
+
+	private void OnMapSelected(long index) {
+		GameSettings.selected_board = MapOption.GetItemText((int)index);
+		if (!GameSettings.Save())
+			ShowMessage("Could not save the selected map.");
+		else
+			MessageLabel.Text = string.Empty;
+	}
 
 	private void RefreshLobby() {
 		MessageLabel.Text = string.Empty;

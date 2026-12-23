@@ -3,7 +3,7 @@ namespace MojaveGodot;
 public partial class GameMaster : Node {
 
 	[ExportGroup(" - Primary - ")]
-	[Export] public string map_json_path = "res://Data/Boards/Mojave/map_data.json";
+	[Export] public string board_name = "Mojave";
 	[Export] public MapRenderer map_renderer;
 	[Export] public LabelManager label_manager;
 	[Export] public PlayerController player_controller;
@@ -57,12 +57,15 @@ public partial class GameMaster : Node {
 	public override async void _Ready() {
 
 		GameSettings.Load();
+		if (GameLobby.selected_board != null)
+			board_name = GameLobby.selected_board;
 		GD.Print(" - Start - ");
 		UpdateTurnPopup(2f);
 		await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 
 		GD.Print("Initial frame buffered, loading data.");
-		LoadJson();
+		if (!LoadBoard())
+			return;
 		Subscribe();
 		LoadExports();
 
@@ -71,17 +74,29 @@ public partial class GameMaster : Node {
 		SetupTabs();
 	}
 
-	// JSON
+	// Board
 
-	private void LoadJson() {
-		manager = new GameManager();
-		if (!FileAccess.FileExists(map_json_path)) {
-			GD.PrintErr($"Json not found at '{map_json_path}'!");
-			return;
+	private bool LoadBoard() {
+		if (string.IsNullOrWhiteSpace(board_name) || board_name == "." || board_name == ".." ||
+			board_name.Contains('/') || board_name.Contains('\\')) {
+			GD.PushError($"Invalid board folder name '{board_name}'.");
+			return false;
 		}
+
+		string board_path = $"res://Data/Board/{board_name}";
+		string map_json_path = $"{board_path}/map_data.json";
+		if (!FileAccess.FileExists(map_json_path)) {
+			GD.PushError($"Board data not found at '{map_json_path}'.");
+			return false;
+		}
+		if (!map_renderer.LoadBoard(board_path))
+			return false;
+
+		manager = new GameManager();
 		string json_text = FileAccess.GetFileAsString(map_json_path);
 		manager.LoadJson(json_text, GameLobby.selected_players);
 		GD.Print($"Loaded {Regions.Count} regions and {Territories.Count} territories from Json.");
+		return true;
 	}
 
 	private void LoadExports() {

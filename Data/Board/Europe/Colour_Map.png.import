@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv34n4aidqymy"
-path="res://.godot/imported/WW1_Europe_Overlay_Highlight.png-8d8e9898ab7bd5c5414c692ed51ac0bd.ctex"
+uid="uid://66yn35ir10oj"
+path="res://.godot/imported/Colour_Map.png-5abf8a94a2c442938045af9cc50a0de0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Data/Board/Europe/WW1_Europe_Overlay_Highlight.png"
-dest_files=["res://.godot/imported/WW1_Europe_Overlay_Highlight.png-8d8e9898ab7bd5c5414c692ed51ac0bd.ctex"]
+source_file="res://Data/Board/Europe/Colour_Map.png"
+dest_files=["res://.godot/imported/Colour_Map.png-5abf8a94a2c442938045af9cc50a0de0.ctex"]
 
 [params]
 
