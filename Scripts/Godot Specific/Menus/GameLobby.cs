@@ -27,7 +27,6 @@ public partial class GameLobby : Control {
 	[Export] public PackedScene PlayerRowScene;
 
 	const string GAME_SCENE = "res://Scenes/base_game.tscn";
-	const string MENU_SCENE = "res://Scenes/main_menu.tscn";
 	const int MIN_PLAYERS = 2;
 	const string BOARD_PATH = "res://Data/Board";
 
@@ -52,7 +51,7 @@ public partial class GameLobby : Control {
 
 	public override void _Ready() {
 		GameSettings.Load();
-		BackButton.Pressed += OnBackPressed;
+		
 		ConfirmButton.Pressed += OnConfirmPressed;
 		AddLocalButton.Pressed += () => AddPlayer(PlayerType.LOCAL);
 		AddBotButton.Pressed += () => AddPlayer(PlayerType.BOT);
@@ -69,9 +68,8 @@ public partial class GameLobby : Control {
 
 	// ----- // BUTTONS // ----- //
 
-	private void OnBackPressed() {
-		Error error = GetTree().ChangeSceneToFile(MENU_SCENE);
-		if (error != Error.Ok) GD.PushError($"Could not open the main menu: {error}");
+	public void SetupBackButton(Action function) {
+		BackButton.Pressed += function;
 	}
 
 	private void OnConfirmPressed() {

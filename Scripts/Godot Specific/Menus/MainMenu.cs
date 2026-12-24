@@ -8,6 +8,7 @@ public partial class MainMenu : Control {
 	[Export] public Control MainMenuControl;
 	[Export] public Control SettingsControl;
     [Export] public Control InformationControl;
+    [Export] public GameLobby LobbyControl;
 
     [ExportGroup("Buttons")]
 	[Export] public Button LobbyButton;
@@ -28,13 +29,8 @@ public partial class MainMenu : Control {
 		SettingsButton.Pressed += OpenSettings;
         InformationButton.Pressed += OpenInformation;
         QuitButton.Pressed += () => GetTree().Quit();
-	}
-
-	private void OpenLobby() {
-		Error error = GetTree().ChangeSceneToFile(LOBBY_SCENE);
-		if (error != Error.Ok)
-			GD.PushError($"Could not open the lobby: {error}");
-	}
+        LobbyControl.SetupBackButton(OpenMainMenu);
+    }
 
 	// ----- // Menu Toggling // ----- //
 
@@ -43,6 +39,7 @@ public partial class MainMenu : Control {
         SettingsControl.Visible = false;
 		MainMenuControl.Visible = false;
         InformationControl.Visible = false;
+		LobbyControl.Visible = false;
     }
 
 	private void OpenMainMenu() {
@@ -50,6 +47,11 @@ public partial class MainMenu : Control {
         MainMenuControl.Visible = true;
         Title.Visible = true;
     }
+
+	private void OpenLobby() {
+		CloseMenus();
+        LobbyControl.Visible = true;
+	}
 
 	private void OpenSettings() {
         CloseMenus();

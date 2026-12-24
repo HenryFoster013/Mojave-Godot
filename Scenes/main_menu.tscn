@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://h2bsomih40vo" path="res://Scripts/Godot Specific/UI Effects/FadeIn.cs" id="3_fade"]
 [ext_resource type="Texture2D" uid="uid://cd8j7b1ewvnar" path="res://Graphics/Images/White_Europe.png" id="4_ce3w2"]
 [ext_resource type="Script" uid="uid://cfv7l35k5j1pq" path="res://Scripts/Godot Specific/UI Effects/ParallaxLayering.cs" id="4_n45e2"]
+[ext_resource type="PackedScene" uid="uid://c5n4y8usvb7to" path="res://Data/Prefabs/Lobby.tscn" id="6_opfnp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n45e2"]
 content_margin_left = 0.0
@@ -62,28 +63,6 @@ border_color = Color(0.7763829, 0.66773796, 0.4725219, 1)
 shadow_color = Color(0, 0, 0, 0.7529412)
 shadow_offset = Vector2(1, 2)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-bg_color = Color(0.16862746, 0.42745098, 0.52941173, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-bg_color = Color(0.10960784, 0.27784315, 0.34411764, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k81c3"]
 content_margin_left = 10.0
 content_margin_top = 5.0
@@ -97,7 +76,47 @@ shadow_offset = Vector2(10, 10)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbkan"]
 bg_color = Color(1, 1, 1, 1)
 
-[node name="Main Menu" type="Control" unique_id=1234512856 node_paths=PackedStringArray("Title", "MainMenuControl", "SettingsControl", "InformationControl", "LobbyButton", "SettingsButton", "InformationButton", "QuitButton")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opfnp"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.52, 0.40715998, 0.19759999, 1)
+shadow_color = Color(0, 0, 0, 0.18431373)
+shadow_size = 1
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cp0ys"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.52, 0.40715998, 0.19759999, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.59607846, 0.4745098, 0.23529412, 1)
+shadow_color = Color(0, 0, 0, 0.18431373)
+shadow_size = 1
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yhxw7"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.52, 0.40715998, 0.19759999, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7764706, 0.6666667, 0.47058824, 1)
+shadow_color = Color(0, 0, 0, 0.18431373)
+shadow_size = 1
+shadow_offset = Vector2(10, 10)
+
+[node name="Main Menu" type="Control" unique_id=1234512856 node_paths=PackedStringArray("Title", "MainMenuControl", "SettingsControl", "InformationControl", "LobbyControl", "LobbyButton", "SettingsButton", "InformationButton", "QuitButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -107,13 +126,14 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_menu")
 Title = NodePath("AspectRatioContainer/Layering/First Layer/Title")
-MainMenuControl = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu")
-SettingsControl = NodePath("AspectRatioContainer/Layering/Second Layer/Settings Menu")
+MainMenuControl = NodePath("AspectRatioContainer/Layering/Second Layer/Primary")
+SettingsControl = NodePath("AspectRatioContainer/Layering/Second Layer/Settings")
 InformationControl = NodePath("AspectRatioContainer/Layering/Second Layer/Information")
-LobbyButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Start Game")
-SettingsButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Settings")
-InformationButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Information")
-QuitButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Quit")
+LobbyControl = NodePath("AspectRatioContainer/Layering/Second Layer/Lobby")
+LobbyButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox/Start Game")
+SettingsButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox/Settings")
+InformationButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox/Information")
+QuitButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox/Quit")
 
 [node name="True Background" type="ColorRect" parent="." unique_id=198409781]
 layout_mode = 1
@@ -138,24 +158,6 @@ ratio = 1.3333
 layout_mode = 2
 mouse_filter = 2
 color = Color(0.04215686, 0.10686275, 0.13235293, 1)
-
-[node name="Fade In" type="Control" parent="AspectRatioContainer" unique_id=1013175177 node_paths=PackedStringArray("ColourRect")]
-visible = false
-layout_mode = 2
-mouse_filter = 2
-script = ExtResource("3_fade")
-ColourRect = NodePath("Covering")
-FadeTime = 2.0
-
-[node name="Covering" type="ColorRect" parent="AspectRatioContainer/Fade In" unique_id=713795470]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
 
 [node name="Layering" type="Control" parent="AspectRatioContainer" unique_id=1804154598 node_paths=PackedStringArray("Layers")]
 clip_contents = true
@@ -199,7 +201,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Primary Menu" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer" unique_id=15365231]
+[node name="Primary" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer" unique_id=15365231]
+visible = false
 layout_mode = 0
 offset_left = 40.0
 offset_top = 165.0
@@ -207,18 +210,18 @@ offset_right = 214.0
 offset_bottom = 348.00006
 theme_override_constants/separation = 24
 
-[node name="HBoxContainer" type="HBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Primary Menu" unique_id=16585599]
+[node name="HBoxContainer" type="HBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Primary" unique_id=16585599]
 layout_mode = 2
 
-[node name="Options" type="PanelContainer" parent="AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer" unique_id=1964454980]
+[node name="Options" type="PanelContainer" parent="AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer" unique_id=1964454980]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_n45e2")
 
-[node name="VBox" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options" unique_id=1245207687]
+[node name="VBox" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options" unique_id=1245207687]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="Start Game" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox" unique_id=1535719061]
+[node name="Start Game" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox" unique_id=1535719061]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 16
@@ -228,7 +231,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
 text = "- Create Session"
 alignment = 0
 
-[node name="Scenarios" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox" unique_id=2078848853]
+[node name="Scenarios" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox" unique_id=2078848853]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 16
@@ -238,7 +241,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
 text = "- Play Scenario"
 alignment = 0
 
-[node name="Settings" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox" unique_id=1907358301]
+[node name="Settings" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox" unique_id=1907358301]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 16
@@ -248,7 +251,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
 text = "- Settings"
 alignment = 0
 
-[node name="Information" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox" unique_id=2084183295]
+[node name="Information" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox" unique_id=2084183295]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 16
@@ -258,7 +261,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
 text = "- Information"
 alignment = 0
 
-[node name="Quit" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox" unique_id=1287515999]
+[node name="Quit" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox" unique_id=1287515999]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 16
@@ -268,37 +271,171 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
 text = "- Quit"
 alignment = 0
 
-[node name="Settings Menu" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer" unique_id=803996478]
+[node name="Settings" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer" unique_id=1500238151]
 visible = false
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -120.0
-offset_top = -70.0
-offset_right = 120.0
-offset_bottom = -30.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="Back" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Settings Menu" unique_id=1561674085]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
-text = "Back"
-
-[node name="Information" type="Control" parent="AspectRatioContainer/Layering/Second Layer" unique_id=1540920718]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Settings" unique_id=1921871723]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Controls Tab" type="PanelContainer" parent="AspectRatioContainer/Layering/Second Layer/Settings" unique_id=795124934]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_k81c3")
+
+[node name="VBox" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Settings/Controls Tab" unique_id=1649206812]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Settings/Controls Tab/VBox" unique_id=70853747]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 26
+text = "Settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Underline" type="Panel" parent="AspectRatioContainer/Layering/Second Layer/Settings/Controls Tab/VBox" unique_id=1332101312]
+custom_minimum_size = Vector2(0, 2)
+custom_maximum_size = Vector2(135, -1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rbkan")
+
+[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Settings/Controls Tab/VBox" unique_id=253361274]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Body" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Settings/Controls Tab/VBox" unique_id=2022779620]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 14
+text = "Text here"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Settings" unique_id=738985257]
+custom_minimum_size = Vector2(75, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_opfnp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cp0ys")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yhxw7")
+text = "Back"
+
+[node name="Spacer2" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Settings" unique_id=1768869960]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Information" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer" unique_id=1570212753]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=871347464]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Controls Tab" type="PanelContainer" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=124545039]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_k81c3")
+
+[node name="VBox" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Information/Controls Tab" unique_id=128271530]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Information/Controls Tab/VBox" unique_id=530159291]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 26
+text = "Controls"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Underline" type="Panel" parent="AspectRatioContainer/Layering/Second Layer/Information/Controls Tab/VBox" unique_id=221329278]
+custom_minimum_size = Vector2(0, 2)
+custom_maximum_size = Vector2(135, -1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rbkan")
+
+[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Information/Controls Tab/VBox" unique_id=1102930535]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Body" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Information/Controls Tab/VBox" unique_id=859194725]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 14
+text = "Controls"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Authors Note" type="PanelContainer" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=277256740]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_k81c3")
+
+[node name="VBox" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Information/Authors Note" unique_id=981647075]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Information/Authors Note/VBox" unique_id=552787516]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 26
+text = "Authors Note"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="AspectRatioContainer/Layering/Second Layer/Information/Authors Note/VBox" unique_id=1652723923]
+custom_minimum_size = Vector2(0, 2)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rbkan")
+
+[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Information/Authors Note/VBox" unique_id=2050213567]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Body" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Information/Authors Note/VBox" unique_id=659086433]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 14
+text = "Note"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=1518144310]
+custom_minimum_size = Vector2(75, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_opfnp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cp0ys")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yhxw7")
+text = "Back"
+
+[node name="Spacer2" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=533688873]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Lobby" parent="AspectRatioContainer/Layering/Second Layer" unique_id=531615220 instance=ExtResource("6_opfnp")]
+visible = false
+layout_mode = 1
 
 [node name="First Layer" type="Control" parent="AspectRatioContainer/Layering" unique_id=609109492]
 layout_mode = 1
@@ -310,6 +447,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Title" type="PanelContainer" parent="AspectRatioContainer/Layering/First Layer" unique_id=2136425652]
+visible = false
 layout_mode = 0
 offset_left = 40.0
 offset_top = 35.0
@@ -341,4 +479,26 @@ text = "Free, open-source strategy by Skazz"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="pressed" from="AspectRatioContainer/Layering/Second Layer/Settings Menu/Back" to="." method="OpenMainMenu"]
+[node name="Fade In" type="Control" parent="." unique_id=1013175177 node_paths=PackedStringArray("ColourRect")]
+visible = false
+anchors_preset = 0
+offset_left = 0.010009766
+offset_right = 799.99
+offset_bottom = 600.0
+mouse_filter = 2
+script = ExtResource("3_fade")
+ColourRect = NodePath("Covering")
+FadeTime = 2.0
+
+[node name="Covering" type="ColorRect" parent="Fade In" unique_id=713795470]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="AspectRatioContainer/Layering/Second Layer/Settings/Back" to="." method="OpenMainMenu"]
+[connection signal="pressed" from="AspectRatioContainer/Layering/Second Layer/Information/Back" to="." method="OpenMainMenu"]
