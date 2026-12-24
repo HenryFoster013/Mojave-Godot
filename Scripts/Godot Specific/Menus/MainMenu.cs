@@ -7,12 +7,14 @@ public partial class MainMenu : Control {
     [ExportGroup("Menu Controls")] 
 	[Export] public Control MainMenuControl;
 	[Export] public Control SettingsControl;
+    [Export] public Control ControlsControl;
     [Export] public Control InformationControl;
     [Export] public GameLobby LobbyControl;
 
     [ExportGroup("Buttons")]
 	[Export] public Button LobbyButton;
 	[Export] public Button SettingsButton;
+	[Export] public Button ControlsButton;
     [Export] public Button InformationButton;
     [Export] public Button QuitButton;
 
@@ -27,6 +29,7 @@ public partial class MainMenu : Control {
 	private void SetupButtons() {
         LobbyButton.Pressed += OpenLobby;
 		SettingsButton.Pressed += OpenSettings;
+        ControlsButton.Pressed += OpenControls;
         InformationButton.Pressed += OpenInformation;
         QuitButton.Pressed += () => GetTree().Quit();
         LobbyControl.SetupBackButton(OpenMainMenu);
@@ -40,6 +43,7 @@ public partial class MainMenu : Control {
 		MainMenuControl.Visible = false;
         InformationControl.Visible = false;
 		LobbyControl.Visible = false;
+		ControlsControl.Visible = false;
     }
 
 	private void OpenMainMenu() {
@@ -62,4 +66,9 @@ public partial class MainMenu : Control {
         CloseMenus();
         InformationControl.Visible = true;
 	}
+
+	private void OpenControls() {
+        CloseMenus();
+        ControlsControl.Visible = true;
+    }
 }

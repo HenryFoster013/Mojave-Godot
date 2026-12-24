@@ -116,7 +116,7 @@ shadow_color = Color(0, 0, 0, 0.18431373)
 shadow_size = 1
 shadow_offset = Vector2(10, 10)
 
-[node name="Main Menu" type="Control" unique_id=1234512856 node_paths=PackedStringArray("Title", "MainMenuControl", "SettingsControl", "InformationControl", "LobbyControl", "LobbyButton", "SettingsButton", "InformationButton", "QuitButton")]
+[node name="Main Menu" type="Control" unique_id=1234512856 node_paths=PackedStringArray("Title", "MainMenuControl", "SettingsControl", "ControlsControl", "InformationControl", "LobbyControl", "LobbyButton", "SettingsButton", "ControlsButton", "InformationButton", "QuitButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -128,10 +128,12 @@ script = ExtResource("1_menu")
 Title = NodePath("AspectRatioContainer/Layering/First Layer/Title")
 MainMenuControl = NodePath("AspectRatioContainer/Layering/Second Layer/Primary")
 SettingsControl = NodePath("AspectRatioContainer/Layering/Second Layer/Settings")
+ControlsControl = NodePath("AspectRatioContainer/Layering/Second Layer/Controls")
 InformationControl = NodePath("AspectRatioContainer/Layering/Second Layer/Information")
 LobbyControl = NodePath("AspectRatioContainer/Layering/Second Layer/Lobby")
 LobbyButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox/Start Game")
 SettingsButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox/Settings")
+ControlsButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox/Controls")
 InformationButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox/Information")
 QuitButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox/Quit")
 
@@ -251,6 +253,16 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
 text = "- Settings"
 alignment = 0
 
+[node name="Controls" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox" unique_id=966435881]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1ehe0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+text = "- Controls"
+alignment = 0
+
 [node name="Information" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox" unique_id=2084183295]
 layout_mode = 2
 size_flags_vertical = 3
@@ -258,7 +270,7 @@ theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1ehe0")
 theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
-text = "- Information"
+text = "- About"
 alignment = 0
 
 [node name="Quit" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Primary/HBoxContainer/Options/VBox" unique_id=1287515999]
@@ -285,17 +297,17 @@ theme_override_constants/separation = 24
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Controls Tab" type="PanelContainer" parent="AspectRatioContainer/Layering/Second Layer/Settings" unique_id=795124934]
+[node name="Settings Tab" type="PanelContainer" parent="AspectRatioContainer/Layering/Second Layer/Settings" unique_id=795124934]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_styles/panel = SubResource("StyleBoxFlat_k81c3")
 
-[node name="VBox" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Settings/Controls Tab" unique_id=1649206812]
+[node name="VBox" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Settings/Settings Tab" unique_id=1649206812]
 custom_minimum_size = Vector2(450, 0)
 layout_mode = 2
 
-[node name="Title" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Settings/Controls Tab/VBox" unique_id=70853747]
+[node name="Title" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Settings/Settings Tab/VBox" unique_id=70853747]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 26
@@ -303,23 +315,22 @@ text = "Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Underline" type="Panel" parent="AspectRatioContainer/Layering/Second Layer/Settings/Controls Tab/VBox" unique_id=1332101312]
+[node name="Underline" type="Panel" parent="AspectRatioContainer/Layering/Second Layer/Settings/Settings Tab/VBox" unique_id=1332101312]
 custom_minimum_size = Vector2(0, 2)
 custom_maximum_size = Vector2(135, -1)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rbkan")
 
-[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Settings/Controls Tab/VBox" unique_id=253361274]
+[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Settings/Settings Tab/VBox" unique_id=253361274]
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
-[node name="Body" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Settings/Controls Tab/VBox" unique_id=2022779620]
+[node name="Body" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Settings/Settings Tab/VBox" unique_id=2022779620]
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 12
 text = "Text here"
-horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Back" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Settings" unique_id=738985257]
 custom_minimum_size = Vector2(75, 30)
@@ -335,7 +346,6 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="Information" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer" unique_id=1570212753]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -344,45 +354,9 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 24
 
-[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=871347464]
+[node name="Spacer 1" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=871347464]
 layout_mode = 2
 size_flags_vertical = 3
-
-[node name="Controls Tab" type="PanelContainer" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=124545039]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_styles/panel = SubResource("StyleBoxFlat_k81c3")
-
-[node name="VBox" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Information/Controls Tab" unique_id=128271530]
-custom_minimum_size = Vector2(450, 0)
-layout_mode = 2
-
-[node name="Title" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Information/Controls Tab/VBox" unique_id=530159291]
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 26
-text = "Controls"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Underline" type="Panel" parent="AspectRatioContainer/Layering/Second Layer/Information/Controls Tab/VBox" unique_id=221329278]
-custom_minimum_size = Vector2(0, 2)
-custom_maximum_size = Vector2(135, -1)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_rbkan")
-
-[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Information/Controls Tab/VBox" unique_id=1102930535]
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 2
-
-[node name="Body" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Information/Controls Tab/VBox" unique_id=859194725]
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 14
-text = "Controls"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Authors Note" type="PanelContainer" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=277256740]
 layout_mode = 2
@@ -414,11 +388,22 @@ layout_mode = 2
 
 [node name="Body" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Information/Authors Note/VBox" unique_id=659086433]
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 14
-text = "Note"
-horizontal_alignment = 1
+theme_override_font_sizes/font_size = 11
+text = "Thank you for playing my game!
+
+I made this as a passion project over the span of about a year and a half. 
+
+Initially I built a physical copy of the Mojave board for me and some friends, but due to the size of the board, the games became exponentially more complex. Some end game-battles would take dozens of dice rolls.
+
+This started as a quick script to automate the dice-rolls, which then feature creeped into a full representation of the board... and then bots... and then additional maps... 
+
+Midway through development I decided to make the switch from Unity to Godot, which gave me an opportunity to re-write and consolidate the project. I'm quite happy with where it's at.
+
+Please note that I don't have any association with any particular board game company or product. I made this for fun, for free. This is open source and if you've payed for this you have been scammed!
+
+I hope you enjoy! - Skazz"
 vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Back" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=1518144310]
 custom_minimum_size = Vector2(75, 30)
@@ -429,7 +414,69 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_cp0ys")
 theme_override_styles/hover = SubResource("StyleBoxFlat_yhxw7")
 text = "Back"
 
-[node name="Spacer2" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=533688873]
+[node name="Spacer 2" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Information" unique_id=533688873]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Controls" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer" unique_id=805289868]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+
+[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Controls" unique_id=1686654196]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Controls Tab" type="PanelContainer" parent="AspectRatioContainer/Layering/Second Layer/Controls" unique_id=1802963016]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_k81c3")
+
+[node name="VBox" type="VBoxContainer" parent="AspectRatioContainer/Layering/Second Layer/Controls/Controls Tab" unique_id=1042689509]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+
+[node name="Title" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Controls/Controls Tab/VBox" unique_id=494715628]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 26
+text = "Controls"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Underline" type="Panel" parent="AspectRatioContainer/Layering/Second Layer/Controls/Controls Tab/VBox" unique_id=1310295133]
+custom_minimum_size = Vector2(0, 2)
+custom_maximum_size = Vector2(135, -1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rbkan")
+
+[node name="Spacer" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Controls/Controls Tab/VBox" unique_id=260693919]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Body" type="Label" parent="AspectRatioContainer/Layering/Second Layer/Controls/Controls Tab/VBox" unique_id=283032653]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Controls"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="AspectRatioContainer/Layering/Second Layer/Controls" unique_id=1610022087]
+custom_minimum_size = Vector2(75, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_opfnp")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cp0ys")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yhxw7")
+text = "Back"
+
+[node name="Spacer2" type="Control" parent="AspectRatioContainer/Layering/Second Layer/Controls" unique_id=415204026]
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -502,3 +549,4 @@ color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="AspectRatioContainer/Layering/Second Layer/Settings/Back" to="." method="OpenMainMenu"]
 [connection signal="pressed" from="AspectRatioContainer/Layering/Second Layer/Information/Back" to="." method="OpenMainMenu"]
+[connection signal="pressed" from="AspectRatioContainer/Layering/Second Layer/Controls/Back" to="." method="OpenMainMenu"]
