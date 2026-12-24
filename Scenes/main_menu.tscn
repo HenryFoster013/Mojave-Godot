@@ -183,6 +183,10 @@ grow_vertical = 0
 texture = ExtResource("4_ce3w2")
 expand_mode = 2
 
+[node name="Line2D" type="Line2D" parent="Layering/Third Layer" unique_id=1239443494]
+position = Vector2(300, 400)
+points = PackedVector2Array(0, 0, 61.56, -21.035, 224, 40)
+
 [node name="Second Layer" type="Control" parent="Layering" unique_id=1872152795]
 layout_mode = 1
 anchors_preset = 15
