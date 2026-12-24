@@ -97,7 +97,7 @@ shadow_offset = Vector2(10, 10)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbkan"]
 bg_color = Color(1, 1, 1, 1)
 
-[node name="Main Menu" type="Control" unique_id=1234512856 node_paths=PackedStringArray("MainMenuControl", "SettingsMenu", "StartButton", "SettingsButton", "QuitButton", "SettingsBackButton")]
+[node name="Main Menu" type="Control" unique_id=1234512856 node_paths=PackedStringArray("Title", "MainMenuControl", "SettingsControl", "InformationControl", "LobbyButton", "SettingsButton", "InformationButton", "QuitButton")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -106,12 +106,14 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_menu")
+Title = NodePath("AspectRatioContainer/Layering/First Layer/Title")
 MainMenuControl = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu")
-SettingsMenu = NodePath("AspectRatioContainer/Layering/Second Layer/Settings Menu")
-StartButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Start Game")
+SettingsControl = NodePath("AspectRatioContainer/Layering/Second Layer/Settings Menu")
+InformationControl = NodePath("AspectRatioContainer/Layering/Second Layer/Information")
+LobbyButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Start Game")
 SettingsButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Settings")
+InformationButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Information")
 QuitButton = NodePath("AspectRatioContainer/Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Quit")
-SettingsBackButton = NodePath("AspectRatioContainer/Layering/Second Layer/Settings Menu/Back")
 
 [node name="True Background" type="ColorRect" parent="." unique_id=198409781]
 layout_mode = 1
@@ -289,6 +291,15 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
 theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
 text = "Back"
 
+[node name="Information" type="Control" parent="AspectRatioContainer/Layering/Second Layer" unique_id=1540920718]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="First Layer" type="Control" parent="AspectRatioContainer/Layering" unique_id=609109492]
 layout_mode = 1
 anchors_preset = 15
@@ -329,3 +340,5 @@ theme_override_font_sizes/font_size = 14
 text = "Free, open-source strategy by Skazz"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="pressed" from="AspectRatioContainer/Layering/Second Layer/Settings Menu/Back" to="." method="OpenMainMenu"]
