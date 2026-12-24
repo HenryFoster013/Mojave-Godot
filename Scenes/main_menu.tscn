@@ -3,6 +3,64 @@
 [ext_resource type="Script" uid="uid://cglmn0nw2kvtb" path="res://Scripts/Godot Specific/Menus/MainMenu.cs" id="1_menu"]
 [ext_resource type="Theme" uid="uid://dytvaprn0wbxw" path="res://Graphics/Fonts/Cascadia_Bold.tres" id="2_theme"]
 [ext_resource type="Script" uid="uid://h2bsomih40vo" path="res://Scripts/Godot Specific/UI Effects/FadeIn.cs" id="3_fade"]
+[ext_resource type="Texture2D" uid="uid://cd8j7b1ewvnar" path="res://Graphics/Images/White_Europe.png" id="4_ce3w2"]
+[ext_resource type="Script" uid="uid://cfv7l35k5j1pq" path="res://Scripts/Godot Specific/UI Effects/ParallaxLayering.cs" id="4_n45e2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n45e2"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.38, 0.30951, 0.17860001, 1)
+shadow_color = Color(0, 0, 0, 0.18431373)
+shadow_size = 1
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ce3w2"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.29411766, 0.5137255, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.44099998, 0.54, 0)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.7529412)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1ehe0"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.29411766, 0.5137255, 0.6, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.52, 0.41443998, 0.2184, 1)
+shadow_color = Color(0, 0, 0, 0.7529412)
+shadow_offset = Vector2(1, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.29411766, 0.5137255, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6724846, 0.56510484, 0.3706643, 1)
+shadow_color = Color(0, 0, 0, 0.7529412)
+shadow_offset = Vector2(1, 2)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
 content_margin_left = 12.0
@@ -26,16 +84,18 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
-content_margin_left = 12.0
-content_margin_top = 8.0
-content_margin_right = 12.0
-content_margin_bottom = 8.0
-bg_color = Color(0.29333332, 0.5133333, 0.6, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k81c3"]
+content_margin_left = 10.0
+content_margin_top = 5.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.1511055, 0.27840346, 0.33636755, 1)
+shadow_color = Color(0, 0, 0, 0.18431373)
+shadow_size = 1
+shadow_offset = Vector2(10, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rbkan"]
+bg_color = Color(1, 1, 1, 1)
 
 [node name="Main Menu" type="Control" unique_id=1234512856 node_paths=PackedStringArray("MainMenuControl", "SettingsMenu", "StartButton", "SettingsButton", "QuitButton", "SettingsBackButton")]
 layout_mode = 3
@@ -46,12 +106,12 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_menu")
-MainMenuControl = NodePath("Main Buttons")
-SettingsMenu = NodePath("Settings")
-StartButton = NodePath("Main Buttons/Start Game")
-SettingsButton = NodePath("Main Buttons/Settings")
-QuitButton = NodePath("Main Buttons/Quit")
-SettingsBackButton = NodePath("Settings/Back")
+MainMenuControl = NodePath("Layering/Second Layer/Primary Menu")
+SettingsMenu = NodePath("Layering/Second Layer/Settings Menu")
+StartButton = NodePath("Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Start Game")
+SettingsButton = NodePath("Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Settings")
+QuitButton = NodePath("Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox/Quit")
+SettingsBackButton = NodePath("Layering/Second Layer/Settings Menu/Back")
 
 [node name="Background" type="ColorRect" parent="." unique_id=315580258]
 layout_mode = 1
@@ -62,94 +122,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.04215686, 0.10686275, 0.13235293, 1)
-
-[node name="Title" type="Label" parent="." unique_id=310365358]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -170.0
-offset_right = 200.0
-offset_bottom = -110.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 36
-text = "PROJECT MOJAVE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Main Buttons" type="VBoxContainer" parent="." unique_id=1795467202]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -120.0
-offset_top = -220.0
-offset_right = 120.0
-offset_bottom = -30.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/separation = 8
-
-[node name="Start Game" type="Button" parent="Main Buttons" unique_id=1535719061]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
-text = "New Session"
-
-[node name="Play Scenario" type="Button" parent="Main Buttons" unique_id=591336926]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
-text = "Scenarios"
-
-[node name="Settings" type="Button" parent="Main Buttons" unique_id=1094421104]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
-text = "Settings"
-
-[node name="Quit" type="Button" parent="Main Buttons" unique_id=1942325123]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
-text = "Quit"
-
-[node name="Settings" type="VBoxContainer" parent="." unique_id=803996478]
-visible = false
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -120.0
-offset_top = -70.0
-offset_right = 120.0
-offset_bottom = -30.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="Back" type="Button" parent="Settings" unique_id=1561674085]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
-text = "Back"
 
 [node name="Fade In" type="Control" parent="." unique_id=1013175177 node_paths=PackedStringArray("ColourRect")]
 visible = false
@@ -173,3 +145,182 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Layering" type="Control" parent="." unique_id=1804154598 node_paths=PackedStringArray("Layers")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_n45e2")
+Layers = [NodePath("First Layer"), NodePath("Second Layer"), NodePath("Third Layer")]
+LayerDistances = PackedFloat32Array(2.5, 2, 1)
+
+[node name="Third Layer" type="Control" parent="Layering" unique_id=1885921566]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Europe" type="TextureRect" parent="Layering/Third Layer" unique_id=1153162804]
+modulate = Color(0.06431042, 0.16101983, 0.2058425, 1)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -570.0
+offset_top = -625.0
+offset_right = 105.0
+offset_bottom = 50.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("4_ce3w2")
+expand_mode = 2
+
+[node name="Second Layer" type="Control" parent="Layering" unique_id=1872152795]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Primary Menu" type="VBoxContainer" parent="Layering/Second Layer" unique_id=15365231]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 165.0
+offset_right = 214.0
+offset_bottom = 348.00006
+theme_override_constants/separation = 24
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Layering/Second Layer/Primary Menu" unique_id=16585599]
+layout_mode = 2
+
+[node name="Options" type="PanelContainer" parent="Layering/Second Layer/Primary Menu/HBoxContainer" unique_id=1964454980]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n45e2")
+
+[node name="VBox" type="VBoxContainer" parent="Layering/Second Layer/Primary Menu/HBoxContainer/Options" unique_id=1245207687]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Start Game" type="Button" parent="Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox" unique_id=1535719061]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1ehe0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+text = "- Create Session"
+alignment = 0
+
+[node name="Scenarios" type="Button" parent="Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox" unique_id=2078848853]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1ehe0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+text = "- Play Scenario"
+alignment = 0
+
+[node name="Settings" type="Button" parent="Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox" unique_id=1907358301]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1ehe0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+text = "- Settings"
+alignment = 0
+
+[node name="Information" type="Button" parent="Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox" unique_id=2084183295]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1ehe0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+text = "- Information"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Layering/Second Layer/Primary Menu/HBoxContainer/Options/VBox" unique_id=1287515999]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_ce3w2")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1ehe0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+text = "- Quit"
+alignment = 0
+
+[node name="Settings Menu" type="VBoxContainer" parent="Layering/Second Layer" unique_id=803996478]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -70.0
+offset_right = 120.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Back" type="Button" parent="Layering/Second Layer/Settings Menu" unique_id=1561674085]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+text = "Back"
+
+[node name="First Layer" type="Control" parent="Layering" unique_id=609109492]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="PanelContainer" parent="Layering/First Layer" unique_id=2136425652]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 35.0
+offset_right = 348.0
+offset_bottom = 141.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_k81c3")
+
+[node name="VBox" type="VBoxContainer" parent="Layering/First Layer/Title" unique_id=1920980340]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Layering/First Layer/Title/VBox" unique_id=310365358]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 54
+text = "Frisk"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Layering/First Layer/Title/VBox" unique_id=1381044985]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rbkan")
+
+[node name="Title2" type="Label" parent="Layering/First Layer/Title/VBox" unique_id=1582438111]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 14
+text = "Free, open-source strategy by Skazz"
+horizontal_alignment = 1
+vertical_alignment = 1

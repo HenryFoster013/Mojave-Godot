@@ -96,11 +96,11 @@ base_font = ExtResource("4_regular")
 variation_transform = Transform2D(1, 0.2, 0, 1, 0, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qb4cc"]
-bg_color = Color(0.2509804, 0.50980395, 0.6117647, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
+bg_color = Color(0.11439999, 0.3477467, 0.44, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
 shadow_color = Color(0, 0, 0, 0.23921569)
 shadow_size = 1
 shadow_offset = Vector2(8.1, 12)
@@ -109,7 +109,7 @@ shadow_offset = Vector2(8.1, 12)
 texture = ExtResource("5_3j5j6")
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
-modulate_color = Color(0.29610002, 0.535395, 0.63, 1)
+modulate_color = Color(0.16959998, 0.42788666, 0.53, 0.25490198)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_78emg"]
 
@@ -168,10 +168,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.1596, 0.3175533, 0.38, 1)
+color = Color(0.043137256, 0.105882354, 0.13333334, 1)
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1651386915]
-modulate = Color(0.6864, 0.82192, 0.88, 1)
+[node name="Shadow" type="TextureRect" parent="." unique_id=1651386915]
+modulate = Color(0.0627451, 0.16078432, 0.20392157, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -201,7 +201,7 @@ grow_vertical = 2
 scale = Vector2(0.85, 0.85)
 ratio = 1.3333333
 
-[node name="Panel" type="Panel" parent="Ratio Container" unique_id=808499134]
+[node name="Baclground" type="Panel" parent="Ratio Container" unique_id=808499134]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qb4cc")
 
@@ -229,6 +229,7 @@ theme_override_constants/separation = 12
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "New Session"
+vertical_alignment = 2
 
 [node name="Dividing Line 1" type="Panel" parent="Ratio Container/Margin/Layout" unique_id=1670844097]
 custom_minimum_size = Vector2(0, 2)
@@ -311,9 +312,9 @@ layout_mode = 2
 text = "Add Bot"
 
 [node name="Player List" type="VBoxContainer" parent="Ratio Container/Margin/Layout" unique_id=2109847530]
-custom_minimum_size = Vector2(0, 374)
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/separation = 6
 
 [node name="Message" type="Label" parent="Ratio Container/Margin/Layout" unique_id=1561230487]
