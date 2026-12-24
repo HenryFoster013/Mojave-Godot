@@ -11,6 +11,7 @@ public partial class ParallaxLayering : Node {
 
 	public override void _Ready() {
 		SetInitialPositions();
+		MoveLayers();
 	}
 
 	private void SetInitialPositions() {

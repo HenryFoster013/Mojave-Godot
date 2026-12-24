@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cpl0bbyscn2rw" path="res://Data/Prefabs/Lobby_Player.tscn" id="3_lp0bb"]
 [ext_resource type="FontFile" uid="uid://cp1l1pwvo4fcu" path="res://Graphics/Fonts/Cascadia_Code.ttf" id="4_regular"]
 [ext_resource type="Texture2D" uid="uid://j5l1sbm4xirs" path="res://Graphics/Images/Gradients/Grid.png" id="5_3j5j6"]
-[ext_resource type="Texture2D" uid="uid://cx6ssj3mwsmo5" path="res://Graphics/Images/Gradients/Drop_Shadow.png" id="5_ooewe"]
+[ext_resource type="Script" uid="uid://cfv7l35k5j1pq" path="res://Scripts/Godot Specific/UI Effects/ParallaxLayering.cs" id="6_rs1lv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lobby"]
 content_margin_left = 6.0
@@ -146,21 +146,45 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_lobby")
 script = ExtResource("1_gl0bb")
-BackButton = NodePath("Ratio Container/Margin/Layout/Buttons/Back")
-ConfirmButton = NodePath("Ratio Container/Margin/Layout/Buttons/Confirm")
-AddLocalButton = NodePath("Ratio Container/Margin/Layout/Form/Add Local")
-AddBotButton = NodePath("Ratio Container/Margin/Layout/Form/Add Bot")
-FastBotsToggle = NodePath("Ratio Container/Margin/Layout/Top Options/Fast Bots")
-TurnLabelsToggle = NodePath("Ratio Container/Margin/Layout/Top Options/Turn Labels")
-MapOption = NodePath("Ratio Container/Margin/Layout/Top Options/Map Option")
-NameInput = NodePath("Ratio Container/Margin/Layout/Form/Name Input")
-ColourOption = NodePath("Ratio Container/Margin/Layout/Form/Colour Option")
+BackButton = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Buttons/Back")
+ConfirmButton = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Buttons/Confirm")
+AddLocalButton = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Form/Add Local")
+AddBotButton = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Form/Add Bot")
+FastBotsToggle = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Top Options/Fast Bots")
+TurnLabelsToggle = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Top Options/Turn Labels")
+MapOption = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Top Options/Map Option")
+NameInput = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Form/Name Input")
+ColourOption = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Form/Colour Option")
 PlaceholderFont = SubResource("FontVariation_placeholder")
-PlayerList = NodePath("Ratio Container/Margin/Layout/Player List")
-MessageLabel = NodePath("Ratio Container/Margin/Layout/Message")
+PlayerList = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Player List")
+MessageLabel = NodePath("AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Message")
 PlayerRowScene = ExtResource("3_lp0bb")
 
-[node name="True Background" type="ColorRect" parent="." unique_id=1408920741]
+[node name="True Background" type="ColorRect" parent="." unique_id=546217174]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0234, 0.07001999, 0.09, 1)
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="." unique_id=1911725764]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 1.3333
+
+[node name="Layers" type="Control" parent="AspectRatioContainer" unique_id=476870993 node_paths=PackedStringArray("Layers")]
+layout_mode = 2
+script = ExtResource("6_rs1lv")
+Layers = [NodePath("Menu Layer")]
+LayerDistances = PackedFloat32Array(1)
+
+[node name="Background" type="ColorRect" parent="AspectRatioContainer/Layers" unique_id=1408920741]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -170,22 +194,15 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.043137256, 0.105882354, 0.13333334, 1)
 
-[node name="Shadow" type="TextureRect" parent="." unique_id=1651386915]
-modulate = Color(0.0627451, 0.16078432, 0.20392157, 1)
+[node name="Menu Layer" type="Control" parent="AspectRatioContainer/Layers" unique_id=1347182749]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -400.0
-offset_top = -300.0
-offset_right = -400.0
-offset_bottom = -300.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(2, 2)
-texture = ExtResource("5_ooewe")
 
-[node name="Ratio Container" type="AspectRatioContainer" parent="." unique_id=1826431297]
+[node name="Ratio Container" type="AspectRatioContainer" parent="AspectRatioContainer/Layers/Menu Layer" unique_id=1826431297]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -201,11 +218,11 @@ grow_vertical = 2
 scale = Vector2(0.85, 0.85)
 ratio = 1.3333333
 
-[node name="Baclground" type="Panel" parent="Ratio Container" unique_id=808499134]
+[node name="Baclground" type="Panel" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container" unique_id=808499134]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_qb4cc")
 
-[node name="Grid" type="Panel" parent="Ratio Container" unique_id=1290388576]
+[node name="Grid" type="Panel" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container" unique_id=1290388576]
 custom_minimum_size = Vector2(792, 592)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -214,46 +231,46 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(4, 4)
 theme_override_styles/panel = SubResource("StyleBoxTexture_ybbw1")
 
-[node name="Margin" type="MarginContainer" parent="Ratio Container" unique_id=955217036]
+[node name="Margin" type="MarginContainer" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container" unique_id=955217036]
 layout_mode = 2
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 30
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 30
 
-[node name="Layout" type="VBoxContainer" parent="Ratio Container/Margin" unique_id=1637402854]
+[node name="Layout" type="VBoxContainer" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin" unique_id=1637402854]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="New" type="Label" parent="Ratio Container/Margin/Layout" unique_id=402918675]
+[node name="New" type="Label" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout" unique_id=402918675]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "New Session"
 vertical_alignment = 2
 
-[node name="Dividing Line 1" type="Panel" parent="Ratio Container/Margin/Layout" unique_id=1670844097]
+[node name="Dividing Line 1" type="Panel" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout" unique_id=1670844097]
 custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
 
-[node name="Top Options" type="HBoxContainer" parent="Ratio Container/Margin/Layout" unique_id=1440169637]
+[node name="Top Options" type="HBoxContainer" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout" unique_id=1440169637]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="Ratio Container/Margin/Layout/Top Options" unique_id=524877383]
+[node name="Label" type="Label" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Top Options" unique_id=524877383]
 layout_mode = 2
 text = "Map"
 
-[node name="Map Option" type="OptionButton" parent="Ratio Container/Margin/Layout/Top Options" unique_id=2023888177]
+[node name="Map Option" type="OptionButton" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Top Options" unique_id=2023888177]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="Spacer" type="Control" parent="Ratio Container/Margin/Layout/Top Options" unique_id=503152987]
+[node name="Spacer" type="Control" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Top Options" unique_id=503152987]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="Fast Bots" type="CheckBox" parent="Ratio Container/Margin/Layout/Top Options" unique_id=1992073006]
+[node name="Fast Bots" type="CheckBox" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Top Options" unique_id=1992073006]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_regular")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_78emg")
@@ -264,11 +281,11 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_jdxgv")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2sgwo")
 text = "Fast bots"
 
-[node name="Spacer2" type="Control" parent="Ratio Container/Margin/Layout/Top Options" unique_id=921085174]
+[node name="Spacer2" type="Control" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Top Options" unique_id=921085174]
 custom_minimum_size = Vector2(2, 0)
 layout_mode = 2
 
-[node name="Turn Labels" type="CheckBox" parent="Ratio Container/Margin/Layout/Top Options" unique_id=1948292895]
+[node name="Turn Labels" type="CheckBox" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Top Options" unique_id=1948292895]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("4_regular")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_bq2ht")
@@ -280,59 +297,59 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_dut4w")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_u71j5")
 text = "Turn labels"
 
-[node name="Dividing Line 2" type="Panel" parent="Ratio Container/Margin/Layout" unique_id=1552089966]
+[node name="Dividing Line 2" type="Panel" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout" unique_id=1552089966]
 custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
 
-[node name="Form" type="HBoxContainer" parent="Ratio Container/Margin/Layout" unique_id=1906332617]
+[node name="Form" type="HBoxContainer" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout" unique_id=1906332617]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="Name Input" type="LineEdit" parent="Ratio Container/Margin/Layout/Form" unique_id=1229874401]
+[node name="Name Input" type="LineEdit" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Form" unique_id=1229874401]
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Enter name..."
 
-[node name="Colour Option" type="OptionButton" parent="Ratio Container/Margin/Layout/Form" unique_id=716042258]
+[node name="Colour Option" type="OptionButton" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Form" unique_id=716042258]
 custom_minimum_size = Vector2(180, 0)
 custom_maximum_size = Vector2(180, -1)
 layout_mode = 2
 text_overrun_behavior = 5
 
-[node name="Add Local" type="Button" parent="Ratio Container/Margin/Layout/Form" unique_id=1988420176]
+[node name="Add Local" type="Button" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Form" unique_id=1988420176]
 custom_minimum_size = Vector2(109, 0)
 layout_mode = 2
 text = "Add Local"
 
-[node name="Add Bot" type="Button" parent="Ratio Container/Margin/Layout/Form" unique_id=843177025]
+[node name="Add Bot" type="Button" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Form" unique_id=843177025]
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
 text = "Add Bot"
 
-[node name="Player List" type="VBoxContainer" parent="Ratio Container/Margin/Layout" unique_id=2109847530]
+[node name="Player List" type="VBoxContainer" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout" unique_id=2109847530]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 6
 
-[node name="Message" type="Label" parent="Ratio Container/Margin/Layout" unique_id=1561230487]
+[node name="Message" type="Label" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout" unique_id=1561230487]
 layout_mode = 2
 text = "error here lol!"
 horizontal_alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="Ratio Container/Margin/Layout" unique_id=318776049]
+[node name="Buttons" type="HBoxContainer" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout" unique_id=318776049]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 2
 
-[node name="Back" type="Button" parent="Ratio Container/Margin/Layout/Buttons" unique_id=1754291003]
+[node name="Back" type="Button" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Buttons" unique_id=1754291003]
 custom_minimum_size = Vector2(62, 0)
 layout_mode = 2
 text = "Back"
 
-[node name="Confirm" type="Button" parent="Ratio Container/Margin/Layout/Buttons" unique_id=1021459870]
+[node name="Confirm" type="Button" parent="AspectRatioContainer/Layers/Menu Layer/Ratio Container/Margin/Layout/Buttons" unique_id=1021459870]
 custom_minimum_size = Vector2(122, 0)
 layout_mode = 2
 text = "Start Game"
